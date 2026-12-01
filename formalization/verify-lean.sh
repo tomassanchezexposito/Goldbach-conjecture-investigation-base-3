@@ -19,11 +19,12 @@ export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
   (cd "$src" && sha256sum -c SHA256SUMS)
 } 2>&1 | tee "$out/environment.log"
 
-for module in ThreeCaseCoverage ThreeCaseSieve ThreeCaseIntersections ThreeCaseExceptional AuditStage77; do
+for module in ThreeCaseCoverage ThreeCaseSieve ThreeCaseIntersections ThreeCaseExceptional AuditStage77 ThreeCaseObstruction; do
   echo "Compiling $module from source"
   lean --root="$src" -DwarningAsError=true -o "$build/$module.olean" "$src/$module.lean" 2>&1 | tee "$out/$module.log"
 done
 
 python3 "$src/check-axioms.py" "$src" "$out" | tee "$out/axiom-summary.log"
 (cd "$src" && sha256sum -c SHA256SUMS) | tee "$out/final-hashes.log"
-echo "PASS: clean compilation, 90 explicit axiom audits, source integrity verified."
+sha256sum "$src/ThreeCaseObstruction.lean" | tee "$out/stage81-hash.log"
+echo "PASS: clean compilation, 99 explicit axiom audits, source integrity verified."
