@@ -128,3 +128,13 @@ The author has authorised public release of the three-case research under the pr
 | PUB-V13-SSRN | English PDF prepared; no new SSRN submission or posting verified. | Administrative status only | [Submission record](publications/2026-12-01-sanchez-v1.3/SSRN_SUBMISSION.md). |
 
 G75.0 and the deletion-stability limitation remain scoped; neither universal conjecture is proved. Independent human review of analytical derivations is pending. No historical research branch or outstanding draft PR is merged by implication.
+
+## Editorial audit proposal — 1 December 2026 (append only)
+
+| ID | Exact subject | Status and dependencies |
+|---|---|---|
+| PUB-V131-EDITORIAL | New, separately versioned editorial revision v1.3.1 based on v1.3 blob `3c6b7fccec222461a474a5ccf1c45b15706eaf60`; M1–M7, G1/G4/G5 from the external audit. | Editorial corrections; no new universal theorem; PDF build and review tracked separately. Original v1.3 unchanged. |
+| FORM-77-81-DETAIL | The single definition in the 99 explicit audits is `ThreeCaseExceptional.CompositeNat`. | Clarifies FORM-77-81 without changing its count or certificate; source commit bdcb82691fe89f5615ff3648035534ac52d12ba9. |
+| PUB-V13-SSRN-ARTIFACT | The historical v1.3 README records the local PDF SHA-256; the PDF was not archived in Git. v1.3.1 is a new revision, not the original PDF. | Administrative clarification; no SSRN or Zenodo posting claimed. |
+
+OPEN and SCOPED NO-GO statuses unchanged. The external audit reviewed the v1.3 snapshot, not the full subsequent circle-method derivations. K106.1/K111.1/K115.1 are prospective extensions pending independent analytical review; no duplicate Stage 87 is created.

@@ -1,0 +1,52 @@
+name: Editorial release build
+on:
+  push:
+    branches: [publication/v1.3.1-editorial-audit]
+    paths:
+      - 'publications/2026-12-01-sanchez-v1.3.1/manuscript.md'
+      - '.github/workflows/editorial-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pandoc texlive-latex-extra texlive-fonts-recommended texlive-lang-english poppler-utils
+      - name: Build and verify release
+        working-directory: publications/2026-12-01-sanchez-v1.3.1
+        run: |
+          set -euo pipefail
+          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)
+          pandoc --version | head -n 2
+          pdflatex --version | head -n 2
+          pandoc manuscript.md --standalone -t latex -o manuscript.tex -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V documentclass=article
+          for i in 1 2; do pdflatex -interaction=nonstopmode -halt-on-error -jobname=Sanchez_Conjecture_v1.3.1_EN manuscript.tex > build-$i.log || { tail -n 60 build-$i.log; exit 1; }; done
+          pdfinfo Sanchez_Conjecture_v1.3.1_EN.pdf
+          pdftotext Sanchez_Conjecture_v1.3.1_EN.pdf text.txt
+          grep -F 'OPEN' text.txt || grep -i 'remains open' text.txt
+          sha256sum manuscript.md manuscript.tex Sanchez_Conjecture_v1.3.1_EN.pdf > SHA256SUMS
+          cat SHA256SUMS
+          # Transport exact bytes through the read-only workflow log connector.
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for f in ('manuscript.tex','Sanchez_Conjecture_v1.3.1_EN.pdf'):
+              data=base64.b64encode(Path(f).read_bytes()).decode()
+              for i in range(0,len(data),1000): print(f'RELEASE_BYTES {f} {i//1000} {data[i:i+1000]}')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: editorial-v131
+          path: |
+            publications/2026-12-01-sanchez-v1.3.1/manuscript.md
+            publications/2026-12-01-sanchez-v1.3.1/manuscript.tex
+            publications/2026-12-01-sanchez-v1.3.1/Sanchez_Conjecture_v1.3.1_EN.pdf
+            publications/2026-12-01-sanchez-v1.3.1/SHA256SUMS
+            publications/2026-12-01-sanchez-v1.3.1/build-*.log
+          if-no-files-found: error
