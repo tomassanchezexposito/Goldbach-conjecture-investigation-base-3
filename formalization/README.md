@@ -11,3 +11,7 @@ This is reproducible machine verification, not independent human peer review. Ne
 To run locally, activate Lean 4.36.0, check out the pinned Mathlib revision, execute lake exe cache get in that checkout, then run lake env bash /absolute/path/to/formalization/verify-lean.sh from the Mathlib directory.
 
 The workflow is triggered by pushes to verification/lean-stages77-80 and relevant pull requests. A manual workflow_dispatch normally requires the workflow on the default branch. The first run must succeed before claiming independent CI certification.
+
+## Stage 81 and public snapshot update (1 December 2026)
+
+The current CI includes ThreeCaseObstruction.lean and has successfully completed 99 explicit audits in [run 46629315628](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46629315628). The five mathematical source hashes are now listed in SHA256SUMS. The historical description above records the initial Stages 77–80 setup. The consolidated research manuscript is [v1.3](../publications/2026-12-01-sanchez-v1.3/manuscript.md); Stages 82–86 analytical deductions are not Lean-certified.
