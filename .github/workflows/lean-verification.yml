@@ -1,4 +1,4 @@
-name: Lean verification (Stages 77-87)
+name: Lean verification (Stages 77-90)
 on:
   push:
     branches:
@@ -6,6 +6,7 @@ on:
       - verification/lean-stage81
       - main
       - verification/lean-stage87
+      - verification/lean-stages88-90
   pull_request:
     branches: [main]
     paths:
