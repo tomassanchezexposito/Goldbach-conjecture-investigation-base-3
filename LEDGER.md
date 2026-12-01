@@ -138,3 +138,5 @@ G75.0 and the deletion-stability limitation remain scoped; neither universal con
 | PUB-V13-SSRN-ARTIFACT | The historical v1.3 README records the local PDF SHA-256; the PDF was not archived in Git. v1.3.1 is a new revision, not the original PDF. | Administrative clarification; no SSRN or Zenodo posting claimed. |
 
 OPEN and SCOPED NO-GO statuses unchanged. The external audit reviewed the v1.3 snapshot, not the full subsequent circle-method derivations. K106.1/K111.1/K115.1 are prospective extensions pending independent analytical review; no duplicate Stage 87 is created.
+
+| PUB-V131-BUILD | v1.3.1 PDF and LaTeX archived from successful build 46723147632. | Build source c50eaf13563c384370c6a0953848073de723b188; new release SHA-256 manifest, no publication or theorem-status promotion. |

@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install build tools
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pandoc texlive-latex-extra texlive-fonts-recommended texlive-lang-english lmodern poppler-utils
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pandoc texlive-latex-extra texlive-fonts-recommended texlive-lang-english lmodern poppler-utils python3-pil
       - name: Build and verify release
         working-directory: publications/2026-12-01-sanchez-v1.3.1
         run: |
@@ -40,6 +40,31 @@ jobs:
               data=base64.b64encode(Path(f).read_bytes()).decode()
               for i in range(0,len(data),1000): print(f'RELEASE_BYTES {f} {i//1000} {data[i:i+1000]}')
           PY
+      - name: Render archived PDF contact sheets
+        working-directory: publications/2026-12-01-sanchez-v1.3.1
+        run: |
+          set -euo pipefail
+          if git ls-files --error-unmatch Sanchez_Conjecture_v1.3.1_EN.pdf >/dev/null 2>&1; then
+            git show HEAD:publications/2026-12-01-sanchez-v1.3.1/Sanchez_Conjecture_v1.3.1_EN.pdf > archived.pdf
+            pdfinfo archived.pdf
+            pdftoppm -scale-to 550 -png archived.pdf proof
+            /usr/bin/python3 - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          from pathlib import Path
+          import base64, io
+          pages=sorted(Path('.').glob('proof-*.png'))
+          assert len(pages)==10
+          for j in range(0,len(pages),4):
+              sheet=Image.new('RGB',(840,1140),'#d0d0d0')
+              for i,p in enumerate(pages[j:j+4]):
+                  im=Image.open(p).convert('RGB');im.thumbnail((405,550))
+                  x=(i%2)*420+(420-im.width)//2;y=(i//2)*570+8
+                  sheet.paste(im,(x,y));ImageDraw.Draw(sheet).text((x,y+im.height+2),p.name,fill='black')
+              buf=io.BytesIO();sheet.save(buf,format='JPEG',quality=78)
+              data=base64.b64encode(buf.getvalue()).decode()
+              for i in range(0,len(data),1000):print(f'PROOF_SHEET {j//4} {i//1000} {data[i:i+1000]}')
+          PY
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: editorial-v131
