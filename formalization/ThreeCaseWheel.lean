@@ -52,8 +52,8 @@ theorem lift_card {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (hc : m.Coprime n)
     obtain ⟨ha',hb'⟩ := Finset.mem_product.mp hab
     let k := Nat.chineseRemainder hc a b
     have hk : (k : ℕ) < m*n := Nat.chineseRemainder_lt_mul hc a b (by omega) (by omega)
-    have h1 : (k : ℕ)%m=a := k.property.1.trans (Nat.mod_eq_of_lt (Finset.mem_range.mp (ha ha')))
-    have h2 : (k : ℕ)%n=b := k.property.2.trans (Nat.mod_eq_of_lt (Finset.mem_range.mp (hb hb')))
+    have h1 : (k : ℕ)%m=a := (show (k : ℕ)%m=a%m from k.property.1).trans (Nat.mod_eq_of_lt (Finset.mem_range.mp (ha ha')))
+    have h2 : (k : ℕ)%n=b := (show (k : ℕ)%n=b%n from k.property.2).trans (Nat.mod_eq_of_lt (Finset.mem_range.mp (hb hb')))
     refine ⟨k,Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hk,?_⟩,Prod.ext h1 h2⟩
     rw [h1,h2]
     exact ⟨ha',hb'⟩
@@ -90,7 +90,7 @@ theorem wheel_filter_safe {p ell : ℕ} (hp : Nat.Prime p) (hl : Nat.Prime ell)
   have he := (Nat.dvd_prime_two_le hp hl.two_le).mp hd
   omega
 
-theorem wheel_index_membership {W k : ℕ} (hW : 0 < W) (A : Finset ℕ)
+theorem wheel_index_membership {W k : ℕ} (_hW : 0 < W) (A : Finset ℕ)
     (ha : A ⊆ Finset.range W) :
     k%W ∈ A ↔ ∃ a ∈ A, ∃ j : ℕ, k=a+W*j := by
   constructor
