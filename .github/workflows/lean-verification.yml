@@ -44,6 +44,15 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
+      - name: Measure warm local Mathlib cache (no GitHub cache storage)
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          unset MATHLIB_CACHE_GET_URL
+          started=$SECONDS
+          lake exe cache get
+          echo "Warm cache retrieval: $((SECONDS-started)) seconds"
+          du -sh .lake
       - name: Recompile all research modules and audit axioms
         working-directory: .ci-mathlib
         shell: bash

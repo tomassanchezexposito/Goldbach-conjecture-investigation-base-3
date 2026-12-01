@@ -131,8 +131,9 @@ theorem ordered_late_factors_large {N a r s : ℕ} (hr : Nat.Prime r)
   have hodd : OddPrime r := by
     refine ⟨hr, ?_⟩
     rcases hr.eq_two_or_odd with htwo | ho
-    · have hmod := congrArg (fun n : ℕ => n % 2) hprod
-      simp [C, htwo, Nat.add_mod, Nat.mul_mod] at hmod
+    · rw [htwo] at hprod
+      unfold ThreeCaseSieve.C at hprod
+      omega
     · exact ho
   have hlarge : cubeRoot (N-3) < r := by
     by_contra! hle
@@ -159,6 +160,81 @@ theorem modular_necessary {N r s t u : ℕ} (h : r*s+t*u=N) :
   rw [← h, Nat.add_mod, Nat.mul_mod t u t]
   simp
 
+
+theorem late_factors_large {N a r s : ℕ} (hr : Nat.Prime r) (hs : Nat.Prime s)
+    (hprod : C a = r*s) (hl : LateEndpoint N a) :
+    cubeRoot (N-3) < r ∧ cubeRoot (N-3) < s := by
+  by_cases h : r ≤ s
+  · exact ordered_late_factors_large hr h hprod hl
+  · have hh := ordered_late_factors_large hs (by omega : s ≤ r)
+      (by simpa [Nat.mul_comm] using hprod) hl
+    exact ⟨hh.2,hh.1⟩
+
+theorem shared_prime_unique {r s t v : ℕ} (hr : Nat.Prime r)
+    (hs : Nat.Prime s) (ht : Nat.Prime t) (hv : Nat.Prime v)
+    (hne : s ≠ t) (hx : v ∣ r*s) (hy : v ∣ r*t) : v = r := by
+  rcases hv.dvd_mul.mp hx with h | h
+  · exact (Nat.dvd_prime_two_le hr hv.two_le).mp h
+  · have hvs := (Nat.dvd_prime_two_le hs hv.two_le).mp h
+    rcases hv.dvd_mul.mp hy with h' | h'
+    · exact (Nat.dvd_prime_two_le hr hv.two_le).mp h'
+    · have hvt := (Nat.dvd_prime_two_le ht hv.two_le).mp h'
+      exact False.elim (hne (hvs.symm.trans hvt))
+
+theorem shared_midpoint_divisor {N r s t : ℕ} (hr : OddPrime r)
+    (he : N % 2 = 0) (h : r*s+r*t=N) : r ∣ N/2 := by
+  have hd := shared_sum_divisor h
+  have hh : N = 2*(N/2) := by omega
+  rw [hh] at hd
+  rcases hr.1.dvd_mul.mp hd with htwo | hmid
+  · have hle := Nat.le_of_dvd (by decide : 0 < 2) htwo
+    have h3 := oddPrime_three_le hr
+    omega
+  · exact hmid
+
+theorem late_shared_parametrization {N a : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0)
+    (ha : a ∈ LateClass N false false) :
+    Shared (C a) (C (S N-a)) ↔
+      ∃ r s t : ℕ, Nat.Prime r ∧ Nat.Prime s ∧ Nat.Prime t ∧
+        cubeRoot (N-3) < r ∧ cubeRoot (N-3) < s ∧ cubeRoot (N-3) < t ∧
+        s < t ∧ C a = r*s ∧ C (S N-a) = r*t := by
+  classical
+  simp only [LateClass, Finset.mem_filter, Bool.false_eq_true, ite_false] at ha
+  obtain ⟨⟨hl,hp⟩,hq⟩ := ha
+  have hsem := late_class_semantics hN he hl
+  have hc := (mem_late N a).mp hl
+  have hg := reflected_geometry hN he hc.1
+  constructor
+  · intro hs
+    obtain ⟨r,s,t,hr,hs',ht,hx,hy⟩ :=
+      (shared_factorization (hsem.1.mp hp) (hsem.2.mp hq)).mp hs
+    have hL := late_factors_large hr hs' hx hc.2.1
+    have hR := late_factors_large hr ht hy hc.2.2
+    have hst : s < t := by
+      by_contra! hle
+      have hmul := Nat.mul_le_mul_left r hle
+      omega
+    exact ⟨r,s,t,hr,hs',ht,hL.1,hL.2,hR.2,hst,hx,hy⟩
+  · rintro ⟨r,s,t,hr,_,_,_,_,_,_,hx,hy⟩
+    exact ⟨r,hr,⟨s,hx⟩,⟨t,hy⟩⟩
+
+theorem three_large_prime_divisors_impossible {m z r s t : ℕ} (hm : 0 < m)
+    (hb : m < (z+1)^3) (hr : Nat.Prime r) (hs : Nat.Prime s) (ht : Nat.Prime t)
+    (hrs : r ≠ s) (htr : t ≠ r) (hts : t ≠ s)
+    (hrz : z < r) (hsz : z < s) (htz : z < t)
+    (hdr : r ∣ m) (hds : s ∣ m) (hdt : t ∣ m) : False := by
+  obtain ⟨k,hk⟩ := Nat.Prime.dvd_mul_of_dvd_ne hrs hr hs hdr hds
+  rw [hk] at hdt
+  rcases ht.dvd_mul.mp hdt with h | h
+  · rcases ht.dvd_mul.mp h with h' | h'
+    · exact htr ((Nat.dvd_prime_two_le hr ht.two_le).mp h')
+    · exact hts ((Nat.dvd_prime_two_le hs ht.two_le).mp h')
+  · obtain ⟨j,hj⟩ := h
+    apply three_large_factors_impossible hm hb hrz hsz htz
+    refine ⟨j,?_⟩
+    rw [hk,hj]
+    ring
+
 #print axioms refined_partition
 #print axioms refined_disjoint
 #print axioms refined_card
@@ -175,5 +251,10 @@ theorem modular_necessary {N r s t u : ℕ} (h : r*s+t*u=N) :
 #print axioms ordered_late_factors_large
 #print axioms three_large_factors_impossible
 #print axioms modular_necessary
+#print axioms late_factors_large
+#print axioms shared_prime_unique
+#print axioms shared_midpoint_divisor
+#print axioms late_shared_parametrization
+#print axioms three_large_prime_divisors_impossible
 
 end ThreeCaseRefinedBalance
