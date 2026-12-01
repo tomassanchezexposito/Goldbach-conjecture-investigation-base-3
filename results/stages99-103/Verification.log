@@ -1,0 +1,21 @@
+Range: 8 10000 4997 targets
+Exact pair sets and cardinal bounds PASS: 4997 targets; H= 3211 clean= 41250 clean on H= 27535
+Record SHA256: c7fb76556d9dd4deb7d945e542f15319921200e4befffb83a332e85c4c2c10a7
+base {"blocks": 371776, "raw_terms": 260738, "visited": 260738}
+prune {"blocks": 349889, "inner_divisor_skips": 9861, "outer_divisor_skips": 1268, "raw_terms": 242523, "visited": 242523}
+wheel {"blocks": 349889, "inner_divisor_skips": 9861, "modulus_1": 193639, "outer_divisor_skips": 1268, "raw_terms": 242523, "visited": 242523}
+base seconds [0.515132, 0.510642, 0.510017] median 0.510642
+prune seconds [0.481341, 0.461948, 0.458044] median 0.461948
+wheel seconds [0.560597, 0.554008, 0.584034] median 0.560597
+Ratios base/prune and base/wheel: 1.105 0.911
+Range: 100000 1000000 4 targets
+Exact pair sets and cardinal bounds PASS: 4 targets; H= 3 clean= 2861 clean on H= 2504
+Record SHA256: 67bf8f2d66276c4276cf64147b2dc0e2dc9d4d09b6fefeff933b6316f2361e9a
+base {"blocks": 24027, "raw_terms": 41327, "visited": 41327}
+prune {"blocks": 24027, "raw_terms": 41327, "visited": 41327}
+wheel {"blocks": 24027, "construction_tests": 791, "modulus_1": 16422, "modulus_3": 232, "raw_terms": 41327, "visited": 39067, "wheel_accepts": 232}
+base seconds [0.049203, 0.050931, 0.047472] median 0.049203
+prune seconds [0.050969, 0.083825, 0.04848] median 0.050969
+wheel seconds [0.062331, 0.057346, 0.060037] median 0.060037
+Ratios base/prune and base/wheel: 0.965 0.82
+Finite checks; times include equal output hashing and statistics; table setup excluded.
