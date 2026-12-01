@@ -1,0 +1,7 @@
+# Reproducibility and evidence policy
+
+Run from the repository root: `python3 -m unittest discover -s tests -v`. The computational CI also checks every tracked file named SHA256SUMS in its containing directory, using the exact archived bytes (no CRLF conversion), and checks v1.3's Git blob manifest against the Git tree. It runs the small exact local-factor checks for Stages 85/86 and compiles archived C++ verifiers to a temporary directory. Historical full experiments are manual, with a timeout; no new range or proof is inferred. A failed manifest is an integrity incident, not something to suppress or rewrite silently. Timings are not byte-identical across machines.
+
+Lean uses the existing pinned Mathlib checkout and strict `verify-lean.sh` (Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842). A second Lake project is deliberately deferred until an equivalent build and audit is demonstrated: adding an untested lakefile would introduce a second source of dependency truth. The legacy lean/ directory is historical. New manifests use relative SHA-256 paths; older CoCalc manifests and evidence remain immutable. The Git blob SHA-1 and file SHA-256 are different identifiers. Duplicate filenames across stages are scoped by their full paths. Archived logs and original ZIPs are not removed.
+
+Licence scope is in LICENSE. CITATION.cff does not invent a DOI, published SSRN listing or external peer review.

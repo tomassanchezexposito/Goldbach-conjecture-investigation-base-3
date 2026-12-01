@@ -128,3 +128,14 @@ The author has authorised public release of the three-case research under the pr
 | PUB-V13-SSRN | English PDF prepared; no new SSRN submission or posting verified. | Administrative status only | [Submission record](publications/2026-12-01-sanchez-v1.3/SSRN_SUBMISSION.md). |
 
 G75.0 and the deletion-stability limitation remain scoped; neither universal conjecture is proved. Independent human review of analytical derivations is pending. No historical research branch or outstanding draft PR is merged by implication.
+
+## Administrative supersession and repository conventions — 1 December 2026 (append only)
+
+| ID | Exact subject | Status and provenance |
+|---|---|---|
+| ADM-GOV-28 | The historical opening and merge-dependency lines describe the earlier baseline. Governance PR #28 was merged at cf67872de2d17ee7d09f47058c6669a1162f669d; the audited main snapshot 77fefd6fc56660d09613304518ee71b2805fd695 contains formalization/ and publications/. | Administrative supersession only; no mathematical statuses changed. |
+| ADM-STAGE-83-84 | No specific Stage 83/84 records located in canonical LEDGER, audited main tree or cumulative branch through 118. Their historical disposition remains unverified. | Do not fabricate an exploratory or completed stage; retain numbering and investigate if further records appear. |
+| ADM-LAYOUT-2026 | results/ holds stage research; formalization/ active Lean sources; lean/ legacy pointer; publications/ versioned releases and evidence; review/ audits; LEDGER.md canonical append-only register. | Historic paths, ZIP and logs preserved. New SHA256SUMS use relative paths. |
+| ENG-CI-2026 | Proposed computational workflow runs unit tests, explicit hash manifests, bounded Python checks and C++ builds; full historical experiments are separately triggered. | Build/test outcomes only after CI evidence; no mathematical promotion. |
+
+Universal Sánchez and strong Goldbach OPEN; actual-prime Type II OPEN; scoped deletion-stable route NO-GO; analytical review PENDING.
