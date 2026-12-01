@@ -13,4 +13,27 @@ If a late pair has a common prime divisor r, then r divides N. The larger endpoi
 The gain is o(N/log^2 N). It does not supply a positive lower bound for PP-SS_c, or a mechanism to rule out R=0. Residual N=116 has N-1=5*23 and N/2=2*29, z=4, and a coprime surviving SS pair 25+91=116 (5^2 and 7*13). Thus H does not eliminate all coprime SS. N=116 is covered (3+113); this is a counterexample to automatic elimination, not to the conjecture. The proposed uniform lower margin remains unproved. The coprime reduction is safe but cannot defeat the deletion-stable coarse-model obstruction merely by counting local factors. Stop the direct line; record the next five stages as a bounded certification/tooling/review plan, not an automatic new existence attack.
 
 ## Evidence
-Independent trial factorization on the previously used interval 8..10000: 3,211 residual targets, PP=284299, SS=37636, shared SS=6948, improvement in 1311 targets, shared PS=954. Direct gcd classification and divisor-quotient enumeration agree at every residual target. Exact integer bound checked; no range extension. CI pending (10 new theorem audits, 167 total proposed). Main and SSRN unchanged. No human peer review.
+Independent trial factorization on the previously used interval 8..10000: 3,211 residual targets, PP=284299, SS=37636, shared SS=6948, improvement in 1311 targets, shared PS=954. Direct gcd classification and divisor-quotient enumeration agree at every residual target. Exact integer bound checked; no range extension. Successful clean CI [run 46695826412](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46695826412), 2026-12-01, job 142815420433, immutable source commit 067fabbdb88bafea0e4f9434f2d89130c5d8224f. Ten new theorem audits passed, 167 total explicit audits (166 theorem audits and one definition); only propext, Classical.choice and Quot.sound. All nine earlier source hashes matched. New source SHA-256: 23c32a8da307ed5813d10644095009bf5150527aa826be70fb52b20b5dd8d587. This does not certify the full quotient counting identity or its asymptotic bound, which are separate mathematical deductions. Main and SSRN unchanged. No human peer review.
+
+
+The archived trial-division verifier and log match their locally executed Git blob identifiers and SHA-256 values: verify_coprime.py 252bac99af869c8cd720880b85422d68e4171576cbea6cec6f0dbbddadfe24a2; Verification.log 18e0dfb4d5a7ac988a37ddcbeb1fb9a87a269f8c8ccd8636053e1a01a6148497. An independent SymPy prime enumeration and smallest-factor sieve reproduced H=3211, PP=284299, SS=37636, shared SS=6948, shared PS=954 and improved targets=1311. These bounded checks are not a universal proof.
+
+The bound also implies an aggregate correction O(X^(5/3)) on dyadic residual targets, smaller than X^2/log^2 X. It does not change the leading mean term of K85.1 if that derivation is accepted.
+
+Selected original CI output:
+```text
+2026-12-01T16:51:53.8537989Z 'ThreeCaseCoprimeBalance.shared_prime_divides_target' depends on axioms: [propext]
+2026-12-01T16:51:53.8538741Z 'ThreeCaseCoprimeBalance.semiprime_prime_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8539608Z 'ThreeCaseCoprimeBalance.late_composite_divisor_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8540335Z 'ThreeCaseCoprimeBalance.shared_late_factor_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8541037Z 'ThreeCaseCoprimeBalance.shared_semiprime_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8541746Z 'ThreeCaseCoprimeBalance.pp_coprime_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8542328Z 'ThreeCaseCoprimeBalance.ss_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8542914Z 'ThreeCaseCoprimeBalance.coprime_balance_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8543547Z 'ThreeCaseCoprimeBalance.coprime_balance_improves' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:53.8544175Z 'ThreeCaseCoprimeBalance.coprime_balance_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:51:54.0255531Z ThreeCaseCoprimeBalance: 10 audits PASS
+2026-12-01T16:51:54.0255872Z PASS: 167 audits; only Classical.choice, Quot.sound, propext permitted.
+2026-12-01T16:51:54.0346814Z 23c32a8da307ed5813d10644095009bf5150527aa826be70fb52b20b5dd8d587  ThreeCaseCoprimeBalance.lean
+2026-12-01T16:51:54.0348149Z PASS: clean compilation, 167 explicit axiom audits, source integrity verified.
+```
