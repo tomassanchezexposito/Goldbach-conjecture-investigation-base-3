@@ -384,13 +384,13 @@ theorem no_factor_divides_target {N r s t u : ℕ} (hr : Nat.Prime r)
   constructor
   · intro hd
     rw [← h] at hd
-    have hd' : r ∣ t*u := (Nat.dvd_add_iff_right (dvd_mul_right r s)).mp hd
+    have hd' : r ∣ t*u := (Nat.dvd_add_iff_right (dvd_mul_right r s)).mpr hd
     rcases hr.dvd_mul.mp hd' with hd' | hd'
     · exact h1 ((Nat.dvd_prime_two_le ht hr.two_le).mp hd')
     · exact h2 ((Nat.dvd_prime_two_le hu hr.two_le).mp hd')
   · intro hd
     rw [← h,add_comm] at hd
-    have hd' : t ∣ r*s := (Nat.dvd_add_iff_right (dvd_mul_right t u)).mp hd
+    have hd' : t ∣ r*s := (Nat.dvd_add_iff_right (dvd_mul_right t u)).mpr hd
     rcases ht.dvd_mul.mp hd' with hd' | hd'
     · exact h1 ((Nat.dvd_prime_two_le hr ht.two_le).mp hd').symm
     · exact h3 ((Nat.dvd_prime_two_le hs ht.two_le).mp hd').symm
