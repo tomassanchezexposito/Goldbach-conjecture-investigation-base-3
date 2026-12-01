@@ -19,9 +19,11 @@ export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
   (cd "$src" && sha256sum -c SHA256SUMS)
 } 2>&1 | tee "$out/environment.log"
 
-for module in ThreeCaseCoverage ThreeCaseSieve ThreeCaseIntersections ThreeCaseExceptional AuditStage77 ThreeCaseObstruction ThreeCaseResidualCounting ThreeCaseSignedBalance ThreeCaseBalanceDeficit ThreeCaseBalanceCoverage; do
+for module in ThreeCaseCoverage ThreeCaseSieve ThreeCaseIntersections ThreeCaseExceptional AuditStage77 ThreeCaseObstruction ThreeCaseResidualCounting ThreeCaseSignedBalance ThreeCaseBalanceDeficit ThreeCaseBalanceCoverage ThreeCaseRefinedBalance; do
   echo "Compiling $module from source"
+  started=$SECONDS
   lean --root="$src" -DwarningAsError=true -o "$build/$module.olean" "$src/$module.lean" 2>&1 | tee "$out/$module.log"
+  printf "%s %s seconds\n" "$module" "$((SECONDS-started))" | tee -a "$out/module-timings.log"
 done
 
 python3 "$src/check-axioms.py" "$src" "$out" | tee "$out/axiom-summary.log"
@@ -29,4 +31,5 @@ python3 "$src/check-axioms.py" "$src" "$out" | tee "$out/axiom-summary.log"
 sha256sum "$src/ThreeCaseObstruction.lean" | tee "$out/stage81-hash.log"
 sha256sum "$src/ThreeCaseResidualCounting.lean" | tee "$out/stage87-hash.log"
 sha256sum "$src"/ThreeCaseSignedBalance.lean "$src"/ThreeCaseBalanceDeficit.lean "$src"/ThreeCaseBalanceCoverage.lean | tee "$out/stages88-90-hashes.log"
-echo "PASS: clean compilation, 157 explicit axiom audits, source integrity verified."
+sha256sum "$src/ThreeCaseRefinedBalance.lean" | tee "$out/stages94-95-hash.log"
+echo "PASS: clean compilation, 173 explicit axiom audits, source integrity verified."
