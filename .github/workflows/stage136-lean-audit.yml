@@ -5,6 +5,11 @@ on:
     paths:
       - '.github/workflows/stage136-lean-audit.yml'
       - 'results/stages131-135/ThreeCaseTransferDraft.lean'
+  pull_request:
+    branches: [research/stages131-135-audit]
+    paths:
+      - '.github/workflows/stage136-lean-audit.yml'
+      - 'results/stages131-135/ThreeCaseTransferDraft.lean'
   workflow_dispatch:
 permissions:
   contents: read
