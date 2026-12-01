@@ -19,3 +19,12 @@ prune seconds [0.050969, 0.083825, 0.04848] median 0.050969
 wheel seconds [0.062331, 0.057346, 0.060037] median 0.060037
 Ratios base/prune and base/wheel: 0.965 0.82
 Finite checks; times include equal output hashing and statistics; table setup excluded.
+
+Reflection comparison: 8 10000 4997 targets, identical record c7fb76556d9dd4deb7d945e542f15319921200e4befffb83a332e85c4c2c10a7
+modular visits 242523 count 41250 seconds [0.440029, 0.440647, 0.44491] median 0.440647
+reflection visits 428760 count 41250 seconds [0.088798, 0.100226, 0.090573] median 0.090573
+Reflection setup median 0.001058 ratio modular/reflection 4.865
+Reflection comparison: 100000 1000000 4 targets, identical record 67bf8f2d66276c4276cf64147b2dc0e2dc9d4d09b6fefeff933b6316f2361e9a
+modular visits 41327 count 2861 seconds [0.056031, 0.057375, 0.048681] median 0.056031
+reflection visits 33610 count 2861 seconds [0.041783, 0.039123, 0.047961] median 0.041783
+Reflection setup median 0.028522 ratio modular/reflection 1.341
