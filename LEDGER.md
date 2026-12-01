@@ -128,3 +128,51 @@ The author has authorised public release of the three-case research under the pr
 | PUB-V13-SSRN | English PDF prepared; no new SSRN submission or posting verified. | Administrative status only | [Submission record](publications/2026-12-01-sanchez-v1.3/SSRN_SUBMISSION.md). |
 
 G75.0 and the deletion-stability limitation remain scoped; neither universal conjecture is proved. Independent human review of analytical derivations is pending. No historical research branch or outstanding draft PR is merged by implication.
+
+## Editorial audit proposal — 1 December 2026 (append only)
+
+| ID | Exact subject | Status and dependencies |
+|---|---|---|
+| PUB-V131-EDITORIAL | New, separately versioned editorial revision v1.3.1 based on v1.3 blob `3c6b7fccec222461a474a5ccf1c45b15706eaf60`; M1–M7, G1/G4/G5 from the external audit. | Editorial corrections; no new universal theorem; PDF build and review tracked separately. Original v1.3 unchanged. |
+| FORM-77-81-DETAIL | The single definition in the 99 explicit audits is `ThreeCaseExceptional.CompositeNat`. | Clarifies FORM-77-81 without changing its count or certificate; source commit bdcb82691fe89f5615ff3648035534ac52d12ba9. |
+| PUB-V13-SSRN-ARTIFACT | The historical v1.3 README records the local PDF SHA-256; the PDF was not archived in Git. v1.3.1 is a new revision, not the original PDF. | Administrative clarification; no SSRN or Zenodo posting claimed. |
+
+OPEN and SCOPED NO-GO statuses unchanged. The external audit reviewed the v1.3 snapshot, not the full subsequent circle-method derivations. K106.1/K111.1/K115.1 are prospective extensions pending independent analytical review; no duplicate Stage 87 is created.
+
+| PUB-V131-BUILD | v1.3.1 PDF and LaTeX archived from successful build 46723147632. | Build source c50eaf13563c384370c6a0953848073de723b188; new release SHA-256 manifest, no publication or theorem-status promotion. |
+
+## Editorial build evidence (append only)
+
+PUB-V131-BUILD: CI 46723147632 succeeded; PDF SHA-256 3547799b06d920ba1aed0a4fb23c7a2f390b43905b0fc45db505e324ff33d34f; PDF Git blob f17857596a247aed49bf9300b866d3708d6016be. Visual archive preflight 46723752305 succeeded. Review copy, not SSRN/Zenodo publication.
+
+## Administrative supersession and repository conventions — 1 December 2026 (append only)
+
+| ID | Exact subject | Status and provenance |
+|---|---|---|
+| ADM-GOV-28 | The historical opening and merge-dependency lines describe the earlier baseline. Governance PR #28 was merged at cf67872de2d17ee7d09f47058c6669a1162f669d; the audited main snapshot 77fefd6fc56660d09613304518ee71b2805fd695 contains formalization/ and publications/. | Administrative supersession only; no mathematical statuses changed. |
+| ADM-STAGE-83-84 | No specific Stage 83/84 records located in canonical LEDGER, audited main tree or cumulative branch through 118. Their historical disposition remains unverified. | Do not fabricate an exploratory or completed stage; retain numbering and investigate if further records appear. |
+| ADM-LAYOUT-2026 | results/ holds stage research; formalization/ active Lean sources; lean/ legacy pointer; publications/ versioned releases and evidence; review/ audits; LEDGER.md canonical append-only register. | Historic paths, ZIP and logs preserved. New SHA256SUMS use relative paths. |
+| ENG-CI-2026 | Proposed computational workflow runs unit tests, explicit hash manifests, bounded Python checks and C++ builds; full historical experiments are separately triggered. | Build/test outcomes only after CI evidence; no mathematical promotion. |
+
+Universal Sánchez and strong Goldbach OPEN; actual-prime Type II OPEN; scoped deletion-stable route NO-GO; analytical review PENDING.
+
+## Computational CI evidence (append only)
+
+ENG-CI-2026-PASS: first independent computational workflow succeeded at 0c6103b00fec7aef7d3ff1ab109db76cb0833708, run 46722332146, job 142910814866. Scope as documented in REPRODUCIBILITY.md; no promotion of analytical or universal claims.
+
+## Cumulative research register — 1 December 2026 (append only; proposed on review branch)
+
+Historical status labels remain intact. The following deltas are indexed by their exact Git blob IDs on the cumulative source commit `44bef87bafd60523e0626a114310fd1693ccde8d`. These are provenance references, not blanket promotions of analytical claims.
+
+| Stage group | Evidence | Git blob SHA-1 |
+|---|---|---|
+| stage87 | [LEDGER_DELTA.md](results/stage87/LEDGER_DELTA.md) | `4c1714376145b9ac1661eb9a00af3534be52d5ee` |
+| stages88-90 | [LEDGER_DELTA.md](results/stages88-90/LEDGER_DELTA.md) | `e297a7e5dd0cbb8dfb600609343a73e415d87cd9` |
+| stages91-93 | [LEDGER_DELTA.md](results/stages91-93/LEDGER_DELTA.md) | `9955e40b27ae8a6efa27c11f06f3f9af1d1543ce` |
+| stages94-98 | [LEDGER_DELTA.md](results/stages94-98/LEDGER_DELTA.md) | `4ee023b720a05ad84ddc66e70846c5107d276058` |
+| stages99-103 | [LEDGER_DELTA.md](results/stages99-103/LEDGER_DELTA.md) | `ab3e6ceb16330057980cf7d2968bc2251a6381c4` |
+| stages104-108 | [LEDGER_DELTA.md](results/stages104-108/LEDGER_DELTA.md) | `aece71719f913fef4ad474290e67471c36c1b4fc` |
+| stages109-113 | [LEDGER_DELTA.md](results/stages109-113/LEDGER_DELTA.md) | `7509f37b789a01621d16400dc3139e0749cb15de` |
+| stages114-118 | [LEDGER_DELTA.md](results/stages114-118/LEDGER_DELTA.md) | `8f397e4383b75fac65ca411cf9530fa9332502f8` |
+
+Stages 119–130: [research report](results/stages119-130/ResearchReport.md), [delta](results/stages119-130/LEDGER_DELTA.md), [analytic review](results/stages119-130/AnalyticReview.md). Finite computations and formal declarations are distinct from candidate conditional or asymptotic arguments. Prior CI audits: 225; additional declarations are pending cumulative CI. No universal existence claim; O78.1 and O75.1 remain OPEN. Scoped no-go remains restricted. This ledger becomes canonical only after reviewed adoption into main.
