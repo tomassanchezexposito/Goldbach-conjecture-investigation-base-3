@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 No prime-distribution estimate is asserted in this file. -/
 namespace ThreeCaseContinuousDensity
 
-def primitive (T y : ℝ) : ℝ :=
+noncomputable def primitive (T y : ℝ) : ℝ :=
   (Real.log y - Real.log (T-y))/(2*T)
 
 theorem primitive_hasDerivAt {T y : ℝ} (hy : 0 < y) (hT : y < T) :
@@ -15,10 +15,11 @@ theorem primitive_hasDerivAt {T y : ℝ} (hy : 0 < y) (hT : y < T) :
   have h1 := Real.hasDerivAt_log (ne_of_gt hy)
   have h2 := ((hasDerivAt_id y).const_sub T).log (ne_of_gt hd)
   have h := (h1.sub h2).div_const (2*T)
-  convert h using 1
-  unfold primitive
-  field_simp [ne_of_gt hy, ne_of_gt ht, ne_of_gt hd]
-  <;> ring
+  change HasDerivAt (primitive T) ((y⁻¹ - -1 / (T-y))/(2*T)) y at h
+  have he : (y⁻¹ - -1 / (T-y))/(2*T) = 1/(2*y*(T-y)) := by
+    field_simp [ne_of_gt hy, ne_of_gt ht, ne_of_gt hd]
+    ring
+  rwa [he] at h
 
 theorem primitive_deriv {T y : ℝ} (hy : 0 < y) (hT : y < T) :
     deriv (primitive T) y = 1/(2*y*(T-y)) :=
@@ -31,7 +32,7 @@ theorem primitive_difference {T l : ℝ} (hl : 0 < l) (hT : 2*l ≤ T) :
   unfold primitive
   rw [show T-(T-l)=l by ring]
   field_simp [ne_of_gt ht]
-  <;> ring
+  ring
 
 theorem density_log_ratio {T l : ℝ} (hl : 0 < l) (hT : 2*l ≤ T) :
     primitive T (T-l) - primitive T l = Real.log ((T-l)/l)/T := by
@@ -42,7 +43,7 @@ theorem density_at_cubic {T : ℝ} (hT : 0 < T) :
   rw [density_log_ratio (by positivity : 0 < T/3) (by linarith)]
   congr 2
   field_simp [ne_of_gt hT]
-  <;> ring
+  ring
 
 #print axioms primitive_hasDerivAt
 #print axioms primitive_deriv
