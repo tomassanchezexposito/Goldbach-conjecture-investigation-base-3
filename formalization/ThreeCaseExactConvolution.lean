@@ -20,7 +20,7 @@ theorem density_integral {T l : ℝ} (hl : 0 < l) (hT : 2*l ≤ T) :
     apply continuousOn_const.div ((continuous_const.mul continuous_id).mul
       (continuous_const.sub continuous_id)).continuousOn
     intro y hy
-    exact ne_of_gt (mul_pos (mul_pos (by norm_num) (hp y hy).1) (sub_pos.mpr (hp y hy).2))
+    exact ne_of_gt (mul_pos (mul_pos (by norm_num : (0:ℝ) < 2) (hp y hy).1) (sub_pos.mpr (hp y hy).2))
   rw [← density_log_ratio hl hT]
   exact intervalIntegral.integral_eq_sub_of_hasDerivAt
     (fun y hy => primitive_hasDerivAt (hp y hy).1 (hp y hy).2) hc.intervalIntegrable
@@ -76,7 +76,7 @@ theorem polynomial_digit (p : Polynomial ℕ) {b n k : ℕ} (hb : 0 < b)
 theorem convolution_digit (p q : Polynomial ℕ) {b n k : ℕ} (hb : 0 < b)
     (hn : (p*q).natDegree < n) (hk : k < n) (ha : ∀ i < n, (p*q).coeff i < b) :
     p.eval b * q.eval b / b^k % b =
-      ∑ v ∈ Finset.Nat.antidiagonal k, p.coeff v.1 * q.coeff v.2 := by
+      ∑ v ∈ Finset.HasAntidiagonal.antidiagonal k, p.coeff v.1 * q.coeff v.2 := by
   rw [← Polynomial.eval_mul, polynomial_digit (p*q) hb hn hk ha, Polynomial.coeff_mul]
 
 theorem binary_coeff_le_length (p q : Polynomial ℕ) (L k : ℕ)
@@ -84,10 +84,10 @@ theorem binary_coeff_le_length (p q : Polynomial ℕ) (L k : ℕ)
     (hz : ∀ i, L ≤ i → p.coeff i = 0) : (p*q).coeff k ≤ L := by
   classical
   rw [Polynomial.coeff_mul]
-  let S := (Finset.Nat.antidiagonal k).filter (fun v => v.1 < L)
-  have hsub : S ⊆ Finset.Nat.antidiagonal k := Finset.filter_subset _ _
+  let S := (Finset.HasAntidiagonal.antidiagonal k).filter (fun v => v.1 < L)
+  have hsub : S ⊆ Finset.HasAntidiagonal.antidiagonal k := Finset.filter_subset _ _
   have hs : ∑ v ∈ S, p.coeff v.1*q.coeff v.2 =
-      ∑ v ∈ Finset.Nat.antidiagonal k, p.coeff v.1*q.coeff v.2 := by
+      ∑ v ∈ Finset.HasAntidiagonal.antidiagonal k, p.coeff v.1*q.coeff v.2 := by
     apply Finset.sum_subset hsub
     intro v hv hn
     have hh : ¬ v.1 < L := fun ht => hn (Finset.mem_filter.mpr ⟨hv,ht⟩)
@@ -103,8 +103,8 @@ theorem binary_coeff_le_length (p q : Polynomial ℕ) (L k : ℕ)
       · intro v hv
         exact Finset.mem_range.mpr (Finset.mem_filter.mp hv).2
       · intro v hv w hw he
-        have h1 := Finset.Nat.mem_antidiagonal.mp (Finset.mem_filter.mp hv).1
-        have h2 := Finset.Nat.mem_antidiagonal.mp (Finset.mem_filter.mp hw).1
+        have h1 := Finset.mem_antidiagonal.mp (Finset.mem_filter.mp hv).1
+        have h2 := Finset.mem_antidiagonal.mp (Finset.mem_filter.mp hw).1
         exact Prod.ext he (by omega)
 
 theorem binary_convolution_digit (p q : Polynomial ℕ) {b n k L : ℕ}
@@ -112,7 +112,7 @@ theorem binary_convolution_digit (p q : Polynomial ℕ) {b n k L : ℕ}
     (hp : ∀ i, p.coeff i ≤ 1) (hq : ∀ i, q.coeff i ≤ 1)
     (hz : ∀ i, L ≤ i → p.coeff i = 0) :
     p.eval b * q.eval b / b^k % b =
-      ∑ v ∈ Finset.Nat.antidiagonal k, p.coeff v.1*q.coeff v.2 := by
+      ∑ v ∈ Finset.HasAntidiagonal.antidiagonal k, p.coeff v.1*q.coeff v.2 := by
   exact convolution_digit p q (by omega) hn hk
     (fun i _ => lt_of_le_of_lt (binary_coeff_le_length p q L i hp hq hz) hb)
 
