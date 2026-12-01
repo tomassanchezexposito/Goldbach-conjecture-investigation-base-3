@@ -8,3 +8,6 @@
 - A127.1 — External audit only covers v1.3; internal review checklist supplied; independent complete analytical review remains pending.
 - G128.1 — Unconditional gate closed for this attempt: no new justified polynomial-range E2 major comparison. No repetition of uniform SW/BV route.
 - A130.1 — Integration proposal pending CI. Main/SSRN/Zenodo unchanged; canonical statuses preserved.
+
+- T121–123.1-CERT — Supersedes pending formal verification only: 11 theorem audits passed; 236 total explicit audits. Source commit b81a357b0cb5823b019aad5844e667c472e63d6f, CI 46726027330, SHA-256 4af5c15309b4b3a6377ca39ca864b61b919c2cdf47c9447249a42559c3c5cbb3.
+- A130.1-CI — Computational integration passed; draft PR #34 open. All earlier status labels preserved.
