@@ -1,12 +1,23 @@
-# Prime Progressions and Reflected Even-Number Representations
+# The Sánchez Conjecture — prime progressions and reflected even-number representations
 
-**Public mathematical research repository** for the author's prime-position study and three-case representation statement. All repository materials are written in English.
+**Public mathematical research repository — Tomás Sánchez Expósito, independent researcher.**
 
-> **Mathematical status: OPEN.** Universal coverage of every even integer is not proved. This repository distinguishes algebraic identities, established results, computational observations, and open proof obligations.
+> **Mathematical status: OPEN.** The author's conjecture asserts inclusive coverage by a prime plus one, twice a prime, or two distinct primes with reflected doubles. The name is the author's proposed designation; no established nomenclature, priority, or universal proof is claimed.
 
-## Latest paper and reproducibility archive
+## Current working paper (v1.3, 1 December 2026)
 
-**SSRN preprint v1.2:** *Reflected prime pairs on 3 + 2a: exact sieving, a three-case conjecture and a Type II obstruction* (Tomás Sánchez Expósito; manuscript dated 22 November 2026). **Submitted to SSRN; currently under SSRN review according to the author's 23 November 2026 confirmation. Not yet publicly published on SSRN.** No public SSRN URL or DOI is assigned or verified here.
+**[The Sánchez Conjecture: Exact Reflected Sieving, Formal Verification and the Prime–Semiprime Balance](publications/2026-12-01-sanchez-v1.3/manuscript.md)**
+
+- [Publication and reproducibility archive](publications/2026-12-01-sanchez-v1.3/README.md)
+- [Lean 4 formal sources and build instructions](formalization/)
+- [Independent CI run: 99 explicit axiom audits](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46629315628)
+- [Canonical research ledger](LEDGER.md)
+
+The consolidated paper reports exact finite identities, elementary obstructions, finite computations, and derived analytic consequences through Stage 86. The signed dyadic mean and lower asymptotic proportion of positive balances (at least 51.95%) await independent analytical review; neither establishes pointwise positivity for every residual target. SSRN v1.3 is **prepared for submission, not submitted or posted** at the time of this archive. The earlier v1.2 record is retained below.
+
+## Previous paper and reproducibility archive
+
+**SSRN preprint v1.2:** *Reflected prime pairs on 3 + 2a: exact sieving, a three-case conjecture and a Type II obstruction* (Tomás Sánchez Expósito; manuscript dated 22 November 2026). **Submitted to SSRN and under review according to the author's 23 November 2026 confirmation; the subsequent status has not been independently verified.** No public SSRN URL or DOI is assigned or verified here.
 
 - [English preprint PDF](publications/2026-11-23-ssrn-v1.2/Goldbach_v1.2_EN_SSRN.pdf) (11 pages; byte-identical to the file supplied for SSRN).
 - [Spanish PDF](publications/2026-11-23-ssrn-v1.2/Goldbach_v1.2_ES.pdf) (parallel translation).
@@ -16,7 +27,7 @@
 
 All 17 deposited artifacts were matched to their exact Git object IDs. The ZIP's SHA-256 checklist passes, and the deterministic finite tests were run. **Reproducibility does not establish a proof of universal Goldbach.** Internal analytic derivations T73.5, T74.3 and T75.1 still await independent human scrutiny; [Stage 76 PR #27](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/pull/27) remains open, draft and unmerged.
 
-## The author's three-case statement
+## The Sánchez Conjecture (author's three-case statement)
 
 The proposed statement is: **Every even integer N > 2 can be represented in at least one of these ways:**
 
@@ -53,7 +64,8 @@ The wheel modulo 210 is used to encode local congruence compatibility. Such comp
 | [src/](src/) | Reference algorithms and future computational implementations |
 | [tests/](tests/) | Small deterministic regression tests |
 | [experiments/](experiments/) | Reproducible experiments and parameter records |
-| [lean/](lean/) | Lean 4 / mathlib formalizations, pending implementation |
+| [lean/](lean/) | Historical Lean research files |
+| [formalization/](formalization/) | Independently compiled Lean 4 / Mathlib modules for Stages 77–81 |
 | [results/](results/) | Audited results and verified certificates |
 
 ## Run the reference checks
@@ -68,7 +80,7 @@ These tests check exact calculations on finite examples. **Passing them does not
 
 ## Current research focus
 
-The Stages 56-76 historical branch program has progressed beyond the original Stage 56 second-moment exploratory target. The remaining **first missing theorem** is an independently established target-uniform signed Type II lower bound for the full genuine-prime correlation; then a rigorously effective cutoff and a finite bridge would still be needed. The modeled-subset deletion no-go has a restricted domain and does not refute the actual-prime problem. See [current task status](tasks/NEXT_TASK.md).
+The first missing theorem O78.1 is nonemptiness of the exact reflected sieve at every residual target in H. A signed Type II margin (O75.1) or positivity of the prime–semiprime balance everywhere on H would suffice, but is stronger and has not been established. The Stages 85–86 averaged results do not close this obligation. The modeled-subset deletion no-go has a restricted domain and does not refute the actual-prime problem. See [current task status](tasks/NEXT_TASK.md).
 
 ## Provenance and caution
 
