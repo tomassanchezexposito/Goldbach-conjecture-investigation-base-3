@@ -8,3 +8,7 @@ Editorial revision of immutable v1.3, source baseline 77fefd6fc56660d09613304518
 | Sanchez_Conjecture_v1.3.1_EN.pdf | f17857596a247aed49bf9300b866d3708d6016be |
 
 SHA-256 recorded in SHA256SUMS. A visual preflight of the archived PDF remains separate; no claim of independent mathematical review or SSRN/Zenodo publication. The 99 audits refer only to the original manuscript's scope.
+
+## Visual and archive preflight
+
+Run [46723752305](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46723752305), job 142915900583, rendered all ten pages of the archived Git PDF using Poppler. Contact sheets inspected: title, displayed equations, tables, page boundaries and references present; no apparent clipping or overlapping text at overview resolution. The long audit table continues with its heading and total on page 9; this is acceptable for the review copy. No full independent proof review claimed. PDF bytes read back from Git matched the exact CI-emitted base64 chunks. Rebuilds can differ; the archived SHA-256 controls the released bytes.

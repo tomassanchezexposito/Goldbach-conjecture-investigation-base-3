@@ -140,3 +140,7 @@ G75.0 and the deletion-stability limitation remain scoped; neither universal con
 OPEN and SCOPED NO-GO statuses unchanged. The external audit reviewed the v1.3 snapshot, not the full subsequent circle-method derivations. K106.1/K111.1/K115.1 are prospective extensions pending independent analytical review; no duplicate Stage 87 is created.
 
 | PUB-V131-BUILD | v1.3.1 PDF and LaTeX archived from successful build 46723147632. | Build source c50eaf13563c384370c6a0953848073de723b188; new release SHA-256 manifest, no publication or theorem-status promotion. |
+
+## Editorial build evidence (append only)
+
+PUB-V131-BUILD: CI 46723147632 succeeded; PDF SHA-256 3547799b06d920ba1aed0a4fb23c7a2f390b43905b0fc45db505e324ff33d34f; PDF Git blob f17857596a247aed49bf9300b866d3708d6016be. Visual archive preflight 46723752305 succeeded. Review copy, not SSRN/Zenodo publication.
