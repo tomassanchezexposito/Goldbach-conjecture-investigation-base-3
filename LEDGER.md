@@ -139,3 +139,7 @@ G75.0 and the deletion-stability limitation remain scoped; neither universal con
 | ENG-CI-2026 | Proposed computational workflow runs unit tests, explicit hash manifests, bounded Python checks and C++ builds; full historical experiments are separately triggered. | Build/test outcomes only after CI evidence; no mathematical promotion. |
 
 Universal Sánchez and strong Goldbach OPEN; actual-prime Type II OPEN; scoped deletion-stable route NO-GO; analytical review PENDING.
+
+## Computational CI evidence (append only)
+
+ENG-CI-2026-PASS: first independent computational workflow succeeded at 0c6103b00fec7aef7d3ff1ab109db76cb0833708, run 46722332146, job 142910814866. Scope as documented in REPRODUCIBILITY.md; no promotion of analytical or universal claims.
