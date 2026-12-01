@@ -11,7 +11,7 @@ modules = {
     "ThreeCaseExceptional": 15,
     "AuditStage77": 3,
     "ThreeCaseObstruction": 9,
-    "ThreeCaseResidualCounting": 25,
+    "ThreeCaseResidualCounting": 26,
 }
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 pattern = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
@@ -30,6 +30,6 @@ for mod, expected_count in modules.items():
             raise SystemExit(f"{name}: unexpected axioms {axioms - allowed}")
     count += len(rows)
     print(f"{mod}: {len(rows)} audits PASS")
-if count != 124:
+if count != 125:
     raise SystemExit(f"Unexpected audit total: {count}")
 print(f"PASS: {count} audits; only {', '.join(sorted(allowed))} permitted.")

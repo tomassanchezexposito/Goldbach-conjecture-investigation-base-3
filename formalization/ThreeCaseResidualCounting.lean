@@ -158,6 +158,22 @@ theorem partition_E (X : ℕ) :
   unfold Residual
   tauto
 
+
+theorem partition_disjoint (X : ℕ) :
+    Disjoint (Aset X) (Bset X \ Aset X) ∧
+    Disjoint (Aset X) (Hset X) ∧
+    Disjoint (Bset X \ Aset X) (Hset X) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Finset.disjoint_left]
+    intro N ha hb
+    exact (Finset.mem_sdiff.mp hb).2 ha
+  · rw [Finset.disjoint_left]
+    intro N ha hh
+    exact ((mem_H X N).mp hh).2.2.1 ((mem_A X N).mp ha).2
+  · rw [Finset.disjoint_left]
+    intro N hb hh
+    exact ((mem_H X N).mp hh).2.2.2 ((mem_B X N).mp (Finset.mem_sdiff.mp hb).1).2
+
 theorem residual_card_balance (X : ℕ) (hX : 4 ≤ X) :
     (Hset X).card + Nat.primeCounting (X - 1) + Nat.primeCounting (X / 2) =
       X / 2 + T (X / 2) := by
@@ -239,7 +255,8 @@ theorem local_factor_odd (r : ℚ) (hr : 2 < r) :
     have hh : 1 / r = 1 := by linarith
     have h' := (div_eq_iff h0).mp hh
     linarith
-  field_simp <;> ring
+  field_simp
+  ring
 
 #print axioms mem_E
 #print axioms mem_A
@@ -257,6 +274,7 @@ theorem local_factor_odd (r : ℚ) (hr : 2 < r) :
 #print axioms residual_eq_sdiff
 #print axioms union_subset_E
 #print axioms partition_E
+#print axioms partition_disjoint
 #print axioms residual_card_balance
 #print axioms residual_card_signed
 #print axioms bad_residues_odd_eq
