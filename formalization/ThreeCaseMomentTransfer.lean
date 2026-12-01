@@ -1,5 +1,5 @@
 import ThreeCaseWheel
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 
 /-! Stage 110: finite second-moment transfer. All analytic inputs are hypotheses. -/
 namespace ThreeCaseMomentTransfer
@@ -22,7 +22,7 @@ theorem square_count_bound {ι : Type*} (T B : Finset ι) (e : ι → ℝ) (c : 
     (B.card : ℝ)*c^2 ≤ ∑ i ∈ T, (e i)^2 := by
   classical
   calc
-    _ = ∑ _i ∈ B, c^2 := by simp [mul_comm]
+    _ = ∑ _i ∈ B, c^2 := by simp
     _ ≤ ∑ i ∈ B, (e i)^2 := Finset.sum_le_sum hlarge
     _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg hsub (fun i _ _ => sq_nonneg (e i))
 
@@ -53,7 +53,7 @@ theorem coverage_exception_square_bound (X : ℕ) (m : ℕ → ℝ) (c : ℝ)
     (bad_balance_square_bound X m c hc hm)
 
 theorem strict_budget_forces_empty {ι : Type*} (T B : Finset ι) (e : ι → ℝ) (c : ℝ)
-    (hc : 0 < c) (hsub : B ⊆ T) (hlarge : ∀ i ∈ B, c^2 ≤ (e i)^2)
+    (_hc : 0 < c) (hsub : B ⊆ T) (hlarge : ∀ i ∈ B, c^2 ≤ (e i)^2)
     (hbudget : (∑ i ∈ T, (e i)^2) < c^2) : B = ∅ := by
   classical
   by_contra hn
@@ -66,7 +66,7 @@ theorem strict_budget_forces_empty {ι : Type*} (T B : Finset ι) (e : ι → �
 
 theorem bad_refined_square_bound {ι : Type*} (T B : Finset ι) (d m : ι → ℝ)
     (hsub : B ⊆ T) (hd : ∀ i ∈ B, d i ≤ 0) (hm : ∀ i ∈ B, 0 ≤ m i) :
-    (∑ i ∈ B, (m i)^2+(d i)^2) ≤ ∑ i ∈ T, (d i-m i)^2 := by
+    (∑ i ∈ B, ((m i)^2+(d i)^2)) ≤ ∑ i ∈ T, (d i-m i)^2 := by
   classical
   calc
     _ ≤ ∑ i ∈ B, (d i-m i)^2 := Finset.sum_le_sum (fun i hi => bad_error_stronger (hd i hi) (hm i hi))
