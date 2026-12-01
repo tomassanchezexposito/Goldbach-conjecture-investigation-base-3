@@ -99,7 +99,7 @@ theorem liouville_balance {N : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
     score_class_sum hN he false false]
   unfold Delta PP SS
   norm_num
-  <;> ring
+  ring
 
 #print axioms pp_eq_R
 #print axioms total_classes
