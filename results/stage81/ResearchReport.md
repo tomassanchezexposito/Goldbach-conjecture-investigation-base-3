@@ -10,7 +10,9 @@ For any B >= 0 and k >= 2 put a = B! k and N = (2a)^2. Then N >= 4, N is divisib
 
 ## Verification
 
-ThreeCaseObstruction.lean imports the certified Stage 80 module. All nine theorem audits are included in GitHub CI, which rebuilds all stages with the pinned Lean and Mathlib versions and rejects unapproved dependencies. The four historical source hashes are unchanged. Certification is pending until CI succeeds; consult the immutable run record. No independent human review claimed.
+ThreeCaseObstruction.lean imports the certified Stage 80 module. All nine theorem audits are included in GitHub CI, which rebuilds all stages with the pinned Lean and Mathlib versions and rejects unapproved dependencies. The four historical source hashes are unchanged. Verified 2026-12-01 in GitHub Actions run 46629315628: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46629315628 . Certified source commit bdcb82691fe89f5615ff3648035534ac52d12ba9. ThreeCaseObstruction.lean SHA-256: 771c914347163fca37362b614808a63bb2e34afc35920052c267cfd9dcbe0888. Nine new theorem audits passed, 99 total explicit audits (98 theorems and one definition); only propext, Classical.choice and Quot.sound. All four historical source hashes matched before and after compilation. Artifact 15479586778 retains the verification logs through 2026-12-31.
+
+Independent exact Python arithmetic checked 1,479 members of the family for B=0..50, k=2..30 and 35,525 composite complements, with zero discrepancies. Trial division independently enumerated 1,007 distinct prime pairs for N=210^2=44,100; its smallest prime summand is 11, while 3, 5 and 7 are excluded. This example uses a square of a common multiple of the selected primes, not the full factorial. Finite tests are not universal existence proofs. No independent human review claimed.
 
 ## No-go and stop
 
