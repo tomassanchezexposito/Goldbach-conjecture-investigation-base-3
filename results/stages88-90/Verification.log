@@ -1,0 +1,2 @@
+Actual late pairs: 4997 targets through 10000; H=3211; PP,PS,SP,SS=[284299, 147573, 73698, 37636]; bad=0; covered_bad=0; exceptions=0
+Sharp abstract marginal bound: 348551 triples (v,l,r), v<=100, PASS

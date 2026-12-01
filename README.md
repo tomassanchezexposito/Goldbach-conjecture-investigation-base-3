@@ -87,3 +87,11 @@ The first missing theorem O78.1 is nonemptiness of the exact reflected sieve at 
 Earlier research stages (1–55), spreadsheet/video source materials, and supporting manuscripts have **not** been automatically imported or revalidated by the initial repository setup. Stages 56–76 are indexed by the canonical ledger using pinned commit references on historical research branches. Each source should be brought in with provenance, independently checked, and classified before being treated as a proved result.
 
 All mathematical writing and commit messages within this repository are in English.
+
+## Repository organisation and reproducibility update (1 December 2026)
+
+The historical `lean/` directory is retained as a pointer; active certified modules are in [formalization/](formalization/). Stage evidence lives in `results/` and versioned publication evidence directories; historical paths and manifests remain unchanged. The disposition of Stages 83–84 has not been established from the available trees. The canonical LEDGER's dated administrative entries supersede the original snapshot header. The computational CI distinguishes fast regression checks and full manually requested historical runs. See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for precise commands and evidence scope. New releases use relative-path SHA256SUMS and a build manifest; retain the archived v1.2 ZIP, rather than deleting provenance or duplicating future release directories.
+
+## Current review bundle (1 December 2026)
+
+[Editorial v1.3.1 archive](publications/2026-12-01-sanchez-v1.3.1/) and [Stages 119–130 research evidence](results/stages119-130/ResearchReport.md). Independent editorial and computational checks are recorded in their respective manifests. Cumulative integration is subject to CI and review; no universal or publication-status claim is promoted.
