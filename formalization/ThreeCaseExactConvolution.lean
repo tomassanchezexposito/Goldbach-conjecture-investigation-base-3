@@ -103,8 +103,8 @@ theorem binary_coeff_le_length (p q : Polynomial ℕ) (L k : ℕ)
       · intro v hv
         exact Finset.mem_range.mpr (Finset.mem_filter.mp hv).2
       · intro v hv w hw he
-        have h1 := Finset.mem_antidiagonal.mp (Finset.mem_filter.mp hv).1
-        have h2 := Finset.mem_antidiagonal.mp (Finset.mem_filter.mp hw).1
+        have h1 := Finset.HasAntidiagonal.mem_antidiagonal.mp (Finset.mem_filter.mp hv).1
+        have h2 := Finset.HasAntidiagonal.mem_antidiagonal.mp (Finset.mem_filter.mp hw).1
         exact Prod.ext he (by omega)
 
 theorem binary_convolution_digit (p q : Polynomial ℕ) {b n k L : ℕ}
