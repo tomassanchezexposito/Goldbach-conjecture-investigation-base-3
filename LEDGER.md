@@ -204,3 +204,17 @@ Source snapshot `e4e16f19788a8eb8f6021b044d43e46b4df19ce8` on `research/stages13
 | A135.1 | Prior PR #34 head has completed successful Lean/computational workflows 46729690384 and 46729690342; v1.4 deferred. | Integration audit; no mathematical promotion | New branch separately reviewed; no main merge or external publication. |
 
 Stop gate: O78.1 and O75.1 OPEN, G75.0/G118.1 scoped NO-GO, full independent analytic review PENDING. Do not duplicate the deletion-stable route or treat the conditional exponent or finite checks as a universal proof.
+
+## Stages 136–140 — isolated formal audit, uniform tails, controlled benchmark (append only)
+
+Source snapshot `df0cfdc8ffc15e6fa64ac87f2f202963a246d6e8` on `research/stages136-140-audit`; [report](results/stages136-140/ResearchReport.md) blob `f461ab5266887252a137ac4cee3dc5fe390d1d98`. Historical statements and evidence labels unchanged.
+
+| ID | Statement | Evidence label | Dependencies / artifact |
+|---|---|---|---|
+| F136.1 | Isolated pinned Lean audit workflow for four unchanged Stage 133 declarations; local Lean/Lake absent. | Workflow added; certification PENDING actual successful run and axiom evidence; 236 historical audits unchanged. | [.github/workflows/stage136-lean-audit.yml](.github/workflows/stage136-lean-audit.yml), blob 2347bcc34aaabd27412d344037a12a1dd40fabb5; exact draft blob ab14a609f416bfd45afdd8a8d1229f81712afbd6. |
+| K137.1 | For fixed 0<d<1, eta>0, absolute Ramanujan-series tail T_Y(N)=O_{d,eta}(Y^-d N^eta) for positive N and Y>=1; hence polynomial cutoff yields uniform decay. | Elementary derivation; independent review pending; classical arithmetic, no novelty claimed. | Report Stage 137; multiplicative local values, convergent Euler product and divisor-product domination. |
+| C138.1 | Under Dirichlet GRH and inherited analytic applications, candidate bound for every fixed epsilon>0: J cardinality = O_epsilon(X^(8/9+epsilon)). | Conditional candidate; independent review pending. Not endpoint, unconditional, optimal or pointwise result. | C126.1, K111.1/K111.2, K137.1, bounded-variation Fourier decay; integrated cross powers 3/4+2rho and 5/6+rho; square powers 1/2+4rho and 2/3+3rho. |
+| C139.1 | 27,500 distinct even targets in two dyadic intervals, four methods and four rotations (32 timed invocations), identical PP/SS rows. Large interval medians direct 3.117308, full 0.380906, incremental 0.266899, sparse 0.302523 seconds. | Exact finite computational observation; no universal speed or new range claim. | [benchmark.py](results/stages136-140/benchmark.py) blob 9586747dbfcdc01568eaad5cbcc068496243eeec SHA-256 888249924bb9412208f4d9d28ad92ad3092fd4424094df6b309e6ed7b2aafc2a; [Verification.log](results/stages136-140/Verification.log) blob 32cdf9a5cead22ffbf9f69e269648ffd0c9888ca SHA-256 17648dbd05f24d320e5ba81c374668443e8caee081cf3e11ddb082465008076f. |
+| A140.1 | Ten-stage programme 141–150 prepared, not executed; v1.4 deferred. | Administrative planning; no mathematical promotion. | [NEXT_BLOCK_141_150.md](results/stages136-140/NEXT_BLOCK_141_150.md) blob 1140a28660a9e11b780492c9377baa28ef762443. |
+
+Stop gate: O78.1 and O75.1 OPEN, G75.0/G118.1 scoped NO-GO, full independent analytic review PENDING. No new unconditional polynomial bound, automatic main merge or external publication.
