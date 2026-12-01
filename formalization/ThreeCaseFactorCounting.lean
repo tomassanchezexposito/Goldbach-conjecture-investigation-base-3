@@ -27,15 +27,21 @@ theorem mem_shared_triples (N : ℕ) (v : ℕ × ℕ × ℕ) :
     v ∈ SharedTriples N ↔ SharedOK N v := by
   classical
   rcases v with ⟨r,s,t⟩
-  simp only [SharedTriples, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
+  unfold SharedTriples
+  rw [Finset.mem_filter]
   constructor
   · exact And.right
   · intro h
-    obtain ⟨hr,hs,ht,_,_,_,_,he⟩ := h
-    have hr2 := hr.1.two_le
-    have hs2 := hs.1.two_le
-    have ht2 := ht.1.two_le
-    exact ⟨⟨by nlinarith,by nlinarith,by nlinarith⟩,h⟩
+    have hr2 := h.1.1.two_le
+    have hs2 := h.2.1.1.two_le
+    have ht2 := h.2.2.1.1.two_le
+    have he : r*s+r*t=N := h.2.2.2.2.2.2.2
+    change 2 ≤ r at hr2
+    change 2 ≤ s at hs2
+    change 2 ≤ t at ht2
+    exact ⟨Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by nlinarith),
+      Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by nlinarith),
+      Finset.mem_range.mpr (by nlinarith)⟩⟩,h⟩
 
 theorem odd_factors {a r s : ℕ} (hr : Nat.Prime r) (hs : Nat.Prime s)
     (h : C a = r*s) : OddPrime r ∧ OddPrime s := by
@@ -66,7 +72,7 @@ theorem large_product_late {N a r s : ℕ} (hr : Nat.Prime r) (hs : Nat.Prime s)
     omega
 
 theorem odd_pair_coordinate {N x y : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0)
-    (hx : 3 ≤ x) (hy : 3 ≤ y) (hxo : x % 2 = 1) (hyo : y % 2 = 1)
+    (hx : 3 ≤ x) (_hy : 3 ≤ y) (hxo : x % 2 = 1) (hyo : y % 2 = 1)
     (hlt : x < y) (hsum : x+y=N) :
     Candidate N ((x-3)/2) ∧ C ((x-3)/2)=x ∧ C (S N-(x-3)/2)=y := by
   unfold Candidate C S
@@ -139,9 +145,14 @@ theorem triple_surjective {N a : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0)
   have hg := reflected_geometry hN he ((mem_late N a).mp hlo).1
   have ho := odd_factors hr hs hx
   have ho' := odd_factors hr ht hy
+  have hsum : r*s+r*t=N := by
+    rw [← hx,← hy]
+    exact hg.1
   refine ⟨(r,s,t),(mem_shared_triples N _).mpr
-    ⟨ho.1,ho.2,ho'.2,hrz,hsz,htz,hst,by omega⟩,?_⟩
-  unfold tripleCoord C at *
+    ⟨ho.1,ho.2,ho'.2,hrz,hsz,htz,hst,hsum⟩,?_⟩
+  change (r*s-3)/2=a
+  rw [← hx]
+  unfold C
   omega
 
 theorem shared_count_exact {N : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
@@ -176,8 +187,12 @@ theorem triple_index_bound {N : ℕ} {v : ℕ × ℕ × ℕ} (hv : SharedOK N v)
     v.2.1/2 < N/(4*(Z N+1)) := by
   rcases v with ⟨r,s,t⟩
   obtain ⟨_,hs,ht,hrz,_,_,hst,hsum⟩ := hv
-  have hsodd := hs.2
-  have htodd := ht.2
+  change s/2 < N/(4*(Z N+1))
+  have hsodd : s % 2 = 1 := hs.2
+  have htodd : t % 2 = 1 := ht.2
+  change s < t at hst
+  change r*s+r*t=N at hsum
+  change Z N < r at hrz
   have hst' : 4*(s/2+1) ≤ s+t := by omega
   have hmul := Nat.mul_le_mul (show Z N+1 ≤ r by omega) hst'
   have hmul' : (s/2+1)*(4*(Z N+1)) ≤ N := by
@@ -197,17 +212,20 @@ theorem shared_card_bound {N : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
       apply Finset.card_le_card_of_injOn (fun v => (v.1,v.2.1/2))
       · intro v hv
         have hok := (mem_shared_triples N v).mp hv
+        have hi := triple_index_bound hok
         obtain ⟨hr,_,_,hrz,_,_,_,hsum⟩ := hok
         have hd := shared_midpoint_divisor hr he hsum
         have hle := Nat.le_of_dvd (by omega : 0 < N/2) hd
+        change (v.1,v.2.1/2) ∈ (LargeDivs N).product (Finset.range (N/(4*(Z N+1))))
         exact Finset.mem_product.mpr ⟨Finset.mem_filter.mpr
           ⟨Finset.mem_range.mpr (by omega),hr,hrz,hd⟩,
-          Finset.mem_range.mpr (triple_index_bound hok)⟩
+          Finset.mem_range.mpr hi⟩
       · intro v hv w hw h
         have hv' := (mem_shared_triples N v).mp hv
         have hw' := (mem_shared_triples N w).mp hw
-        have hr : v.1=w.1 := congrArg Prod.fst h
-        have hi : v.2.1/2=w.2.1/2 := congrArg Prod.snd h
+        change (v.1,v.2.1/2) = (w.1,w.2.1/2) at h
+        have hr : v.1=w.1 := congrArg (fun x : ℕ × ℕ => x.1) h
+        have hi : v.2.1/2=w.2.1/2 := congrArg (fun x : ℕ × ℕ => x.2) h
         have hso := hv'.2.1.2
         have hso' := hw'.2.1.2
         have hs : v.2.1=w.2.1 := by omega
@@ -217,6 +235,7 @@ theorem shared_card_bound {N : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
         have ht : v.1*v.2.2=v.1*w.2.2 := by omega
         exact Prod.ext hr (Prod.ext hs (Nat.eq_of_mul_eq_mul_left hv'.1.1.pos ht))
     _ ≤ _ := by
+      change ((LargeDivs N) ×ˢ Finset.range (N/(4*(Z N+1)))).card ≤ _
       rw [Finset.card_product,Finset.card_range]
       exact Nat.mul_le_mul_right _ (large_divisors_card hN)
 
@@ -234,6 +253,7 @@ theorem square_card_bound {N : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
     have hmin : min (r*r) (N-r*r)=C a := by
       rw [← hx]
       exact min_eq_left (by omega)
+    change (min (r*r) (N-r*r)-3)/2=a
     rw [hmin]
     unfold C
     omega
@@ -242,6 +262,7 @@ theorem square_card_bound {N : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
       rw [← hy]
       have h : N-C (S N-a)=C a := by omega
       rw [h,min_eq_right (by omega)]
+    change (min (r*r) (N-r*r)-3)/2=a
     rw [hmin]
     unfold C
     omega
@@ -258,7 +279,7 @@ theorem defect_card_bound {N : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
   rw [defect_union]
   exact (Finset.card_union_le _ _).trans (Nat.add_le_add (shared_card_bound hN he) (square_card_bound hN he))
 
-theorem modular_sufficient {N r s t : ℕ} (ht : 0 < t) (h : r*s ≤ N)
+theorem modular_sufficient {N r s t : ℕ} (_ht : 0 < t) (h : r*s ≤ N)
     (hm : (r*s)%t=N%t) : r*s+t*((N-r*s)/t)=N := by
   have hx := Nat.mod_add_div (r*s) t
   have hn := Nat.mod_add_div N t
@@ -270,7 +291,7 @@ theorem modular_sufficient {N r s t : ℕ} (ht : 0 < t) (h : r*s ≤ N)
   have hh := Nat.mul_div_cancel' hdd
   omega
 
-theorem factor_order_unique {r s t u : ℕ} (hr : Nat.Prime r) (hs : Nat.Prime s)
+theorem factor_order_unique {r s t u : ℕ} (hr : Nat.Prime r) (_hs : Nat.Prime s)
     (ht : Nat.Prime t) (hu : Nat.Prime u) (h1 : r ≤ s) (h2 : t ≤ u)
     (h : r*s=t*u) : r=t ∧ s=u := by
   have hd : r ∣ t*u := ⟨s,h.symm⟩
@@ -314,6 +335,66 @@ theorem square_iff_equal_factors {r s : ℕ} (hr : Nat.Prime r) (hs : Nat.Prime 
     subst s
     exact ⟨r,hr,rfl⟩
 
+
+theorem ordered_semiprime {x : ℕ} (h : Semiprime x) :
+    ∃ r s, Nat.Prime r ∧ Nat.Prime s ∧ r ≤ s ∧ x=r*s := by
+  obtain ⟨r,s,hr,hs,h⟩ := h
+  rcases le_total r s with hle | hle
+  · exact ⟨r,s,hr,hs,hle,h⟩
+  · exact ⟨s,r,hs,hr,hle,by rw [h,Nat.mul_comm]⟩
+
+theorem clean_factor_complete {N a : ℕ} (hN : 8 ≤ N) (he : N % 2 = 0) :
+    a ∈ CleanSS N ↔ Candidate N a ∧
+      ∃ r s t u, Nat.Prime r ∧ Nat.Prime s ∧ Nat.Prime t ∧ Nat.Prime u ∧
+        Z N < r ∧ Z N < s ∧ Z N < t ∧ Z N < u ∧
+        r<s ∧ t<u ∧ r≠t ∧ r≠u ∧ s≠t ∧ s≠u ∧
+        C a=r*s ∧ C (S N-a)=t*u := by
+  classical
+  constructor
+  · intro ha
+    obtain ⟨hl,hd⟩ := Finset.mem_filter.mp ha
+    simp only [LateClass,Finset.mem_filter,Bool.false_eq_true,ite_false] at hl
+    have hmem := (mem_late N a).mp hl.1.1
+    have hs := late_class_semantics hN he hl.1.1
+    obtain ⟨r,s,hr,hs',hrs,hx⟩ := ordered_semiprime (hs.1.mp hl.1.2)
+    obtain ⟨t,u,ht,hu,htu,hy⟩ := ordered_semiprime (hs.2.mp hl.2)
+    have hL := late_factors_large hr hs' hx hmem.2.1
+    have hR := late_factors_large ht hu hy hmem.2.2
+    unfold Defective at hd
+    rw [hx,hy] at hd
+    have hnc : ¬ Shared (r*s) (t*u) := fun h => hd (Or.inl h)
+    have hcross := (coprime_four_factors hr hs' ht hu).mp hnc
+    have hne : r ≠ s := fun h => hd (Or.inr (Or.inl ((square_iff_equal_factors hr hs').mpr h)))
+    have hne' : t ≠ u := fun h => hd (Or.inr (Or.inr ((square_iff_equal_factors ht hu).mpr h)))
+    exact ⟨hmem.1,r,s,t,u,hr,hs',ht,hu,hL.1,hL.2,hR.1,hR.2,
+      lt_of_le_of_ne hrs hne,lt_of_le_of_ne htu hne',hcross.1,hcross.2.1,hcross.2.2.1,hcross.2.2.2,hx,hy⟩
+  · rintro ⟨hc,r,s,t,u,hr,hs,ht,hu,hrz,hsz,htz,huz,hrs,htu,h1,h2,h3,h4,hx,hy⟩
+    refine Finset.mem_filter.mpr ⟨late_ss_of_products hr hs ht hu hrz hsz htz huz hc hx hy,?_⟩
+    unfold Defective
+    rw [hx,hy]
+    have hn := (coprime_four_factors hr hs ht hu).mpr ⟨h1,h2,h3,h4⟩
+    have hl := (square_iff_equal_factors hr hs).not.mpr (ne_of_lt hrs)
+    have hh := (square_iff_equal_factors ht hu).not.mpr (ne_of_lt htu)
+    tauto
+
+theorem no_factor_divides_target {N r s t u : ℕ} (hr : Nat.Prime r)
+    (hs : Nat.Prime s) (ht : Nat.Prime t) (hu : Nat.Prime u)
+    (h1 : r≠t) (h2 : r≠u) (h3 : s≠t) (_h4 : s≠u)
+    (h : r*s+t*u=N) : ¬ r ∣ N ∧ ¬ t ∣ N := by
+  constructor
+  · intro hd
+    rw [← h] at hd
+    have hd' : r ∣ t*u := (Nat.dvd_add_iff_right (dvd_mul_right r s)).mp hd
+    rcases hr.dvd_mul.mp hd' with hd' | hd'
+    · exact h1 ((Nat.dvd_prime_two_le ht hr.two_le).mp hd')
+    · exact h2 ((Nat.dvd_prime_two_le hu hr.two_le).mp hd')
+  · intro hd
+    rw [← h,add_comm] at hd
+    have hd' : t ∣ r*s := (Nat.dvd_add_iff_right (dvd_mul_right t u)).mp hd
+    rcases ht.dvd_mul.mp hd' with hd' | hd'
+    · exact h1 ((Nat.dvd_prime_two_le hr ht.two_le).mp hd').symm
+    · exact h3 ((Nat.dvd_prime_two_le hs ht.two_le).mp hd').symm
+
 #print axioms mem_shared_triples
 #print axioms odd_factors
 #print axioms large_product_late
@@ -334,4 +415,7 @@ theorem square_iff_equal_factors {r s : ℕ} (hr : Nat.Prime r) (hs : Nat.Prime 
 #print axioms factor_order_unique
 #print axioms coprime_four_factors
 #print axioms square_iff_equal_factors
+#print axioms ordered_semiprime
+#print axioms clean_factor_complete
+#print axioms no_factor_divides_target
 end ThreeCaseFactorCounting
