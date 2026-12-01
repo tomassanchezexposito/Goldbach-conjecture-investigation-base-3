@@ -47,7 +47,7 @@ for X in (100000,200000):
     def factor(n):
         f=1.
         while n>1:
-            p=int(spf[n])
+            p=int(spf[n]);
             if p>2:f*=(p-1)/(p-2)
             while n%p==0:n//=p
         return f
