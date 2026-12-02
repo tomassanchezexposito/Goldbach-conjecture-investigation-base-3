@@ -44,7 +44,7 @@ def matrix_reference(n,edges,targets):
     aug,pivots=B.row_join(rhs).rref()
     if n in pivots: return None
     free=set(range(n))-set(pivots)
-    fixed=tuple((col,F(aug[i,n])) for i,col in enumerate(pivots)
+    fixed=tuple((col,F(int(aug[i,n].p), int(aug[i,n].q))) for i,col in enumerate(pivots)
                 if all(aug[i,j]==0 for j in free))
     return len(free),fixed
 
