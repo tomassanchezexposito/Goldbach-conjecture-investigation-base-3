@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           mkdir -p "$GITHUB_WORKSPACE/transport-audit-output"
           f="$GITHUB_WORKSPACE/results/stages301-400/ThreeCaseTransport.lean"
-          test "$(git hash-object "$f")" = 85fb59000aa5c613f596e4a32d1604b41f8a0c44
+          test "$(git hash-object "$f")" = 91ba07047da3cbcc8cfb3941db03ee2afdca725c
           lake env lean --version
           lake env lean -DwarningAsError=true "$f" 2>&1 | tee "$GITHUB_WORKSPACE/transport-audit-output/Lean.log"
           python3 - <<'PY'
