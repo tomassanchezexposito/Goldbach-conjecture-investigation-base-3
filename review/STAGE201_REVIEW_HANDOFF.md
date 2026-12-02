@@ -2,15 +2,17 @@
 
 Status: invitation drafts only. No person has been contacted, has agreed to review, or has endorsed the work. Neither conjecture is proved. Reviewers must confirm independence/conflicts; an informal critique is not journal peer review. Author approval of recipients and attachments is required before sending. Start with one invitation per paper, not a bulk mailing.
 
-## Frozen review object
+## Frozen review object: reviewer copies r1
 
-Commit ac32431a5bef4b9bcfc44db4756b9f216148e055 (draft PR #43). Paper I source blob 52980c35e7b2cf4fe7a2ecba69341c161abb03b3, SHA-256 79801f797fbcc1896afda3d662ffb15a0265c5e1446bdc7ac872f8992aa67f18. Paper II source blob b1ebc702cb4d4bcffdccec0c4965125611d717d7, SHA-256 b811cad674f429b271b97705690b03615879007d0ce178f313a71740ff666725. Both are review drafts in English, not submissions. The immutable v1.3.1 remains a separate historical copy.
+Stage 200 source commit ac32431a5bef4b9bcfc44db4756b9f216148e055 is preserved. Stage 201 final source revision 4f29e103c75e8cb8bdea5ba3239d2f69de48611f contains both corrected manuscripts, no mathematical evidence promotion. Paper I source blob 13387c31b912deeb12061d4286187c639f95f321, SHA-256 6df16d668cb696a6361c97a4ee5ee790f199cb93cbe355d66b49d0aa661271e5. Paper II source blob 3e94d92dfd31941c3505a4a8a1bf88c2dd11aaa5, SHA-256 519d334225649d2722cc70e06865929670e20ca240e54d7e70e622e0e5d8cf95. Both are review copies in English, not submissions.
 
-- Paper I: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/blob/ac32431a5bef4b9bcfc44db4756b9f216148e055/publications/stages191-200-paper-I/manuscript.md
-- Paper II: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/blob/ac32431a5bef4b9bcfc44db4756b9f216148e055/publications/stages191-200-paper-II/manuscript.md
-- Exact source archive: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/archive/ac32431a5bef4b9bcfc44db4756b9f216148e055.zip
+- Paper I: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/blob/4f29e103c75e8cb8bdea5ba3239d2f69de48611f/publications/stage201-review/Paper-I.md
+- Paper II: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/blob/4f29e103c75e8cb8bdea5ba3239d2f69de48611f/publications/stage201-review/Paper-II.md
+- Stage 200 source archive: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/archive/ac32431a5bef4b9bcfc44db4756b9f216148e055.zip
 - Cumulative Lean evidence: https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46751259174 (245 distinct explicit audits; 244 theorems, one definition). No analytic theorem certified. Two AI-assisted audits do not substitute for a human referee. The second pass reports 64/64 source hashes; no independent local Lean rebuild.
-- PDF build workflow: .github/workflows/stage201-review-pdfs.yml, pinned source hashes, two LaTeX passes, page images, text extraction, PDF SHA-256. Do not send an uninspected build as a final manuscript. If the build is not successful, send the frozen Markdown link only in the initial invitation, and ask whether the reader would like the validated PDF after preflight.
+- Initial Stage 200 PDF build: run 46833753857, job 143296969937, artifact 15581162026; all original source and 16 module checks passed; 6 and 8 pages; one 5.87616pt overfull line in Paper II. Artifact was downloaded; all six SHA-256 entries verified, overview of all 14 pages inspected.
+- Corrected r1 copies built locally from the exact source blobs, Pandoc 3.1.11.1, pdfTeX 1.40.26, SOURCE_DATE_EPOCH=1796194800, two passes per paper, A4. Numbering of Paper I references normalised; Paper II long inline formula set in display, bibliography access clarified. Local/remote Paper II transient dollar-escaping discrepancy corrected before final hash. No Overfull/Undefined/LaTeX Warning matches in final logs; rendered all 14 pages and inspected contact sheets. No evident clipping or overlap. Extracted text and nonempty pages checked. Local Paper-I.pdf: 6 pages, 320921 bytes, SHA-256 0243a1c3a4ee15a2811ff7732de3bf172224f143ddb206a240c22133708a4ca6. Local Paper-II.pdf: 8 pages, 304082 bytes, SHA-256 ec59a3490daa319914baac4d8a59991160b5bec522d1db5c709bf085653f1c0d. These PDFs are available in the Stage 201 user delivery; not binary blobs committed to the repository. The revised workflow rebuilds r1 in CI, but do not assume identical output bytes across toolchain versions.
+- Attach only the selected paper's r1 PDF and offer the frozen source archive and review questions. Avoid sending the full archive unsolicited. The new exact-source copies are ready for a request for independent feedback, not cleared for journal submission or universal proof claims.
 
 ## Candidate readers and suitability (not appointments)
 
@@ -65,4 +67,4 @@ Review verdicts should identify exact source revision, claim ID, hypotheses, fir
 
 ## Release gate
 
-Verify the new PDF build, inspect all pages visually, record archived byte hashes and review any warnings; if any gate fails, retain review-draft status and do not claim readiness for journal submission. Preparing invitations is completed; sending and responses are not. No automated publication, merge into main, or promotion of analytical evidence.
+The local r1 build and overview visual gate passed; exact PDF bytes are identified above. Human review, primary monograph checks and journal submission gates remain pending. A new CI build is separate from the verified local bytes. Preparing invitations is completed; sending and responses are not. No automated publication, merge into main, or promotion of analytical evidence.
