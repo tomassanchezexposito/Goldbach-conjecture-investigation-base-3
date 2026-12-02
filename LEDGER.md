@@ -509,3 +509,18 @@ Base d656a554a19e6d773bb03e8e5670a80384b8433f, branch review/stage1000-audit-rec
 
 Stop gate: the independent review for stages 191–1000 is still missing, as are human analytic review and local Lean rebuild. No automatic publication, merge, or contact. Both conjectures remain open. User requested to stop before the next research block.
 
+
+
+## Block 1001–2000 — Stage 1001 review gate (early stop; append only)
+
+Base d625eb90f85f1997a1b10a7a1d37a9f49d6499ea; branch research/stages1001-2000-review-gate; report blob 3aad61dd784314b225b29fa2b62ae3c01291fa72, commit a7d8a858042ee1203ec34fcb6155989702f18adf. New user planning cadence 1000 slots per block, not a count of theorems or completed stages. L0–L2 only.
+
+| ID | Exact subject and scope | Evidence and limitations |
+| --- | --- | --- |
+| A1001.1 | Stage 1000 selected manifest: 48/48 expected Git blob identifiers matched at d656a554a19e6d773bb03e8e5670a80384b8433f. | Connector metadata comparison, no complete tree or independent raw SHA-1 recomputation; 112-path package unavailable. Single oversized batch failed; four 12-path batches succeeded. |
+| A1001.2 | Eight original Lean job logs inspected: 245+2+3+3+3+2+2+2=262 distinct printed targets, no duplicates across jobs, permitted axioms only. | Historical CI reinspection; initial line parser missed two wrapped lists, fixed by stripping timestamps and parsing multiline lists. No new Lean certification or independent local build. |
+| C1001.3 | Separate recurrence/Newton factorial-moment verification: 45 historical plus 16 additional intensity-degree fixtures, 183 widths, 409 orthogonality checks, 3965 integer brackets, 3904 shifts, 61 majorant means; exact rational arithmetic, no discrepancies. | Finite computational observation. [Source](results/stages1001-2000/verify_newton.py) blob d9e4a540bb6fe457ee1bb9e7c811d790511f4587, SHA-256 756dc12366f98135b212d93ef983d7641f5e5289411111173da93e76d5321bff; [log](results/stages1001-2000/Verification.log) blob 388b6dddab9f5ea2e9a747f3c41ddecb800c91b8, SHA-256 3e749deff3a44855d2e543632760dc8167cd461c4e4f860ca0dc0753267d6068. No new proof or arithmetic factor-row reproduction. |
+| G1001.1 | Review gate remains blocked: PR #52/#53 no registered reviews and no supplied new audit covering stages 191–1000; O951.1 unchanged and dependent route already closed by G960.1. | Stop under existing protocol. Stage 1001 support checks executed, gate NOT passed. Stages 1002–2000 NOT EXECUTED; no promotion, no restart of same moment or deletion-stable pointwise argument. |
+
+See [research report and conditional planning windows](results/stages1001-2000/ResearchReport.md). Both conjectures remain open; O78.1/O75.1/O951.1 unchanged. No main merge or publication.
+
