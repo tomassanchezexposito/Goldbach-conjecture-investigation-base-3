@@ -23,7 +23,6 @@ theorem path_probability_numerator (k : ℕ) :
   induction k with
   | zero => norm_num
   | succ k ih =>
-    change (k + 1 + 2) * 2 ^ (k + 1) ≤ 2 * 3 ^ (k + 1)
     have h : (k + 3) * 2 ≤ (k + 2) * 3 := by omega
     calc
       (k + 1 + 2) * 2 ^ (k + 1) = ((k + 3) * 2) * 2 ^ k := by rw [pow_succ]; ring
