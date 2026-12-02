@@ -18,7 +18,7 @@ Gate A: no new independently justified arithmetic lower bound for the intersecti
 
 Let F(N)=product over odd prime divisors l of N of (l-1)/(l-2), C2 be the twin-prime constant, and M(N)=C2 F(N) N/(log N)^2 as in the ledger. Define C_b(N)=W_b(N)-P(N)>=0. For every sufficiently large even N, uniformly in real b in [0,1], the internal derivation gives
 $$0\le C_b(N)\ll M(N)\left((b-1/2)_++1/\log N\right),$$
-with an absolute implied constant. C_b=0 exactly for b<=1/2 (this is sufficient, not a converse: some b>1/2 may also have no contamination). This is an upper sieve bound, not a new lower-bound theorem, and not a statement about SS(N). Full independent analytical review pending.
+with an absolute implied constant. C_b=0 identically throughout b<=1/2 (this is sufficient, not a converse: some b>1/2 may also have no contamination). This is an upper sieve bound, not a new lower-bound theorem, and not a statement about SS(N). Full independent analytical review pending.
 
 Proof. For b>1/2 put beta=b/(1+b). Sum over the possible smaller prime factors x^(1/3)<r<=x^beta. For r|N, primality of p=N-rq implies p=r. Each such r contributes at most one q; for N>6 there are at most two such odd prime divisors, because the product of three distinct such divisors would exceed x>N/2 and divide N/2.
 
