@@ -524,3 +524,19 @@ Base d625eb90f85f1997a1b10a7a1d37a9f49d6499ea; branch research/stages1001-2000-r
 
 See [research report and conditional planning windows](results/stages1001-2000/ResearchReport.md). Both conjectures remain open; O78.1/O75.1/O951.1 unchanged. No main merge or publication.
 
+
+
+## Stage 1002 — independent multi-target residue-orbit covers (append only)
+
+Base a7b3a5730ca4ad0bbed594087fea2c44ea9b3bfe; branch research/stages1001-2000-review-gate; report [stage1002/ResearchReport.md](results/stages1001-2000/stage1002/ResearchReport.md) blob 9437326bc8cad125d7945dee977310ae125441a7, commit b641f984e4cd8c877460bc0466abfd54e1e59964. User authorised independent lines, not promotion of pending analytical claims. L0–L1. Novelty gate against Stage 301–400 and earlier erasure results; no full-literature priority claim.
+
+| ID | Exact subject and scope | Evidence and limitations |
+| --- | --- | --- |
+| K1002.1 | Finite positive odd support S, finite set T of at least two distinct positive even targets, a=min T, g=gcd(T-a). Pair-sum graph splits by involution r -> a-r mod g. Nonself orbits bipartite, odd cycles confined to at most two self residues. Vertex cover and matching counts and nonnegative weighted cover additive; on paired blocks classical König and min-cut apply. | Elementary deduction from known graph theory, independently finite-tested; general independent proof review pending. No claim all self blocks are bipartite or polynomial general cover algorithm. |
+| K1002.2 | If S consists of genuine odd primes and gcd(T)>2 then graph bipartite: mod 4 if common divisor multiple of 4, otherwise opposite nonzero residues mod an odd prime dividing every target. Hence tau=nu by classical König. | Sufficient condition; not necessary; prime-specific step not valid for arbitrary odd support. General independent proof review pending. |
+| K1002.3 | A<B<C give a unique possible triangle, vertices (A+B-C)/2,(A+C-B)/2,(B+C-A)/2, iff all belong to S. Odd closed walk fixes twice initial vertex by alternating target sum; membership and distinctness checks required for a cycle. Unrestricted tau=nu refuted: actual full prime support <=63, T={16,56,66} subset H, eleven edges, nu=6, tau=7, triangle (3,13,53). | Exact finite counterexample and explicit component proof; independently tested by Python and C++. No Goldbach counterexample. General triangle deduction finite-tested, independent universal proof review pending. |
+| C1002.4 | 8192 abstract support/triple fixtures and 79 actual full-prime H triples (30 with gcd>2), 8271 rows, five fields compared: edge count, cover, weighted cover, matching, triangles. 4064 nonempty self blocks, 2626 nonempty paired blocks, 67 strict gap fixtures, 100 triangles (instances). No disagreement. | Finite computational observation. C++ blob 33239400f01cb7d530c73cfe2b9765e412b208df, SHA-256 a005ed433405c1166c4b17b27d2559c6dd267b7ef3a7426a7949c27c366637a9; Python blob 3273938f9cae4aef8b831e02904c919236134207, SHA-256 73a2c05bfef861fd9c3ffe3f6ff2f87ef8a3b3f7f4d4fa6bc93eafd9ba48006e; log blob 46bdadd1227a9e3ead894100e5de5b1ea3c4794e, SHA-256 1501471e6679fc413853b38e489a37c5167a47f8866eb24a1dfbf11efd67d85d. Final 10.38 s, exit 0; row SHA-256 0de51b816087e97d8fffbc28361bac5dd4ea2d4f7293cb5879540d58ed2bda49. No new Lean certification or external audit. |
+| G1002.1 | Scoped stop: graph structure and common-divisor condition survive restriction to prime subsets; no new pointwise arithmetic input. O78.1/O75.1/O951.1 unchanged. | Independent finite line executed at 1002; 1003–2000 not executed. Next novelty gate: further structural reduction of non-bipartite self blocks, or switch to independent exact reflected-sieve verification if duplicate. Do not retry cover/matching as universal proof. |
+
+Both conjectures remain open. No automatic main merge or publication. Historical evidence preserved.
+
