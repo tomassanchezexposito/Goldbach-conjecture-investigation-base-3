@@ -1,0 +1,5 @@
+graphs 1099 rational_systems 2193 inconsistent 403 row_sha256 56a163a728fefb4ff1dd77400938961626bfabd31447512c547714c3b350ffd3
+matching_families 352 sign_moments 35595 pair_probabilities 6346 row_sha256 b8fb5f6befe826469ed21487f8c9999c376b26a48585a75fc809ca1162b5f52a
+historical_seven_cycle (3, 67, 11, 59, 19, 31, 47) labels [70, 78, 70, 78, 50, 78, 50] dimension 0
+PASS: exact propagation vs rational RREF; exhaustive sign vectors vs product-moment formula
+elapsed_seconds 2.30; exit 0
