@@ -7,8 +7,9 @@
 ## Current archived working paper (v1.3.1, 1 December 2026)
 
 - [v1.3.1 manuscript](publications/2026-12-01-sanchez-v1.3.1/manuscript.md) and [PDF](publications/2026-12-01-sanchez-v1.3.1/Sanchez_Conjecture_v1.3.1_EN.pdf). This is the immutable editorial review copy; submission or posting is not asserted.
-- [Editorial review draft: Paper I — exact reflected sieving, formal verification and computation](publications/stages191-200-paper-I/manuscript.md).
-- [Specialist review draft: Paper II — signed prime–semiprime balance](publications/stages191-200-paper-II/manuscript.md).
+- [Paper I — exact reflected sieving, formal verification and computation, reviewer copy r1](publications/stage201-review/Paper-I.md); [historical Stage 200 draft](publications/stages191-200-paper-I/manuscript.md).
+- [Paper II — signed prime–semiprime balance, reviewer source r2](publications/stage201-review-r2/Paper-II.md); [previous r1 source](publications/stage201-review/Paper-II.md) and [historical Stage 200 draft](publications/stages191-200-paper-II/manuscript.md). r2 updates literature and endpoint explanations; PDF build and visual preflight pending. Existing r1 PDF evidence remains unchanged.
+- [Stage 1000 audit reconciliation and v1.3.1 reference erratum](review/STAGE1000_RECEIVED_AUDIT_RECONCILIATION.md). The received audit matches the already archived Stage 190 second pass, not an external review of stages 191–1000.
 - [External AI-assisted audit evidence](results/stages191-200/ExternalAudit.md), [canonical ledger](LEDGER.md), and [pinned cumulative CI, 245 distinct explicit audit targets](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46751259174). These cover 244 theorems and one definition, not the analytic circle-method proofs.
 - [Complete 16-module SHA-256 manifest](formalization/SHA256SUMS.stage200): run sha256sum -c SHA256SUMS.stage200 inside formalization/. The original SHA256SUMS is retained because historical CI pins its blob. The three supplementary modules remain pinned by their Git blobs in stage181-cumulative-lean.yml.
 
