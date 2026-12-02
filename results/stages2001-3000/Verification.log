@@ -1,0 +1,12 @@
+actual_fixture 128 classes 2 full_even_limit 260 rows 255 packed_bytes 3825
+actual_fixture 256 classes 3 full_even_limit 516 rows 511 packed_bytes 27594
+actual_fixture 512 classes 4 full_even_limit 1028 rows 1023 packed_bytes 141174
+actual_fixture 1024 classes 5 full_even_limit 2052 rows 2047 packed_bytes 339802
+actual_fixture 2048 classes 6 full_even_limit 4100 rows 4095 packed_bytes 1220310
+actual_fixture 4096 classes 5 full_even_limit 8196 rows 8191 packed_bytes 1359706
+fixtures 322 abstract 316 actual 6 rows 19220 class_cells 279548 actual_rows 16122 staircase_checks 81895 rectangular_mask_checks 425357 mixed_radix_cells 466457
+H_instances 4842 distinct_H 2596 zero_PP_instances 0 PP_sum_over_H_instances 278341 max_packed_bytes 1359706
+unequal_support_fixtures 120 unequal_cells 50559 actual_padded_bytes_sidon 3092411 actual_padded_bytes_mixed_radix 849694
+row_sha256 3d2229f0bb533c3d6b93aa79086cfcd69f4292785daec9a43e48e69788b761e2
+PASS: Sidon packing, direct distinct pairs, diagonal correction, no unused channels, rectangular masks, mixed-radix products, and nonidentifiability witness
+elapsed_seconds 2.51; exit 0
