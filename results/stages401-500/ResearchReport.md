@@ -83,7 +83,12 @@ Exact output:
 
 ## 471–480. Formal scope
 
-[ThreeCaseRestrictedGap.lean](ThreeCaseRestrictedGap.lean) blob 49e589f1bd738e15e9678f6987ffca9f60c12109, workflow blob 614178d6d7122a704d64226b8f0539fab2868784. The three declarations are last_multiple_four, gap_exclusion and gap_residual_nonprime. Pinned source ac61f8ca709aa12ccef415f1bdecfffa96090d03; run 46842402816, job 143326055785. At this checkpoint in progress; no new audit counted before observed success. No formal certification of the gap theorem, PNT, upper sieve or density result. Historical 250 audits retained.
+[ThreeCaseRestrictedGap.lean](ThreeCaseRestrictedGap.lean) blob 49e589f1bd738e15e9678f6987ffca9f60c12109, workflow blob 614178d6d7122a704d64226b8f0539fab2868784. Pinned source ac61f8ca709aa12ccef415f1bdecfffa96090d03; observed successful run 46842402816, job 143326055785, all steps success. Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Selected exact output (UTC):
+    08:35:03.8461668 'ThreeCaseRestrictedGap.last_multiple_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+    08:35:03.8462707 'ThreeCaseRestrictedGap.gap_exclusion' depends on axioms: [propext, Quot.sound]
+    08:35:03.8463590 'ThreeCaseRestrictedGap.gap_residual_nonprime' depends on axioms: [propext, Quot.sound]
+    08:35:04.1320302 PASS: three distinct elementary gap declarations, not a Goldbach existence proof.
+F478.1: three new elementary declarations machine-certified with warnings-as-errors and exact-name authorized-axiom checks. Aggregate 245+2+3+3=253 distinct explicit audits (252 theorems, one definition) across separate successful runs, not a unified 253-target run. No certification of the external large-gap theorem, PNT, upper sieve, or density derivations. Historical modules unchanged.
 
 ## 481–500. Review, dispositions and future programme
 
