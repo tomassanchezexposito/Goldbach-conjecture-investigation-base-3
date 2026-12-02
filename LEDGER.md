@@ -494,3 +494,18 @@ Base c55a2cb20744f0eebba8a98c2d6cbfa636213ae6; source snapshot b7bf3abfe59c7997e
 | A1000.2 | Next 1001–1100 NOT EXECUTED: reconcile returned independent audit before new research, repair/withdraw challenged results, preserve historical records. | No claim of 100 completed individual theorems; no automatic main merge or release. |
 
 Stop gate: O78.1/O75.1/O441.1/O551.1/O611.1/O761.1/O851.1/O951.1 remain open. Neither conjecture proved; preserve scoped NO-GO labels, exact finite domains and independent-review requirements. Next 1001–1100 NOT EXECUTED.
+
+
+## Stage 1000 review-gate reconciliation (unnumbered editorial addendum; append only)
+
+Base d656a554a19e6d773bb03e8e5670a80384b8433f, branch review/stage1000-audit-reconciliation. L0–L1 evidence reconciliation, no new numbered research stage. No novelty or theorem claim; O78.1/O75.1/O951.1 unchanged and open, prior scoped parity/deletion stops retained. The next block 1001–1100 has NOT begun.
+
+| ID | Exact subject and scope | Evidence and limitations |
+| --- | --- | --- |
+| A1000-REC.1 | Received transcript SHA-256 7cbfb3f883c6aeb9f5d42ce0b5931d05fdb22f9b1b8ddd9bcf8d48e17f44be39 matches the already archived Stage 190 Pass 2 digest in results/stages191-200/ExternalAudit.md (blob 4dbc9d740bcc768bb2041b6b3b72336f0b0fb6b2). | Historical external AI-assisted review only, not a second new audit or review of stages 191–1000. No repeated evidence count. A192–A201 dispositions retained. |
+| A1000-REC.2 | Directly rechecked Montgomery–Vaughan Theorem 13.7 (13.19)–(13.21), extracted book text; Salmensuu journal Section 4, Lemmas 4.2–4.3 and proof; Vaughan Theorem 3.1 digitised text, corroborated by Salmensuu dissertation Theorem 4.1. | Literature check. PDF screenshots and Gao–Zhao v4 reopening failed; Iwaniec–Kowalski exact page remains unchecked. C158.1 remains a conditional candidate, K166.1 an unconditional-on-GRH fixed-order candidate. No analytic proof promotion. |
+| A1000-REC.3 | New [Paper II r2 source](publications/stage201-review-r2/Paper-II.md) blob 55c2eafd04c9149236c4e3b1cfc330f759b3f0e0 (commit f3dd9bef00bab755492c5c4fe6c190e84c70f46c); direct Montgomery–Vaughan citation, Vaughan and Salmensuu input clarification; read-back text exact. [Reconciliation and errata](review/STAGE1000_RECEIVED_AUDIT_RECONCILIATION.md) blob 3d35d733e6e28200f63544a5c617d1f4484df79b (commit d6f7efa075b7b123a4fc3f3648936b9997fcb34a). README updated blob 91febc0929938a5bb5e88dc1bcaf07aa1cd127d5. | Editorial source revision, no PDF rebuild/preflight; r1 and historical v1.3.1 immutable. Corrected the auditor's finite cutoff-ratio overstatement (coarse bracket 1/2 < L_N/X^(1/3) < 1 is valid for X>=8, X/2<N<=X). No change to theorem statements. |
+| A1000-REC.4 | Historical manifest omission already resolved by A194.1 with separate 16-module manifest; F181.1 failure and F192.1 success both retained. Corrected historical v1.3.1 ref [9] via explicit erratum; Paper I r1 already points to v1.3.1. | Do not overwrite pinned historical manifest or archived PDF. No independent local Lean rebuild, new finite experiment or additional certified declaration in this addendum. Historical cumulative count 262 only. |
+
+Stop gate: the independent review for stages 191–1000 is still missing, as are human analytic review and local Lean rebuild. No automatic publication, merge, or contact. Both conjectures remain open. User requested to stop before the next research block.
+
