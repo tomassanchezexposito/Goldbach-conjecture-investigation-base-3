@@ -5,7 +5,7 @@ The complete packing algorithm and prime distribution are outside the formal sco
 namespace ThreeCaseWindow
 
 theorem canonical_partition (a b u v : ℤ)
-    (hab : a < b) (hu : u ≤ a + b) (hv : a + b ≤ v) :
+    (hab : a < b) (hv : a + b ≤ v) :
     2 * a < u ∨ (u ≤ 2 * a ∧ 2 * a < v) := by
   omega
 
