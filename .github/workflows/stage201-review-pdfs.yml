@@ -1,0 +1,54 @@
+name: Stage 201 pinned review PDF build
+on:
+  pull_request:
+    branches: [research/stages191-200-editorial]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review-pdfs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pandoc texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra lmodern poppler-utils
+      - name: Verify source hashes and build both papers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p review-output
+          test "$(git hash-object publications/stages191-200-paper-I/manuscript.md)" = 52980c35e7b2cf4fe7a2ecba69341c161abb03b3
+          test "$(git hash-object publications/stages191-200-paper-II/manuscript.md)" = b1ebc702cb4d4bcffdccec0c4965125611d717d7
+          printf '%s\n' '79801f797fbcc1896afda3d662ffb15a0265c5e1446bdc7ac872f8992aa67f18  publications/stages191-200-paper-I/manuscript.md' 'b811cad674f429b271b97705690b03615879007d0ce178f313a71740ff666725  publications/stages191-200-paper-II/manuscript.md' | sha256sum -c -
+          (cd formalization && sha256sum -c SHA256SUMS.stage200)
+          export SOURCE_DATE_EPOCH="$(git show -s --format=%ct ac32431a5bef4b9bcfc44db4756b9f216148e055 2>/dev/null || echo 1796194800)"
+          pandoc --version | head -n 2
+          pdflatex --version | head -n 2
+          for paper in I II; do
+            cp "publications/stages191-200-paper-$paper/manuscript.md" "review-output/Paper-$paper.md"
+            pandoc "review-output/Paper-$paper.md" --from=markdown --standalone -V documentclass=article -o "review-output/Paper-$paper.tex"
+            (
+              cd review-output
+              pdflatex -interaction=nonstopmode -halt-on-error "Paper-$paper.tex" > "Paper-$paper.build1.log"
+              pdflatex -interaction=nonstopmode -halt-on-error "Paper-$paper.tex" > "Paper-$paper.build2.log"
+            )
+            pdfinfo "review-output/Paper-$paper.pdf" | tee "review-output/Paper-$paper.pdfinfo"
+            pdftotext -layout "review-output/Paper-$paper.pdf" "review-output/Paper-$paper.txt"
+            test -s "review-output/Paper-$paper.txt"
+            pdftoppm -r 100 -png "review-output/Paper-$paper.pdf" "review-output/Paper-$paper-page"
+            grep -nE 'Overfull|Undefined|LaTeX Warning' "review-output/Paper-$paper.log" || true
+          done
+          (cd review-output && sha256sum Paper-I.md Paper-II.md Paper-I.tex Paper-II.tex Paper-I.pdf Paper-II.pdf > SHA256SUMS && cat SHA256SUMS)
+          echo "PASS: exact source hashes, two PDF builds and page renders; manual visual review still required."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage201-review-pdfs
+          path: review-output/
+          if-no-files-found: warn
+          retention-days: 30
