@@ -65,7 +65,7 @@ Write $e(\alpha)=\exp(2\pi i\alpha)$, $F_i(\alpha)=\sum_n f_i(n)e(\alpha n)$. Th
 $$\ll MU(MU/q+U+q)\log(2qU)+M^2U.$$
 This is the estimate in the proof of [3, Lemma 4.2] before its logarithmic specialization. Cauchy–Schwarz in $m$, expansion in $n,n'$ and the geometric sum bound leave the quantity
 
-$MU\sum_{1\le k\le2U}\min(M,\|\alpha k\|^{-1})+O(M^2U).$
+$$MU\sum_{1\le k\le2U}\min(M,\|\alpha k\|^{-1})+O(M^2U).$$
 
 The rational-spacing bound gives the displayed expression. The product constraint becomes an upper endpoint for the $m$-sum, so remains valid. The journal text was checked in this editorial block. Lemma 4.3 gives arbitrary log saving for von Mangoldt sums when the denominator is between sufficiently large log powers and $Y$ divided by such powers. The polynomial prime input is the standard bound
 $$\left|\sum_{n\le Y}\Lambda(n)e(\alpha n)\right|
