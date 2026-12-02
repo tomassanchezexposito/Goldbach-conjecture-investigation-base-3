@@ -1,7 +1,7 @@
 name: Stage 1004-2000 wheel-core arithmetic components
 on:
-  push:
-    branches: [research/stages1001-2000-review-gate]
+  pull_request:
+    branches: [review/stage1000-audit-reconciliation]
     paths:
       - 'results/stages1001-2000/stages1004-2000/ThreeCaseWheelCore.lean'
       - '.github/workflows/stage1004-2000-wheel-core-audit.yml'
