@@ -1,0 +1,7 @@
+local_root_checks 108 local_ratio_checks 54 CRT_moment_checks 80
+actual_prime_roots 166 max_root 997 factorizations 332 joint_expansions 830 tail_checks 2490
+sample_means 1.530661495581 1.086970178771 covariance -0.005990582847 exact_sign -1
+truncated_model_through_257 1.530753782965 1.086902029615 1.657820742183 -0.005958651363
+row_sha256 4ee5a309f18312e36cac1881e5df1a94a51844d9e7fe4d5a413d484e8a20fc40
+PASS: independent polynomial gcd, CRT, exact factorizations, mixed expansions and rational tail checks
+elapsed_seconds 3.13; exit 0
