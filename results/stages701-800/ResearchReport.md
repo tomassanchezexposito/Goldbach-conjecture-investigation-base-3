@@ -71,7 +71,11 @@ C++ source blob 2b0b8c48d302fd80e2d267bfb618d5cbfa1e4695, SHA-256 5bfdda546f64d2
 
 ## 771–780. Formal checkpoint
 
-ThreeCaseSingularTail.lean blob e5444ecf67b710c341d8ff82c56bdb9802f11315; workflow blob d7e2c47b7e8b56ece1d3a94029053848a3297b10, source 689c24776b546062a47d58f1356f62b02e26601d. Two elementary local rational statements only: reciprocal_threshold and factor_mean. CI evidence pending at this checkpoint, no new audit counted before observed successful run. Historical 258 distinct audits retained. No certification of the model limits or actual correlation.
+ThreeCaseSingularTail.lean blob e5444ecf67b710c341d8ff82c56bdb9802f11315; workflow blob d7e2c47b7e8b56ece1d3a94029053848a3297b10, source 689c24776b546062a47d58f1356f62b02e26601d. Observed SUCCESS run 46854396202, job 143367058253, all steps successful. Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Selected exact output (UTC):
+    09:48:12.2609825 'ThreeCaseSingularTail.reciprocal_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+    09:48:12.2610579 'ThreeCaseSingularTail.factor_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+    09:48:12.6230507 PASS: two distinct elementary singular-tail statements, not an asymptotic proof.
+F778.1: two new elementary local rational statements independently machine-certified. Aggregate 245+2+3+3+3+2+2=260 distinct explicit audits (259 theorems, one definition) across separate successful runs, not a unified 260-target run. No certification of the model limits or actual correlation. Historical modules unchanged.
 
 ## 781–800. Review, dispositions and next programme
 
