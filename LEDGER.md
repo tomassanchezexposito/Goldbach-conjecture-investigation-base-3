@@ -540,3 +540,18 @@ Base a7b3a5730ca4ad0bbed594087fea2c44ea9b3bfe; branch research/stages1001-2000-r
 
 Both conjectures remain open. No automatic main merge or publication. Historical evidence preserved.
 
+
+
+## Stage 1003 — central-strip conditioning and folded-order exact covers (append only)
+
+Base e85bd459cb6f0d4ef9b042e45f384a0d6b99fe51; branch research/stages1001-2000-review-gate; [report](results/stages1001-2000/stage1003/ResearchReport.md) blob 64f4dcbb28b30c777727a6fa07ebe9671aacdc9f, commit 787a331365a57e86376ff8227b4bb9564dc2f102. L0–L1. Novelty gate against K1002.1–3 and classical sum-target graph and decomposition algorithms. No literature priority claim.
+
+| ID | Exact subject and scope | Evidence and limitations |
+| --- | --- | --- |
+| K1003.1 | Finite odd support, distinct even target family with A=min T, B=max T, D=B-A, g=gcd(T-A). In a self-residue block V, C={p:A<2p<B}, c<=ceil(D/(2g)). Outside C the graph is bipartite. For independent retained subset K of C, F_K=N_G(K) minus C, Q_K=V minus (C union F_K), weighted minimum cover equals min_K [w(C minus K)+w(F_K)+tau_w(G[Q_K])]. | Elementary constructive deduction, independently finite-tested; universal independent review pending. At most 2^c cuts per self block, polynomial for fixed D/g in explicit input size, not uniform polynomial-time in arbitrary D/g. |
+| K1003.2 | In a single residue block order by (abs(4p-A-B),p). Edge radius difference <=2D implies explicit bandwidth <=2 floor(D/(2g))+1. Maximum-weight independent-set prefix DP over the last w positions gives exact weighted cover via complement, at most 2^w states. | Candidate arithmetic width bound and classical DP, finite-tested independently; no minimum-bandwidth claim. Whole support spacing 2 also suffices without residue splitting. |
+| C1003.3 | 396 instances (360 sampled abstract, 36 actual H families including 14 large windows), largest support 1230, maximum active core per self block 7, maximum full/self folded width 14. Python central conditioning and min-cut vs C++ folded DP, plus exhaustive check for supports <=12; exact costs, edges and widths agree. | Finite computational observation. C++ blob 53488646b07b2f5a1b672c856c4fac35cddf5039 SHA-256 b42e7e9770d2385c450a073df57953abfdb48a880c7a5cae74835dc80b043022; Python blob a5e2b5f1017f97046fe7a319a6ff43097f599d27 SHA-256 873bf17111b017936e8a9499f1c6f1764b0f82d25a8a42043b0feb108f5fb364; log blob acd1415f336b86fee93146e57bd13f5e61e700ce SHA-256 1dd2842796abd9467f00d523a82e10d79d8019e0f8a4c3f6361c5940ef291a9c; row SHA-256 6e23ab51ae1992b360b62e127d2717f187b288870e818f70a30f428a2f41fcb3. 8.32 s exit 0. No new Lean certification or external audit. |
+| G1003.1 | Central-strip and folded-order methods apply also to modified odd support; parity/deletion barrier persists. O78.1/O75.1/O951.1 unchanged. | Bounded independent objective fulfilled at candidate/finite level. Stage 1003 executed; 1004–2000 not executed. Next novelty gate: genuine-prime-specific bound on active central vertices stronger than residue spacing in a specified family, otherwise switch to nonduplicate exact reflected-sieve work. No repeat of generic cover optimization as pointwise Goldbach proof. |
+
+No promotion to independently proved universal theorem. Both conjectures open. No automatic main merge or publication.
+
