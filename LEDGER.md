@@ -702,3 +702,10 @@ Base 323ca70fde333afaafeaf164e25f516289ff9eaa; branch research/stages8001-9000-c
 | G8800.1/A8900.1 | Recommend early global scientific evaluation before further direct blocks: repeated scoped transfer closures and unchanged first missing theorem; independent review still missing. | Process stop, not global impossibility theorem or claim of fulfilled mathematical notification condition. Reminder unchanged. Need explicit distinct genuine-prime lower input before resuming L4; review existing dependencies first. |
 | A9000.1 | Ten grouped windows disposed in report; exact scope, candidate aggregate, finite checks, scoped stop, early evaluation recommendation. | Full global evaluation NOT EXECUTED; next 9001–10000 NOT EXECUTED. No main merge, publication, autonomous deployment or universal proof. |
 
+
+
+## POST-9000 external evaluation and reconstruction
+
+- EVAL-9000-EXT-AI: external AI-assisted adversarial evaluation of frozen commit 6d62ba1e31bd73613ef67aa9c58fd45539bc1559; not human peer review. Reported 319 records: 45 VERIFIED, 12 CONDITIONAL_VALID, 1 NEEDS_REPAIR, 12 OPEN, 82 ADMIN_ONLY, 167 UNCHECKED. No historical status promoted. 109 remote source records and 53 historical rows pending reconciliation.
+- BUG-C7700-SYMPY: conversion patched in f3d99b8942e6ffc0b082ae2154ad5ab7273cf6ca; local rerun and hash verification pending. Original blob preserved in history.
+- EVAL-9000-DECISION: STOP_AND_ESCALATE adopted for autonomous L4 generation; stages 9001–12000 not executed. Bounded source recovery and proof-oriented triage authorized. See results/post-9000/STRATEGIC_RECONSTRUCTION.md. All ten obligations and Strong Goldbach remain OPEN. No qualifying new lower-bound route established; no human review claimed. No merge.
