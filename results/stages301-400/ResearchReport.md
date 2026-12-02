@@ -67,7 +67,12 @@ Exact output:
 
 ## 371–380. Formal verification scope
 
-[ThreeCaseTransport.lean](ThreeCaseTransport.lean), blob 85fb59000aa5c613f596e4a32d1604b41f8a0c44, contains three elementary declarations: reflection_pair, no_alternating_return, path_probability_numerator. Pinned isolated workflow blob a8cbbef934c951b79d683ea4263285701010fced, source commit 13be7f4f45305c49509a69dfc9bb348fd8af8785; run 46839566085, job 143316421217. At this report checkpoint the workflow is in progress; no new audit counted before observed success. The previous 247 distinct audits remain accredited. The graph decomposition, path probability product, conditional growth criterion and genuine-prime existence are not formalized by these three declarations.
+[ThreeCaseTransport.lean](ThreeCaseTransport.lean), original blob 85fb59000aa5c613f596e4a32d1604b41f8a0c44, defines reflection_pair, no_alternating_return, path_probability_numerator. Initial workflow blob a8cbbef934c951b79d683ea4263285701010fced at source 13be7f4f45305c49509a69dfc9bb348fd8af8785: run 46839566085, job 143316421217, failed strict warning-as-error because line 26 used a redundant change tactic. All three printed axiom sets were authorized, but no certification is counted from this failed run. One minimal correction removed that line, module commit e9ecc5be1191d817dc3bfa79ac6e879247978122, corrected module blob 91ba07047da3cbcc8cfb3941db03ee2afdca725c. Workflow updated to that exact source hash, blob bddbb022f1d01f322a57069658e3086175781be5. Observed SUCCESS on run 46840052424, job 143318063198, source 8239bbad058816ba120edce4fd29f98a67c80a71. All job steps succeeded, Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Selected exact output (UTC):
+    08:19:48.4761359 'ThreeCaseTransport.reflection_pair' depends on axioms: [propext]
+    08:19:48.4767749 'ThreeCaseTransport.no_alternating_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+    08:19:48.4768495 'ThreeCaseTransport.path_probability_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+    08:19:48.6708074 PASS: three distinct elementary transport declarations, not a prime-existence proof.
+F378.1: independently machine-certified three elementary statements. Aggregate 245+2+3=250 distinct explicit audits (249 theorems, one definition) across separate successful runs, not a unified 250-target run. No graph decomposition, full probability law, propagation or prime-existence proof is formally certified by these declarations.
 
 ## 381–390. Internal review of K216.1 and first missing theorem
 
