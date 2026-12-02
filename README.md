@@ -4,16 +4,15 @@
 
 > **Mathematical status: OPEN.** The author's conjecture asserts inclusive coverage by a prime plus one, twice a prime, or two distinct primes with reflected doubles. The name is the author's proposed designation; no established nomenclature, priority, or universal proof is claimed.
 
-## Current working paper (v1.3, 1 December 2026)
+## Current archived working paper (v1.3.1, 1 December 2026)
 
-**[The Sánchez Conjecture: Exact Reflected Sieving, Formal Verification and the Prime–Semiprime Balance](publications/2026-12-01-sanchez-v1.3/manuscript.md)**
+- [v1.3.1 manuscript](publications/2026-12-01-sanchez-v1.3.1/manuscript.md) and [PDF](publications/2026-12-01-sanchez-v1.3.1/Sanchez_Conjecture_v1.3.1_EN.pdf). This is the immutable editorial review copy; submission or posting is not asserted.
+- [Editorial review draft: Paper I — exact reflected sieving, formal verification and computation](publications/stages191-200-paper-I/manuscript.md).
+- [Specialist review draft: Paper II — signed prime–semiprime balance](publications/stages191-200-paper-II/manuscript.md).
+- [External AI-assisted audit evidence](results/stages191-200/ExternalAudit.md), [canonical ledger](LEDGER.md), and [pinned cumulative CI, 245 distinct explicit audit targets](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46751259174). These cover 244 theorems and one definition, not the analytic circle-method proofs.
+- [Complete 16-module SHA-256 manifest](formalization/SHA256SUMS.stage200): run sha256sum -c SHA256SUMS.stage200 inside formalization/. The original SHA256SUMS is retained because historical CI pins its blob. The three supplementary modules remain pinned by their Git blobs in stage181-cumulative-lean.yml.
 
-- [Publication and reproducibility archive](publications/2026-12-01-sanchez-v1.3/README.md)
-- [Lean 4 formal sources and build instructions](formalization/)
-- [Independent CI run: 99 explicit axiom audits](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46629315628)
-- [Canonical research ledger](LEDGER.md)
-
-The consolidated paper reports exact finite identities, elementary obstructions, finite computations, and derived analytic consequences through Stage 86. The signed dyadic mean and lower asymptotic proportion of positive balances (at least 51.95%) await independent analytical review; neither establishes pointwise positivity for every residual target. SSRN v1.3 is **prepared for submission, not submitted or posted** at the time of this archive. The earlier v1.2 record is retained below.
+The second external AI-assisted audit reports 64/64 source hashes and finite computational reproduction. Source inspection is not a local Lean rebuild; human peer review is pending. Paper I and Paper II are new review drafts, not published versions. Strong Goldbach and the three-case conjecture remain open; the signed exceptional estimate under GRH and fixed-order arithmetic expansion remain analytic candidates. No growing-order arithmetic result or effective numerical threshold is claimed.
 
 ## Previous paper and reproducibility archive
 
