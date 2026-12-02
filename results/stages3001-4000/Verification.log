@@ -1,0 +1,11 @@
+fixtures 1188 abstract 1140 actual_instances 48 actual_distinct_windows 16 rows 7325 unordered_cells 83034
+all_products 3811 all_compressed_products 2838 partition_recombinations 802 global_checksum_cases 24
+H_instances 213 distinct_H 71 zero_PP_instances 0 max_H 100002
+actual_products 2745 actual_compressed_products 2723 padded_bytes_compressed 8571201 padded_bytes_full_tiles 13958386 largest_compressed_product 40190 largest_full_tile 75960
+actual_full_rows 372 actual_restricted_tail_rows 528
+largest_reduction_fixture (50000, 6, 99971, 99998, 17, 7199928, 864) largest_full_window_fixture (50000, 6, 16662, 16674, 17, 7199928, 1060)
+guard_cases 2905 unsafe_single_pair_certificates 1365
+bad_stride_collision_N16 [(0, 0, 0, 1), (0, 1, 0, 1)]
+row_sha256 dd7a169ea6392a521493f7b22e1c10ba5a9770c6e7200fdc17dfdaa2abaeff5a
+PASS: guarded window packing, full-stride comparison, independent C++ and reflected masks, partitions and checksum
+elapsed_seconds 5.30; exit 0
