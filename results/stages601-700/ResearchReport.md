@@ -91,7 +91,11 @@ Exact stdout:
 
 ## 671–680. Formalization checkpoint
 
-[ThreeCaseHigherMoments.lean](ThreeCaseHigherMoments.lean) blob d6581e27dcc1fea44caf70ee6b57851ff9f839f5; pinned workflow blob be25a9baaa771c2cd292c0b49a0d83bafc4b8566, source 8eea810c3ce224dfdc00f83ea78984ad8f0688f1. Run 46848326863 in progress at report checkpoint. Two local rational identities local_centered_third and local_centered_fourth only. No new certificates counted until actual successful strict run. Historical 256 audits unchanged. Neither tuple Euler-product tail nor moment determinacy nor conditional distribution formally certified.
+[ThreeCaseHigherMoments.lean](ThreeCaseHigherMoments.lean) blob d6581e27dcc1fea44caf70ee6b57851ff9f839f5; pinned workflow blob be25a9baaa771c2cd292c0b49a0d83bafc4b8566, source 8eea810c3ce224dfdc00f83ea78984ad8f0688f1. Observed SUCCESS run 46848326863, job 143346229474, all steps successful. Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Selected exact output (UTC):
+    09:12:07.1790554 'ThreeCaseHigherMoments.local_centered_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+    09:12:07.1814749 'ThreeCaseHigherMoments.local_centered_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+    09:12:07.4370829 PASS: two distinct local higher moment identities, not a prime-tuple limit proof.
+F678.1: two new local rational identities independently machine-certified. Aggregate 245+2+3+3+3+2=258 distinct explicit audits (257 theorems, one definition) across separate successful runs, not a unified 258-target run. Neither tuple Euler-product tail nor moment determinacy nor conditional distribution formally certified. No historical module changed.
 
 ## 681–700. Scope, stop decision and next programme
 
