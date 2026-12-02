@@ -77,7 +77,11 @@ Exact stdout:
 
 ## 871–880. Formalization checkpoint
 
-[ThreeCaseBonferroni.lean](ThreeCaseBonferroni.lean) blob 67a73c33bb2337be6248a096962f1b27d8a25aac; workflow blob 9d17ef2d503b99e4e65264b331b59f951087ecf3, source 16dd07bf956d5e68c5b8ceb79e90973dbbb4dded; run 46856102916 in progress at report checkpoint. Two local real inequalities interval_transfer and interval_radius; no new audit counted before observed strict successful run. Historical 260 distinct audits retained. No certification of the full combinatorial formula, high-moment asymptotic, prime-tuple estimate or conditional transfer hypotheses.
+[ThreeCaseBonferroni.lean](ThreeCaseBonferroni.lean) blob 67a73c33bb2337be6248a096962f1b27d8a25aac; workflow blob 9d17ef2d503b99e4e65264b331b59f951087ecf3, source 16dd07bf956d5e68c5b8ceb79e90973dbbb4dded. Observed SUCCESS run 46856102916, job 143372945504, all steps successful. Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Selected exact output (UTC):
+    09:58:03.9782892 'ThreeCaseBonferroni.interval_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+    09:58:03.9783629 'ThreeCaseBonferroni.interval_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+    09:58:04.1617945 PASS: two distinct interval statements, not a prime-moment theorem.
+F878.1: two elementary real inequalities independently machine-certified. Aggregate 245+2+3+3+3+2+2+2=262 distinct explicit audits (261 theorems, one definition) across separate successful runs, not a unified 262-target run. No certification of the full combinatorial formula, high-moment asymptotic, prime-tuple estimate or conditional transfer hypotheses. Historical modules unchanged.
 
 ## 881–900. Review, dispositions and next programme
 
