@@ -566,3 +566,91 @@ theorem two_closed_impossible (N a b : ℕ)
 #print axioms singleton_closed_impossible
 #print axioms two_closed_impossible
 end SanchezSmallClosureAudit
+
+
+namespace SanchezLiftingAudit
+
+theorem root_square_identity_nat (N : ℕ) (hN : 4 ≤ N) :
+    (N-1)^2-1 = N*(N-2) := by
+  obtain ⟨w, hw⟩ : ∃ w : ℕ, N=w+2 := ⟨N-2, by omega⟩
+  rw [hw]
+  have hsub1 : w+2-1=w+1 := by omega
+  have hsub2 : w+2-2=w := by omega
+  rw [hsub1,hsub2]
+  have hpoly : (w+1)^2 = (w+2)*w+1 := by ring
+  omega
+
+theorem root_even_lte_two (N t : ℕ) (hN : 4 ≤ N)
+    (he : Even N) (ht : t ≠ 0) :
+    ((N-1)^(2*t)-1).factorization 2 =
+      N.factorization 2+(N-2).factorization 2+t.factorization 2 := by
+  have h1x : 1 < N-1 := by omega
+  have hnot : ¬ 2 ∣ N-1 := by
+    obtain ⟨k,hk⟩ := he
+    omega
+  have hne : 2*t ≠ 0 := by omega
+  have hEven : Even (2*t) := ⟨t, by omega⟩
+  have h := Nat.multiplicity_pow_two_sub_one h1x hnot hne hEven
+  simp only [Nat.multiplicity_eq_factorization Nat.prime_two] at h
+  have hplus : N-1+1=N := by omega
+  have hminus : N-1-1=N-2 := by omega
+  rw [hplus,hminus,Nat.factorization_mul (by decide : (2:ℕ)≠0) ht,
+    Finsupp.add_apply,Nat.Prime.factorization_self Nat.prime_two] at h
+  omega
+
+theorem root_even_lte_odd (N p t : ℕ) [Fact (Prime p)]
+    (hp : Nat.Prime p) (hN : 4 ≤ N) (hpodd : Odd p)
+    (hdiv : p ∣ N) (ht : t ≠ 0) :
+    ((N-1)^(2*t)-1).factorization p =
+      N.factorization p+t.factorization p := by
+  let R := (N-1)^2
+  have hR : R-1=N*(N-2) := root_square_identity_nat N hN
+  have hRpos : 1<R := by
+    dsimp [R]
+    have h : 3≤N-1 := by omega
+    nlinarith
+  have hRdiv : p ∣ R-1 := by
+    rw [hR]
+    exact dvd_mul_of_dvd_left hdiv (N-2)
+  have hnR : ¬ p ∣ R := by
+    intro hd
+    have hh := Nat.dvd_sub hd hRdiv
+    have heq : R-(R-1)=1 := by omega
+    rw [heq] at hh
+    exact hp.ne_one (Nat.dvd_one.mp hh)
+  have hnot : ¬ p ∣ N-2 := by
+    intro hd
+    have hh := Nat.dvd_sub hdiv hd
+    have heq : N-(N-2)=2 := by omega
+    rw [heq] at hh
+    have hp2 := Nat.le_of_dvd (by decide : 0 < (2:ℕ)) hh
+    have hpge := hp.two_le
+    obtain ⟨k,hk⟩ := hpodd
+    omega
+  have h := Nat.multiplicity_pow_sub_pow (x := R) (y := 1)
+    hpodd hRpos hRdiv hnR ht
+  simp only [one_pow,Nat.multiplicity_eq_factorization hp] at h
+  rw [hR,Nat.factorization_mul (by omega : N≠0) (by omega : N-2≠0),
+    Finsupp.add_apply,Nat.factorization_eq_zero_of_not_dvd hnot,add_zero] at h
+  simpa only [R, ← pow_mul] using h
+
+theorem all_powers_divide_zero (N a : ℕ) (hN : 2 ≤ N)
+    (h : ∀ m : ℕ, N^m ∣ a) : a = 0 := by
+  have hg (k : ℕ) : k+1 ≤ N^k := by
+    induction k with
+    | zero => simp
+    | succ k ih =>
+      rw [pow_succ]
+      calc
+        k+1+1 ≤ (k+1)*2 := by omega
+        _ ≤ N^k*N := Nat.mul_le_mul ih hN
+  by_contra hn
+  have hh := Nat.le_of_dvd (Nat.pos_of_ne_zero hn) (h a)
+  have hlarge := hg a
+  omega
+
+#print axioms root_square_identity_nat
+#print axioms root_even_lte_two
+#print axioms root_even_lte_odd
+#print axioms all_powers_divide_zero
+end SanchezLiftingAudit
