@@ -41,3 +41,26 @@ Stronger abstract nested-marginal countermodel (not genuine primes): take an end
 
 ## Decision and next work
 Do not repeat symmetric quarter/7/25 positivity, or try to rescue them by any fixed wheel; the averaged obstruction persists. Asymmetric quarter/cube is a finite candidate with favorable mean, but stronger than bare positivity and not sufficient evidence for a new direct route. Do not repeat marginal-only lower-sieve subtraction even with ideal level. Need an independent prime-specific input outside the abstract countermodel, such as a genuinely joint signed estimate or a reviewed factorization-sensitive switching inequality not deduced from marginal bounds. First missing theorem remains O78.1, signed alternative O75.1 and descent O351.1 open. Next bounded tasks: inspect precise switching hypotheses for actual fixed N, search for a distinct joint lower certificate with quantified constants and evaluate its error budget before any large calculation. In parallel check exact transfer on the existing data ONLY if the candidate is genuinely new. Stop if equivalent to positivity or countermodel survives. No need for human intervention for finite calculations; formal/human proof validation stays pending and cannot be replaced by more rows. No L4 admission, no merge, no new publication, no stage-12000 closure. Do not claim 60 minutes of continuous computation; executable times above are actual observed runs, other work not timed. No external review requested or performed.
+
+## Reproduction receipts and commands
+Source bundle reproduce_sources.sh read back as Git blob c4624b109d3b9ecaf16a388a47bde81901fe2743 (SHA256 78a25a3e304ed897f9130ab03d183d7a39321d4d1c58818a5250389c22c11ba3), matching local source exactly; its extraction was tested byte-for-byte on all eight source files. It writes files to the current directory; use a fresh working directory, not historical source paths. certify_constant.py blob 82b8cf6f9c431eecb4520a404e38e07f9535740a, SHA256 f99e5e500cee0b384f29278f96b630449c5be738559149d1aa13792f798291fd, matching executed local file. Environment Python 3.13.5, NumPy 2.3.5, pandas 2.2.3, g++ 14.2.0, GMP 6.3.0. No external credentials needed for these local tests. Source shell extraction only; compile and execute explicitly. Historical 08–10 CSV optional for direct_check.py; to include it, regenerate using its pinned scan.cpp and place at ../_daily08/results.csv relative to the work directory. All mixed relative minima independently checked by integer cross multiplication over all 3,202,369 rows; no floating-point comparison needed for these two extrema.
+```sh
+sh /path/to/reproduce_sources.sh
+python groups.py 4000000 > groups.txt
+g++ -O3 -std=c++17 -Wall -Wextra ntt_scan.cpp -o ntt_scan
+./ntt_scan < groups.txt > scan.csv 2> scan.log
+g++ -O3 -std=c++17 -Wall -Wextra threshold_scan.cpp -o threshold_scan
+./threshold_scan 8000000 > threshold.csv 2> threshold.log
+g++ -O3 -std=c++17 -Wall -Wextra -Werror packed_reference.cpp -lgmp -o packed_reference
+./packed_reference 8000000 > packed.csv 2> packed.log
+cmp threshold.csv packed.csv
+python mixed_groups.py 8000000 > mixed_groups.txt
+g++ -O3 -std=c++17 -Wall -Wextra mixed_scan.cpp -lgmp -o mixed_scan
+./mixed_scan gmp < mixed_groups.txt > mixed.csv 2> mixed.log
+./mixed_scan ntt < mixed_groups.txt > mixed_ntt.csv 2> mixed_ntt.log
+cmp mixed.csv mixed_ntt.csv
+python direct_check.py
+python summarize.py > summary.json
+python /path/to/certify_constant.py
+```
+The exact comparison of mixed minima can be independently rerun by asserting C(N)*R(N_*)<=C(N_*)*R(N) for each row and each stated minimizing N_*; tested using int64 within the stated range. No runtime is claimed for the complete review, only the observed individual executable runs. Large CSV outputs not committed; regenerate and compare hashes. No branch merge.
