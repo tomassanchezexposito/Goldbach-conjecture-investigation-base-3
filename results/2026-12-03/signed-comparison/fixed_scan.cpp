@@ -21,7 +21,7 @@ vector<int> mixed(const vector<int>& lp,int X,int cut,bool gmp){
   for(int t=3;t<X;t+=2){a[(t-1)/2]=P(t);b[(t-1)/2]=C(t);}
   ntt(a);ntt(b);for(int i=0;i<n;++i)a[i]=(ll)a[i]*b[i]%MOD;
   reverse(a.begin()+1,a.end());ntt(a);int inv=power(n,MOD-2);
-  for(int m=4;m<=X/2;++m)out[m](ll)a[m-1]*inv%MOD;
+  for(int m=4;m<=X/2;++m)out[m]=(ll)a[m-1]*inv%MOD;
  }
  for(size_t m=4;m<=len;++m)assert(out[m]>=0&&out[m]<=int(m));
  return out;
