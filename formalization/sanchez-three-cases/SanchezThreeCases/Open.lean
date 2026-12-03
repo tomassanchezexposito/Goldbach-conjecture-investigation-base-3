@@ -1,18 +1,19 @@
 import SanchezThreeCases.Defs
 
-/-!
-# OPEN: the three-case conjecture
-
-The universal statement below is the author's conjecture. It is NOT proved here.
-Its proof is the only `sorry` in this project, and it is marked as open on purpose.
-Do not remove the `sorry` without a complete, independently checked proof.
--/
+set_option autoImplicit false
 
 namespace SanchezThreeCases
 
-/-- OPEN. The author's three-case conjecture: every even `N ≥ 4` satisfies `ThreeCases N`. -/
-theorem sanchez_three_cases_conjecture :
-    ∀ N, 4 ≤ N → N % 2 = 0 → ThreeCases N := by
-  sorry
+/-- OPEN proposition, not a proof, theorem or assumed axiom. -/
+def sanchez_three_cases_conjecture : Prop :=
+  ∀ N : Nat, 4 ≤ N → N % 2 = 0 → ThreeCases N
+
+/-- OPEN equivalent residual proposition. -/
+def residual_conjecture : Prop :=
+  ∀ N : Nat, H N → CaseThree N
+
+/-- Distinct statement: ordinary strong Goldbach permits equal summands. -/
+def strong_goldbach_conjecture : Prop :=
+  ∀ N : Nat, Eligible N → ∃ p q, IsPrime p ∧ IsPrime q ∧ N = p + q
 
 end SanchezThreeCases
