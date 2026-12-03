@@ -1,32 +1,29 @@
-/-!
-# Definitions for the three-case formulation
+import Lean
 
-A natural number `p` is prime in the elementary sense: `2 ≤ p` and no `d` with `2 ≤ d < p`
-divides `p`. This avoids depending on Mathlib.
-
-For an even `N ≥ 4` the author's three cases are:
-* case 1: `N = p + 1` with `p` prime;
-* case 2: `N = 2p` with `p` prime;
-* case 3: `N = p + q` with `p < q` both prime.
--/
+set_option autoImplicit false
 
 namespace SanchezThreeCases
 
-/-- Elementary primality. -/
-def IsPrime (p : ℕ) : Prop :=
+/-- Elementary primality: no proper divisor at least two. -/
+def IsPrime (p : Nat) : Prop :=
   2 ≤ p ∧ ∀ d, 2 ≤ d → d < p → ¬ (d ∣ p)
 
+/-- Composite excludes zero and one. -/
+def Composite (n : Nat) : Prop := 2 ≤ n ∧ ¬ IsPrime n
 
-/-- Case 1: `N = p + 1`. -/
-def CaseOne (N : ℕ) : Prop := ∃ p, IsPrime p ∧ N = p + 1
+def Eligible (N : Nat) : Prop := 4 ≤ N ∧ N % 2 = 0
 
-/-- Case 2: `N = 2p`. -/
-def CaseTwo (N : ℕ) : Prop := ∃ p, IsPrime p ∧ N = 2 * p
+def CaseOne (N : Nat) : Prop := ∃ p, IsPrime p ∧ N = p + 1
 
-/-- Case 3: `N = p + q` with `p < q` prime. -/
-def CaseThree (N : ℕ) : Prop := ∃ p q, IsPrime p ∧ IsPrime q ∧ p < q ∧ N = p + q
+def CaseTwo (N : Nat) : Prop := ∃ p, IsPrime p ∧ N = 2 * p
 
-/-- The three-case statement for a single `N`. -/
-def ThreeCases (N : ℕ) : Prop := CaseOne N ∨ CaseTwo N ∨ CaseThree N
+def CaseThree (N : Nat) : Prop :=
+  ∃ p q, IsPrime p ∧ IsPrime q ∧ p < q ∧ N = p + q
+
+def ThreeCases (N : Nat) : Prop := CaseOne N ∨ CaseTwo N ∨ CaseThree N
+
+/-- Residual targets in the author's formulation. -/
+def H (N : Nat) : Prop :=
+  Eligible N ∧ Composite (N - 1) ∧ Composite (N / 2)
 
 end SanchezThreeCases
