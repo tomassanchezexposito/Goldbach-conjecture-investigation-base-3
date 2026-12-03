@@ -808,7 +808,7 @@ theorem exact_support_separation (A R : Finset ℕ) (N D : ℕ)
     exact pow_pos (hR r hr).1.pos _
   have hodd : ∀ a ∈ A, ∀ r ∈ R, Odd (w a r) := by
     intro a _ r hr
-    exact (hR r hr).2.pow _
+    exact (hR r hr).2.pow
   have hdvd : ∀ a ∈ A, ∀ r ∈ R, w a r ∣ N-(2*a+1) := by
     intro a ha r hr
     exact ((hR r hr).1.pow_dvd_iff_le_factorization (by have := (hA a ha).2; omega)).mpr le_rfl
