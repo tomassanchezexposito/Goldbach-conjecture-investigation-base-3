@@ -1076,3 +1076,54 @@ theorem unique_large_successor (N a p q : ℕ) (ha : 1 ≤ a) (haN : a < N)
 #print axioms exact_core_terminal_equivalence
 #print axioms unique_large_successor
 end SanchezSmallCoreAudit
+
+
+namespace SanchezAffinePathAudit
+open scoped BigOperators
+
+/- A large-factor chain has N = x_i + c_i*x_(i+1), with odd c_i>=3.
+   Equal cofactor words force exact separation of different starting labels. -/
+theorem cofactor_word_difference {R : Type*} [CommRing R] (N : R)
+    (x y c : ℕ → R) (k : ℕ)
+    (hx : ∀ i < k, x i + c i * x (i+1) = N)
+    (hy : ∀ i < k, y i + c i * y (i+1) = N) :
+    x 0 - y 0 = (-1:R)^k * (∏ i ∈ Finset.range k, c i) * (x k-y k) := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    have he := ih (fun i hi => hx i (by omega)) (fun i hi => hy i (by omega))
+    have hstep : x k-y k = -c k * (x (k+1)-y (k+1)) := by
+      calc
+        x k-y k = (x k+c k*x (k+1))-(y k+c k*y (k+1))-
+            c k*(x (k+1)-y (k+1)) := by ring
+        _ = -c k*(x (k+1)-y (k+1)) := by rw [hx k (by omega),hy k (by omega)]; ring
+    rw [he,Finset.prod_range_succ,pow_succ,hstep]
+    ring
+
+theorem cycle_cofactor_congruence {R : Type*} [CommRing R]
+    (x c : ℕ → R) (k : ℕ)
+    (hx : ∀ i < k, x i + c i * x (i+1) = 0)
+    (hcycle : x k=x 0) (t : R) (ht : x 0*t=1) :
+    (-1:R)^k * (∏ i ∈ Finset.range k, c i)=1 := by
+  have he := cofactor_word_difference (0:R) x (fun _ => 0) c k hx (by simp)
+  simp only [sub_zero] at he
+  rw [hcycle] at he
+  calc
+    (-1:R)^k * (∏ i ∈ Finset.range k, c i) =
+        ((-1:R)^k * (∏ i ∈ Finset.range k, c i))*(x 0*t) := by rw [ht,mul_one]
+    _ = x 0*t := by rw [← mul_assoc,← he]
+    _ = 1 := ht
+
+theorem word_product_divides_start_difference (N : ℤ)
+    (x y c : ℕ → ℤ) (k : ℕ)
+    (hx : ∀ i < k, x i + c i*x (i+1)=N)
+    (hy : ∀ i < k, y i + c i*y (i+1)=N) :
+    (∏ i ∈ Finset.range k,c i) ∣ x 0-y 0 := by
+  refine ⟨(-1:ℤ)^k*(x k-y k),?_⟩
+  rw [cofactor_word_difference N x y c k hx hy]
+  ring
+
+#print axioms cofactor_word_difference
+#print axioms cycle_cofactor_congruence
+#print axioms word_product_divides_start_difference
+end SanchezAffinePathAudit
