@@ -1,41 +1,66 @@
-# Research statement and exact notation
+# Research statement — intrinsic origin-3 formulation
 
-## Author's three-case statement (open conjecture)
+**Status: OPEN.** Adopted as the primary working formulation in this review proposal, 3 December 2026. This is an equivalent presentation of the existing inclusive three-case conjecture, not a new conjecture, a change to the set H, or a proof of universal coverage. The prior version is preserved at commit 6d62ba1e31bd73613ef67aa9c58fd45539bc1559 (blob 5f6db91e3ef06ace6bea19a2dc82e0ee7e30b7eb).
 
-For every even integer N > 2, at least one of the following holds:
+## Definitions and statement
 
-1. **Prime plus one:** N = p + 1, with p prime.
-2. **Twice a prime:** N = p + p, with p prime.
-3. **Two distinct primes with equidistant doubles:** N = p + q for primes p < q, with N - 2p = 2q - N.
+All variables denoting numbers or indices below are natural numbers unless specified. The unit 1 is not prime; composite means at least 2 and not prime. Let C(a)=3+2a for a>=0. For every odd prime r, define
 
-These three cases are not mutually exclusive.
+\[
+u_r=(r^2-3)/2,\qquad
+B_r=\{u_r+kr:k\in\mathbb N_0\},\qquad
+\mathcal B=\bigcup_{r\ {\rm odd\ prime}}B_r.
+\]
 
-The equidistance condition in case 3 is **algebraically equivalent** to p + q = N. It is not an additional restriction and does not itself establish primality.
+For odd x>=3 the coordinate a=(x-3)/2 is unique, but that identity alone is not a compositeness test. Exactly C(a) is composite iff a belongs to \(\mathcal B\), and C(a) is prime iff a does not belong to \(\mathcal B\). Indeed, membership gives C(a)=r(r+2k); conversely a composite odd number has an odd least prime factor r with r^2<=C(a), and the quotient is odd and at least r. The square-start criterion is the odd-only Eratosthenes sieve in affine coordinates.
 
-## Residual set
+**Author's inclusive conjecture.** Every even N>=4 admits at least one of:
 
-Define H as the set of even integers N >= 4 for which both N-1 and N/2 are composite.
+1. N=p+1 with p prime.
+2. N=2p with p prime.
+3. N=C(a)+C(b), where 0<=a<b and a,b are outside \(\mathcal B\), and the reflected distances satisfy \(N-2C(a)=2C(b)-N=C(b)-C(a)\) in the integers.
 
-For an even N not in H, at least one of the first two cases holds automatically. For N in H, the universal coverage obligation is:
+The three cases are not mutually exclusive. In case III the reflected distances follow from the sum and do not impose an independent primality constraint.
 
-> Prove that there exist distinct primes p < q such that p + q = N, **for every N in H**.
+## Equivalent residual noncoverage formulation
 
-This remains **unproved**. This three-case statement is weaker than the strong Goldbach conjecture because it also permits prime + 1; it is nevertheless closely related to the same unsolved binary prime-correlation problem.
+\[
+H=\{N\ge4:N\ {\rm even},\ N-1,\ N/2\ {\rm composite}\}.
+\]
 
-## Coordinates of the original reflected-arrow representation
+The first two cases fail exactly on H, whose least element is 16. For even N>=8 put
 
-An odd candidate has the form 3 + 2a, with integer a >= 0. For an even N >= 6, complementary indices satisfy
+\[
+s=N/2-3,\quad I_N=\{a\in\mathbb N_0:a<s-a\}
+=\{0,\ldots,\lfloor(N-4)/4\rfloor-1\}.
+\]
 
-    a + b = N/2 - 3.
+Here the first inequality is interpreted with integer subtraction, or equivalently 2a<s. On this interval b=s-a is nonnegative and C(a)<C(b). Define the exact clipped deletion sets
 
-The involution a -> N/2 - 3 - a reflects the indices. Positional symmetry is always true; whether both endpoints are prime is the open arithmetic issue.
+\[
+D_r(N)=\{a\in I_N:a\in B_r\},\quad
+F_r(N)=\{a\in I_N:s-a\in B_r\},\quad
+C_N=\bigcup_{r\ {\rm odd\ prime},\ r^2\le N-3}(D_r(N)\cup F_r(N)).
+\]
 
-The wheel modulo 210 captures congruence admissibility. It is distinct from ternary (base-3 numeral) notation and from an arithmetic progression with common difference 3.
+The conjecture is equivalent to
 
-## Representation count
+\[
+\forall N\in H,\quad I_N\setminus C_N\ne\varnothing .
+\]
 
-Let R_distinct(N) denote the number of unordered distinct prime pairs p < q with p + q = N. The main goal is to show R_distinct(N) > 0 for every N in H. The project does not claim this has been proved.
+With R(N) the number of unordered distinct genuine prime pairs p<q of sum N, the exact bijection gives \(R(N)=|I_N\setminus C_N|\) for even N>=8. This does not prove positivity. O78.1 is unchanged. The full square-root cutoff above must not be confused with the earlier cube-root cutoff used to classify prime and semiprime endpoints.
 
-## Scope and publication caution
+## Corrected modular constraints
 
-Definitions, conditional theorems, verified computations, and externally published results should be documented separately. A mathematical reformulation can be published as a definition or framework, but novel universal claims require full proofs and independent scrutiny.
+For t dividing N-1, 2s+5=N-1, hence t divides 2s+5. In particular for t>=2 the congruence s=-2 mod t is impossible. The signed difference between the two raw residue classes satisfies \(2(s-2u_r)=N-2r^2\), so for an odd prime r the raw classes agree iff r divides N. The clipped sets still require a>=u_r and s-a>=u_r respectively; raw compatibility does NOT imply equality of the sets. For N=50 in H, r=5, s=22, u_r=11, I_N={0,...,10}, D_5 is empty and F_5={1,6}. This is a counterexample to equal anchored filters, not to the conjecture. Historical T79 results already record the clipped bounds and signed compatibility.
+
+## Scope relative to strong Goldbach
+
+Strong Goldbach requires a sum of two primes for every even N>=4 (equal primes allowed). It implies the author's inclusive conjecture. Define H1 by the same domain, N-1 prime and N/2 composite. Strong Goldbach is equivalent to the author's conjecture AND distinct prime-pair coverage of H1. No reverse implication from the author's conjecture alone or strict logical independence is proved. The investigation may focus methodologically on H, without ignoring related literature.
+
+## Verification and admission gate
+
+The exact reductions are recorded in REG-LOG-3CASE, REG-LOG-GOLDBACH, T78.1–T78.4, and T79. The new cross-formulation audit passed Lean 4.36.0 / pinned Mathlib at commit 8e10f94b9ea084f09690b8b298d4ee7f817b1b6f, run 47176463181, with 33 historical and 16 bridge declarations audited. See [evaluation addendum](../review/INTRINSIC_FORMULATION_EVALUATION.md). Finite statistics, syntactic reformulation, and exact covering identities do not establish noncoverage for every N. No previous analytic candidate is promoted.
+
+The stage-9000 scientific stop remains in force. Before any new direct attack, check novelty against the ledger, identify a distinct prime-sensitive first missing lemma, and check its actual assumptions against deletion countermodels. Anchored covering, H partition, and reflected prime-prefix constraints are candidate topics for independent evaluation only; prior T79/T80 and the fixed-prefix obstruction must be considered. Do not start a new numbered block merely because the formulation changed. Progressions of difference 3, classes modulo 3, ternary notation and wheel 210 are distinct.
