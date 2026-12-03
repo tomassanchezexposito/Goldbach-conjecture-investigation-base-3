@@ -5,7 +5,7 @@
 vector<int> cross(const vector<int>&spf,const vector<int>&omega,int xmax,int p,int k,bool usegmp){
  size_t len=xmax/2;auto select=[&](int t,int z){return t>=3&&(z==0?spf[t]==t:(omega[t]==k&&spf[t]>z));};vector<int> out(len+1);
  if(usegmp){assert(len<(1u<<24));vector<unsigned char>a(3*len),b(3*len),v(6*len);for(size_t i=1;i<len;++i){a[3*i]=select(2*i+1,p);b[3*i]=select(2*i+1,0);}mpz_t aa,bb,cc;mpz_inits(aa,bb,cc,nullptr);mpz_import(aa,len,-1,3,-1,0,a.data());mpz_import(bb,len,-1,3,-1,0,b.data());mpz_mul(cc,aa,bb);size_t words=0;mpz_export(v.data(),&words,-1,3,-1,0,cc);mpz_clears(aa,bb,cc,nullptr);assert(words<=2*len);for(size_t m=4;m<=len;++m){size_t i=3*(m-1);int z=int(v[i])+(int(v[i+1])<<8)+(int(v[i+2])<<16);out[m]=z-(m%2&&select(m,p)&&select(m,0));}}
- else{int n=1;while(n<xmax)n*=2;assert(n<=1<<23&&xmax<MOD);vector<int>a(n),b(n);for(int t=3;t<xmax;t+=2){a[(t-1)/2]=select(t,p);b[(t-1)/2]=select(t,0);}ntt(a);ntt(b);for(int i=0;i<n;++i)a[i]=(ll)a[i]*b[i]%MOD;reverse(a.begin()+1,a.end());ntt(a);int inv=power(n,MOD-2);for(int m=4;m<=xmax/2;++m)out[m]=(ll)a[m-1]*inv%MOD-(m%2&&select(m,p)&&select(m,0));}
+ else{int n=1;while(n<xmax)n*=2;assert(n<=1<<23&&xmax<MOD);vector<int>a(n),b(n);for(int t=3;t<xmax;t+=2){a[(t-1)/2]=select(t,p);b[(t-1)/2]=select(t,0);}ntt(a);ntt(b);for(int i=0;i<n;++i)a[i]=(ll)a[i]*b[i]%MOD;reverse(a.begin()+1,a.end());ntt(a);int inv=power(n,MOD-2);for(size_t m=4;m<=len;++m)out[m]=(ll)a[m-1]*inv%MOD-(m%2&&select(m,p)&&select(m,0));}
  for(size_t m=4;m<=len;++m)assert(out[m]>=0&&out[m]<=int(m));return out;
 }
 int main(int argc,char**argv){
