@@ -1,0 +1,640 @@
+{
+  "schema_version": "1.0",
+  "record_date": "2026-12-03",
+  "scope": "review formalization and finite regression only",
+  "source_commit": "034d231e1557a3df274101041ca4ceef6d9d5f72",
+  "source_path": "formalization/SanchezIntrinsicLatticeAudit.lean",
+  "source_blob": "d89d27280c1564c4584a56b6b840308b4bacc5eb",
+  "lean": "4.36.0",
+  "mathlib_commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "run_id": 47179018101,
+  "job_id": 144512740514,
+  "conclusion": "success",
+  "warnings_as_errors": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "counts": {
+    "total": 84,
+    "added": 18,
+    "unapproved": 0
+  },
+  "declarations": [
+    {
+      "declaration": "SanchezIntrinsicLattice.anchored_factor",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezIntrinsicLattice.bilinear_factor",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezIntrinsicLattice.reflected_balance",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezIntrinsicLattice.root_elimination",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezIntrinsicLattice.odd_annihilator",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezIntrinsicLattice.square_obstruction",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezIntrinsicLattice.even_relation_cancellation",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.omitted_power_bound",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.factor_size",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.closed_factor_coprime_core",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.shared_difference",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.odd_halving",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.shared_power_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.pure_powers_separation",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.ratio_interval",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.private_rows_count",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.incidence_count",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.mixed_row_budget",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.two_shared_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.pigeonhole_unselected",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.bounded_products",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.hall_deficit_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.unreachable_incoming_closed",
+      "axioms": []
+    },
+    {
+      "declaration": "SanchezPendingAudit.relation_ratio",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.square_zero_binomial",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.stabilization_membership",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.stabilization_coset_core",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.stabilization_threshold_core",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.root_lifting_square",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.seed_residue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.residue_distinct",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.exact_example_126",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.exact_example_188",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezPendingAudit.exact_example_472",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.small_multiple_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.middle_congruences_impossible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.opposite_signs_impossible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.root_quotient",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.two_power_product_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.product_excludes_square",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.no_two_pure_in_interval",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.closed_walk",
+      "axioms": []
+    },
+    {
+      "declaration": "SanchezStructuralAudit.no_terminal_in_closed_walk",
+      "axioms": []
+    },
+    {
+      "declaration": "SanchezStructuralAudit.one_positive_relation_impossible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.root_lattice_obstruction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.stabilized_quotient_equiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.quotient_relation_surjection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.exact_local_hall_example",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezStructuralAudit.exact_two_shared_example",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSmallClosureAudit.single_support_power",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSmallClosureAudit.self_not_factor",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "declaration": "SanchezSmallClosureAudit.singleton_closed_impossible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSmallClosureAudit.two_closed_impossible",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezLiftingAudit.root_square_identity_nat",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezLiftingAudit.root_even_lte_two",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezLiftingAudit.root_even_lte_odd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezLiftingAudit.all_powers_divide_zero",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSeparationAudit.shared_gap_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSeparationAudit.unselected_row_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSeparationAudit.separation_excludes_large_power_cover",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSeparationAudit.nearby_odd_products_antichain",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezExactSeparation.exact_supported_product",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezExactSeparation.exact_support_separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezExactSeparation.exact_support_exclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezClosureSeparation.closed_support_separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezClosureSeparation.closed_support_size_exclusion",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.divisor_reflection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.divisor_direct_subset_reflected",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.distinct_prime_pair_coprime",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.boundary_fixture_50",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.unique_large_factor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.large_factor_small_cofactor",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.two_cycle_product_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAnchoredBoundaryAudit.large_three_cycle_fixture",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSmallCoreAudit.large_path_expansion",
+      "axioms": []
+    },
+    {
+      "declaration": "SanchezSmallCoreAudit.transfer_walk_expansion",
+      "axioms": []
+    },
+    {
+      "declaration": "SanchezSmallCoreAudit.small_core_decomposition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSmallCoreAudit.exact_core_terminal_equivalence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezSmallCoreAudit.unique_large_successor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAffinePathAudit.cofactor_word_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAffinePathAudit.cycle_cofactor_congruence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezAffinePathAudit.word_product_divides_start_difference",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezCoreEscapeAudit.small_factor_of_composite",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "SanchezCoreEscapeAudit.two_step_core_escape",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "universal_conjecture_proved": false
+}

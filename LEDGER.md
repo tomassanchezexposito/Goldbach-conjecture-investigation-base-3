@@ -138,3 +138,8 @@ This appendix is present only on the verification branch, not adopted into the c
 ## Exact-support separation review (3 December 2026)
 
 [ResearchReport](results/2026-12-03/exact-support-separation/ResearchReport.md) · [Ledger delta](results/2026-12-03/exact-support-separation/LEDGER_DELTA.md) · [Audit manifest](results/2026-12-03/exact-support-separation/formal_audit.json). Nine additional declarations, 66 total in the pinned module; [successful strict CI](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47175129301). Conditional separation is verified from exact prime support. Universal escape remains OPEN. This is a branch-local review, not a new numbered stage or admission revision.
+
+
+## Anchored boundary and exact small-core review (3 December 2026)
+
+[ResearchReport](results/2026-12-03/anchored-boundary-small-core/ResearchReport.md) · [Ledger delta](results/2026-12-03/anchored-boundary-small-core/LEDGER_DELTA.md) · [Audit manifest](results/2026-12-03/anchored-boundary-small-core/formal_audit.json) · [Regression code](results/2026-12-03/anchored-boundary-small-core/check.py). 18 additional declarations, 84 total; [successful strict CI](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47179018101). Exact conditional compression and escape criteria are verified. Universal escape remains OPEN. Branch-local review, not a numbered stage or policy revision.
