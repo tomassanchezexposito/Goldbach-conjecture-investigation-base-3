@@ -124,7 +124,7 @@ theorem original_iff_intrinsic :
 theorem original_iff_noncover :
     SanchezThreeCases.sanchez_three_cases_conjecture ↔ NoncoverConjecture := by
   rw [SanchezThreeCases.conjecture_iff_residual, standalone_residual_iff,
-    coverage_iff_residual_sieve]
+    ← ThreeCaseCoverage.coverage_iff_residual, coverage_iff_residual_sieve]
   unfold ResidualSieveConjecture NoncoverConjecture
   constructor
   · intro h N hh
@@ -162,8 +162,7 @@ theorem anchored_sets_not_equal :
     ¬ Forbidden 5 1 ∧ Forbidden 5 (S 50 - 1) := by
   refine ⟨by decide, by decide, by decide, by decide, by decide, ?_, ?_⟩
   · rintro ⟨k, hk⟩
-    norm_num at hk
-    omega
+    norm_num at hk <;> omega
   · exact ⟨2, by decide⟩
 
 /-- Boundary proposition, not a claim of strict logical independence. -/
