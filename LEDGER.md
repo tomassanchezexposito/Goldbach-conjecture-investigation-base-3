@@ -709,3 +709,11 @@ Base 323ca70fde333afaafeaf164e25f516289ff9eaa; branch research/stages8001-9000-c
 - EVAL-9000-EXT-AI: external AI-assisted adversarial evaluation of frozen commit 6d62ba1e31bd73613ef67aa9c58fd45539bc1559; not human peer review. Reported 319 records: 45 VERIFIED, 12 CONDITIONAL_VALID, 1 NEEDS_REPAIR, 12 OPEN, 82 ADMIN_ONLY, 167 UNCHECKED. No historical status promoted. 109 remote source records and 53 historical rows pending reconciliation.
 - BUG-C7700-SYMPY: conversion patched in f3d99b8942e6ffc0b082ae2154ad5ab7273cf6ca; local rerun and hash verification pending. Original blob preserved in history.
 - EVAL-9000-DECISION: STOP_AND_ESCALATE adopted for autonomous L4 generation; stages 9001–12000 not executed. Bounded source recovery and proof-oriented triage authorized. See results/post-9000/STRATEGIC_RECONSTRUCTION.md. All ten obligations and Strong Goldbach remain OPEN. No qualifying new lower-bound route established; no human review claimed. No merge.
+
+
+## Bounded POST-9000 block 9001–9100
+
+- K9002.1: hybrid growing-wheel comparison, z=o(log x), has correct local densities and uniform Type I estimate for each fixed gamma<1/2 by classical BV and divisor moments. For z=O(log log x), comparison prime mass positive at natural scale by Siegel–Walfisz. Internal analytic deduction; independent review pending; full Ford–Maynard comparison hypotheses not certified.
+- R9003.1: for every such cutoff and every fixed nonempty Type II exponent interval, N=4^(q-1) in H for odd prime q, coefficients selecting m,k=1 mod q and odd, give absolute discrepancy >> x/(log x)^3. Refutes (II) with B>3 for this model, not other comparison sequences or structured coefficient classes.
+- C9004.1: 148 exact local cases and CRT fixture with 147 admissible pairs modulo 210 passed in Python; finite algebra only.
+- G9004.1: bounded block terminated after 9001–9004; 9005–9100 NOT EXECUTED. Scoped stop for hybrid comparison, not a new global impossibility. All historical obligations remain open, O351.1 retained. No specialist-reviewed L4 re-entry, no stage 12000 closure, no merge. Source: results/stages9001-9100/ResearchReport.md, commit dab26e73faaf9815d071080923521c784fc24d92.
