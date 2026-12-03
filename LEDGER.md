@@ -725,3 +725,12 @@ Base 323ca70fde333afaafeaf164e25f516289ff9eaa; branch research/stages8001-9000-c
 - K9103.1: alpha=lambda(m), beta=lambda(k) on an interior product box gives discrepancy >>x for w*=lambda b_z via CRT. Discriminates this model, not a sufficient prime-producing test. Actual-prime bound remains open.
 - C9104.1: exact rational script executed: 18000 factorization/multiplicativity cases, 1028 zero prime weights, 50 local density checks, all PASS.
 - G9104.1: restricted Fourier/periodic coefficients alone cannot force positivity; scoped no-go only. 9101–9104 executed; 9105–9200 NOT EXECUTED. O78.1/O75.1/O351.1 remain open. No stage 12000 closure, no merge, no independent referee. Report commit 42609c1fa2e6212429009777cc013b675c5b8817; verifier commit e5dd0ae64f783e7bbb419b6395dfcb60b89f21f7.
+
+
+## Bounded POST-9000 block 9201–9300
+
+- K9202.1: for fixed 0<a0<1, y=exp((log x)^a0), and z<=c log log x, rough masses S_a(y),S_b(y) agree to O_A(x/log^A x) for every fixed A via Type I K9002.1 and Bonferroni truncation O_A(log log x). Uniform on H; internal deduction pending independent review, no Type II input, no fixed-power cutoff claim.
+- C9203.1: exact least-factor partition gives P_a=P_b-(C_a-C_b)+O_A(x/log^A x). Independent upper estimate C_a-C_b <=(1-eta)P_b would imply eventual central prime-pair positivity; condition is natural-scale lower-bound strength, not known easier or proved. Effective finite bridge remains missing.
+- K9203.2: comparison mass of y-rough integers of Omega=3 is of order S(N)x/log x*(log log x)^2, by uniform Siegel–Walfisz and Mertens. This is not an actual triple-correlation estimate; cannot neglect higher odd factors in comparison parity mass. Internal deduction pending independent review.
+- C9204.1: local exact verifier executed, 240 partition, 1200 Bonferroni and 240 odd-factor correction cases, all PASS; finite algebra only.
+- G9204.1: 9201–9204 executed; 9205–9300 NOT EXECUTED; scoped stop on unproved least-factor inequality, not a global impossibility. O78.1/O75.1/O351.1 remain open. No merge or stage 12000 closure. Report commit 13bc9f7c6ab6226d593ec30099684026b1a28ccf; verifier commit cf1f6e02a147fb0cddc3bd319744e49e67036ea8.
