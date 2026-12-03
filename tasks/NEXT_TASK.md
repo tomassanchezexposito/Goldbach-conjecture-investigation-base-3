@@ -2,6 +2,10 @@
 
 **Status:** Mathematical research OPEN, public artifact archive COMPLETE. This task supersedes the initial Stage 57 planning document, preserved verbatim in [tasks/archive/stage57_original_next_task.md](archive/stage57_original_next_task.md).
 
+## Current instruction — post-stage-9000 intrinsic formulation reconciliation
+
+**This section supersedes the older next-action instructions below where they conflict.** The current research snapshot is stage 9000, not stage 76; the global scientific evaluation has been advanced from checkpoint 12000. Adopt [the equivalent intrinsic statement](../docs/research_statement.md) and include [the new audit evidence](../review/INTRINSIC_FORMULATION_EVALUATION.md) in that evaluation. The primary mathematical obligation is unchanged: O78.1, noncoverage of the anchored reflected sieve on every N in H. O75.1 and O951.1 remain open. No new independent analytic review has been received. Stage 9001–10000 remains NOT EXECUTED. Do not start a new L4 block without independent scientific assessment and an explicitly distinct prime-sensitive first missing lemma. New covering-system, residual-partition and prefix proposals require novelty and deletion-sensitivity checks against T78/T79/T80 and closed routes. Do not repeat their exact identities as progress. Preserve all historical instructions below as provenance, not as permission to restart a stopped line.
+
 ## Current publication state
 
 - The English and Spanish v1.2 manuscripts and full reproducibility supplement are deposited in [the publication directory](../publications/2026-11-23-ssrn-v1.2/). The 17 original artifacts passed exact Git object hash checks and the specified deterministic finite checks were rerun.
