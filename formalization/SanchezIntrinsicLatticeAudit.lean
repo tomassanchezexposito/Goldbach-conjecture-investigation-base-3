@@ -655,3 +655,111 @@ theorem all_powers_divide_zero (N a : ℕ) (hN : 2 ≤ N)
 #print axioms root_even_lte_odd
 #print axioms all_powers_divide_zero
 end SanchezLiftingAudit
+
+
+namespace SanchezSeparationAudit
+open scoped BigOperators
+open SanchezPendingAudit
+
+/- Half-index coordinates: anchor a denotes the odd integer 2*a+1.
+   The premises record exact row products, odd factors, and a maximizer
+   for each column. No assertion of existence of a genuine closed support. -/
+theorem shared_gap_bound (N a b P D : ℕ)
+    (hP : 0 < P) (hodd : Odd P) (hab : a ≠ b)
+    (ha : a ≤ D) (hb : b ≤ D)
+    (hNa : 2*a+1 ≤ N) (hNb : 2*b+1 ≤ N)
+    (hda : P ∣ N-(2*a+1)) (hdb : P ∣ N-(2*b+1)) :
+    P ≤ D := by
+  obtain ⟨t,ht⟩ := hodd
+  have ht' : (P:ℤ) = 2*(t:ℤ)+1 := by exact_mod_cast ht
+  have hd1 : (P:ℤ) ∣ (N:ℤ)-(2*(a:ℤ)+1) := by
+    have hh : (P:ℤ) ∣ ((N-(2*a+1):ℕ):ℤ) := by exact_mod_cast hda
+    push_cast [Nat.cast_sub hNa] at hh
+    exact hh
+  have hd2 : (P:ℤ) ∣ (N:ℤ)-(2*(b:ℤ)+1) := by
+    have hh : (P:ℤ) ∣ ((N-(2*b+1):ℕ):ℤ) := by exact_mod_cast hdb
+    push_cast [Nat.cast_sub hNb] at hh
+    exact hh
+  have hpos : (0:ℤ) < P := by exact_mod_cast hP
+  have hbound : (P:ℤ) ≤ D := by
+    rcases lt_or_gt_of_ne hab with hlt | hgt
+    · have hlt' : (a:ℤ) < b := by exact_mod_cast hlt
+      have hb' : (b:ℤ) ≤ D := by exact_mod_cast hb
+      exact shared_power_bound P (2*(a:ℤ)+1) (2*(b:ℤ)+1) N
+        ((b:ℤ)-a) t D hpos ht' hd1 hd2 (by ring) (by linarith) (by linarith)
+    · have hgt' : (b:ℤ) < a := by exact_mod_cast hgt
+      have ha' : (a:ℤ) ≤ D := by exact_mod_cast ha
+      exact shared_power_bound P (2*(b:ℤ)+1) (2*(a:ℤ)+1) N
+        ((a:ℤ)-b) t D hpos ht' hd2 hd1 (by ring) (by linarith) (by linarith)
+  exact_mod_cast hbound
+
+theorem unselected_row_bound (A R : Finset ℕ) (N D : ℕ)
+    (w : ℕ → ℕ → ℕ) (pick : ℕ → ℕ)
+    (hcard : R.card < A.card)
+    (hA : ∀ a ∈ A, a ≤ D ∧ 2*a+1 ≤ N)
+    (hpick : ∀ r ∈ R, pick r ∈ A)
+    (hpos : ∀ a ∈ A, ∀ r ∈ R, 0 < w a r)
+    (hodd : ∀ a ∈ A, ∀ r ∈ R, Odd (w a r))
+    (hdvd : ∀ a ∈ A, ∀ r ∈ R, w a r ∣ N-(2*a+1))
+    (hmax : ∀ a ∈ A, ∀ r ∈ R, w a r ∣ w (pick r) r)
+    (hprod : ∀ a ∈ A, ∏ r ∈ R, w a r = N-(2*a+1)) :
+    ∃ a ∈ A, a ∉ R.image pick ∧
+      (∀ r ∈ R, w a r ≤ D) ∧ N-(2*a+1) ≤ D^R.card := by
+  obtain ⟨a,ha,hnot⟩ := pigeonhole_unselected A R pick hcard
+  have hw : ∀ r ∈ R, w a r ≤ D := by
+    intro r hr
+    have hne : a ≠ pick r := by
+      intro he
+      apply hnot
+      exact Finset.mem_image.mpr ⟨r,hr,he.symm⟩
+    exact shared_gap_bound N a (pick r) (w a r) D
+      (hpos a ha r hr) (hodd a ha r hr) hne
+      (hA a ha).1 (hA (pick r) (hpick r hr)).1
+      (hA a ha).2 (hA (pick r) (hpick r hr)).2
+      (hdvd a ha r hr) (dvd_trans (hmax a ha r hr)
+        (hdvd (pick r) (hpick r hr) r hr))
+  refine ⟨a,ha,hnot,hw,?_⟩
+  rw [← hprod a ha]
+  exact bounded_products R (w a) D hw
+
+theorem separation_excludes_large_power_cover (A R : Finset ℕ) (N D : ℕ)
+    (w : ℕ → ℕ → ℕ) (pick : ℕ → ℕ)
+    (hcard : R.card < A.card)
+    (hA : ∀ a ∈ A, a ≤ D ∧ 2*a+1 ≤ N)
+    (hpick : ∀ r ∈ R, pick r ∈ A)
+    (hpos : ∀ a ∈ A, ∀ r ∈ R, 0 < w a r)
+    (hodd : ∀ a ∈ A, ∀ r ∈ R, Odd (w a r))
+    (hdvd : ∀ a ∈ A, ∀ r ∈ R, w a r ∣ N-(2*a+1))
+    (hmax : ∀ a ∈ A, ∀ r ∈ R, w a r ∣ w (pick r) r)
+    (hprod : ∀ a ∈ A, ∏ r ∈ R, w a r = N-(2*a+1))
+    (hlarge : ∀ a ∈ A, ∃ r ∈ R, D < w a r) : False := by
+  obtain ⟨a,ha,_,hw,_⟩ :=
+    unselected_row_bound A R N D w pick hcard hA hpick hpos hodd hdvd hmax hprod
+  obtain ⟨r,hr,hlt⟩ := hlarge a ha
+  exact (not_lt_of_ge (hw r hr)) hlt
+
+/- Exact two-row separation: no two distinct nearby odd products can
+   divide one another. This requires neither primality nor a graph model. -/
+theorem nearby_odd_products_antichain (x y : ℕ)
+    (hx : 0 < x) (hxy : x < y) (hyodd : Odd y)
+    (hnear : y < 3*x) : ¬ x ∣ y := by
+  intro hd
+  obtain ⟨k,hk⟩ := hd
+  have hk1 : 1 < k := by
+    by_contra! h
+    have hh := Nat.mul_le_mul_left x h
+    omega
+  have hk3 : 3 ≤ k := by
+    by_contra! h
+    have he : k = 2 := by omega
+    obtain ⟨z,hz⟩ := hyodd
+    rw [he] at hk
+    omega
+  have hh := Nat.mul_le_mul_left x hk3
+  omega
+
+#print axioms shared_gap_bound
+#print axioms unselected_row_bound
+#print axioms separation_excludes_large_power_cover
+#print axioms nearby_odd_products_antichain
+end SanchezSeparationAudit
