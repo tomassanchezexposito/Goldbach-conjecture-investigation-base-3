@@ -4,6 +4,10 @@
 
 > **Mathematical status: OPEN.** The author's conjecture asserts inclusive coverage by a prime plus one, twice a prime, or two distinct primes with reflected doubles. The name is the author's proposed designation; no established nomenclature, priority, or universal proof is claimed.
 
+## Primary intrinsic formulation — evaluation proposal (3 December 2026)
+
+The [primary research statement](docs/research_statement.md) now uses the origin-3 square-start forbidden progressions and the equivalent residual noncoverage problem. The original inclusive three cases, the domain H, and R(N) are unchanged. The new [formal audit and evaluation addendum](review/INTRINSIC_FORMULATION_EVALUATION.md) records the successful Lean run, corrections to modular compatibility and anchored deletions, and finite statistics. This is a post-stage-9000 presentation and verification reconciliation, not a proof or a new numbered research block. The independent scientific evaluation scheduled for 12000 has been brought forward to the closure of stage 9000; no further direct attack is authorised before its decision. No prior manuscript is replaced by this working statement.
+
 ## Current archived working paper (v1.3.1, 1 December 2026)
 
 - [v1.3.1 manuscript](publications/2026-12-01-sanchez-v1.3.1/manuscript.md) and [PDF](publications/2026-12-01-sanchez-v1.3.1/Sanchez_Conjecture_v1.3.1_EN.pdf). This is the immutable editorial review copy; submission or posting is not asserted.
