@@ -19,7 +19,7 @@ theorem reflected_balance (N p q : ℤ) (h : N = p + q) :
 
 theorem root_elimination {G : Type*} [CommGroup G] {a b z : G}
     (ha : a = z) (hb : b = z) : a / b = 1 := by
-  rw [ha, hb, div_self]
+  simp [ha, hb]
 
 theorem odd_annihilator {G : Type*} [CommGroup G]
     (z : G) (hz : z^2 = 1) (hne : z ≠ 1) (k : ℕ) :
