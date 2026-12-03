@@ -128,3 +128,8 @@ The author has authorised public release of the three-case research under the pr
 | PUB-V13-SSRN | English PDF prepared; no new SSRN submission or posting verified. | Administrative status only | [Submission record](publications/2026-12-01-sanchez-v1.3/SSRN_SUBMISSION.md). |
 
 G75.0 and the deletion-stability limitation remain scoped; neither universal conjecture is proved. Independent human review of analytical derivations is pending. No historical research branch or outstanding draft PR is merged by implication.
+
+
+## Branch-local review appendix — intrinsic lattice / multiseed audit (2026-12-03)
+
+This appendix is present only on the verification branch, not adopted into the canonical main registry. It records existing formal evidence without assigning stage numbers or promoting unresolved research. [ResearchReport](results/2026-12-03/intrinsic-lattice-audit/ResearchReport.md) · [Ledger delta](results/2026-12-03/intrinsic-lattice-audit/LEDGER_DELTA.md) · [57-declaration manifest](results/2026-12-03/intrinsic-lattice-audit/formal_audit.json). Source commit `5168dbba651533f12dda1e5e76aec2ecfb5f5c66`; [successful run 47172289449](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47172289449). 57 audited declarations (50 additions), zero unapproved axioms. The full three-prime exclusion, shared-core bounds, Smith statements and concrete group-order/stabilization theorems still need complete formalization. Universal multiseed escape and O78.1 remain open; no admission change, no numbered stage, no merge.

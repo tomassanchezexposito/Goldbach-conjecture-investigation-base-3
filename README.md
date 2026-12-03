@@ -87,3 +87,13 @@ The first missing theorem O78.1 is nonemptiness of the exact reflected sieve at 
 Earlier research stages (1–55), spreadsheet/video source materials, and supporting manuscripts have **not** been automatically imported or revalidated by the initial repository setup. Stages 56–76 are indexed by the canonical ledger using pinned commit references on historical research branches. Each source should be brought in with provenance, independently checked, and classified before being treated as a proved result.
 
 All mathematical writing and commit messages within this repository are in English.
+
+
+## Branch-local formal review dossier (3 December 2026)
+
+- [Consolidated ResearchReport](results/2026-12-03/intrinsic-lattice-audit/ResearchReport.md)
+- [Ledger delta and open obligations](results/2026-12-03/intrinsic-lattice-audit/LEDGER_DELTA.md)
+- [Exact 57-declaration Lean audit manifest](results/2026-12-03/intrinsic-lattice-audit/formal_audit.json)
+- [Successful pinned Lean 4.36.0 run](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47172289449)
+
+This appendix catalogues the verification branch only: 57 audited declarations, including 50 new declarations, no unapproved axioms. It is partial formalization, not a universal proof or an admission of new numbered research. Main and the POST9400 policy are unchanged.
