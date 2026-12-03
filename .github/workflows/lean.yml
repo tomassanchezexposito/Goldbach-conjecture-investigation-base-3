@@ -1,46 +1,90 @@
-name: Lean formalization (three-case statement)
+name: Lean three-case statement audit
 
 on:
   push:
-    branches: ["lean/**"]
-    paths: ["formalization/sanchez-three-cases/**", ".github/workflows/lean.yml"]
+    branches:
+      - 'lean/sanchez-three-cases'
+    paths:
+      - 'formalization/sanchez-three-cases/**'
+      - '.github/workflows/lean.yml'
   pull_request:
-    paths: ["formalization/sanchez-three-cases/**", ".github/workflows/lean.yml"]
+    paths:
+      - 'formalization/sanchez-three-cases/**'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: sanchez-three-cases-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    defaults:
-      run:
-        working-directory: formalization/sanchez-three-cases
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Install elan and the toolchain pinned in lean-toolchain
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: formalization/sanchez-three-cases
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'false'
+          use-github-cache: 'false'
+      - name: Strict build and transitive axiom audit
+        working-directory: formalization/sanchez-three-cases
+        shell: bash
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
-          sh elan-init.sh -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Build
-        run: lake build
-
-      - name: No sorry outside the open-conjecture module
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/three-case-audit"
+          out="$GITHUB_WORKSPACE/three-case-audit"
+          lake env lean --version | tee "$out/version.log"
+          lake build 2>&1 | tee "$out/build.log"
+          for f in SanchezThreeCases/Defs.lean SanchezThreeCases/Open.lean SanchezThreeCases/Algebra.lean SanchezThreeCases.lean; do
+            lake env lean -DwarningAsError=true "$f"
+          done
+          cat > AxiomCheck.lean <<'LEAN'
+          import SanchezThreeCases
+          #print axioms SanchezThreeCases.reflected_double_symmetry
+          #print axioms SanchezThreeCases.reflected_distance
+          #print axioms SanchezThreeCases.reflected_distance'
+          #print axioms SanchezThreeCases.case_one_iff
+          #print axioms SanchezThreeCases.case_two_iff
+          #print axioms SanchezThreeCases.three_cases_on_H
+          #print axioms SanchezThreeCases.conjecture_iff_residual
+          #print axioms SanchezThreeCases.strong_implies_three_cases
+          #check SanchezThreeCases.sanchez_three_cases_conjecture
+          #check SanchezThreeCases.residual_conjecture
+          #check SanchezThreeCases.strong_goldbach_conjecture
+          LEAN
+          lake env lean -DwarningAsError=true AxiomCheck.lean 2>&1 | tee "$out/Lean.log"
+          python3 - <<'PY'
+          import os, pathlib, re
+          s=(pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"three-case-audit"/"Lean.log").read_text()
+          rows=re.findall(r"'([^\n]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          names={"SanchezThreeCases."+n for n in ("reflected_double_symmetry","reflected_distance","reflected_distance'","case_one_iff","case_two_iff","three_cases_on_H","conjecture_iff_residual","strong_implies_three_cases")}
+          assert len(rows)==len(names) and {n for n,_ in rows}==names,rows
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for name, ds in rows:
+              assert {x.strip() for x in ds.split(",") if x.strip()} <= allowed,(name,ds)
+          print("PASS: eight audited theorems; no unapproved axioms. Universal propositions OPEN.")
+          PY
+      - name: Independent exact finite test
+        working-directory: formalization/sanchez-three-cases
+        shell: bash
         run: |
-          if grep -rn "sorry" SanchezThreeCases SanchezThreeCases.lean | grep -v "SanchezThreeCases/Open.lean"; then
-            echo "A sorry appears outside Open.lean: the verified part is not sorry-free." && exit 1
-          fi
-          echo "OK: no sorry outside Open.lean"
-
-      - name: Axioms of the proven lemmas
-        run: |
-          printf 'import SanchezThreeCases.Algebra\n#print axioms SanchezThreeCases.reflected_double_symmetry\n#print axioms SanchezThreeCases.reflected_distance\n' > AxiomCheck.lean
-          lake env lean AxiomCheck.lean
-
-      - name: Status of the open conjecture
-        run: echo "STATUS: sanchez_three_cases_conjecture is OPEN (contains sorry on purpose). CI passing does NOT prove the conjecture."
+          set -euo pipefail
+          python3 verify_finite.py | tee "$GITHUB_WORKSPACE/three-case-audit/Finite.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: three-case-audit
+          path: three-case-audit/
+          if-no-files-found: warn
+          retention-days: 30
