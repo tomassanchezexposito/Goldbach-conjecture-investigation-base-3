@@ -603,7 +603,7 @@ theorem root_even_lte_odd (N p t : ℕ)
     (hdiv : p ∣ N) (ht : t ≠ 0) :
     ((N-1)^(2*t)-1).factorization p =
       N.factorization p+t.factorization p := by
-  letI : Fact (Nat.Prime p) := ⟨hp⟩
+  let _ : Fact (Nat.Prime p) := ⟨hp⟩
   let R := (N-1)^2
   have hR : R-1=N*(N-2) := root_square_identity_nat N hN
   have hRpos : 1<R := by
