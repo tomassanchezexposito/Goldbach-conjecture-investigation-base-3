@@ -741,7 +741,7 @@ theorem separation_excludes_large_power_cover (A R : Finset ℕ) (N D : ℕ)
 /- Exact two-row separation: no two distinct nearby odd products can
    divide one another. This requires neither primality nor a graph model. -/
 theorem nearby_odd_products_antichain (x y : ℕ)
-    (hx : 0 < x) (hxy : x < y) (hyodd : Odd y)
+    (_hx : 0 < x) (hxy : x < y) (hyodd : Odd y)
     (hnear : y < 3*x) : ¬ x ∣ y := by
   intro hd
   obtain ⟨k,hk⟩ := hd
@@ -836,3 +836,78 @@ theorem exact_support_exclusion (A R : Finset ℕ) (N D : ℕ)
 #print axioms exact_support_separation
 #print axioms exact_support_exclusion
 end SanchezExactSeparation
+
+
+namespace SanchezClosureSeparation
+open SanchezSmallClosureAudit SanchezExactSeparation
+
+theorem closed_support_separation (S : Finset ℕ) (N D : ℕ)
+    (hN : 2*D+1 < N)
+    (hS : ∀ p ∈ S, Nat.Prime p ∧ Odd p ∧ 3 ≤ p ∧ p ≤ 2*D+1)
+    (hroot : SupportedOn (N-1) S)
+    (hclosed : ∀ p ∈ S, SupportedOn (N-p) S) :
+    ∃ a ∈ insert 1 S, (∀ r ∈ S, r^(N-a).factorization r ≤ D) ∧
+      N-a ≤ D^S.card := by
+  let f (p : ℕ) := (p-1)/2
+  have hf : ∀ p ∈ S, 2*f p+1=p := by
+    intro p hp
+    obtain ⟨k,hk⟩ := (hS p hp).2.1
+    dsimp [f]
+    omega
+  have hi : Set.InjOn f (↑S : Set ℕ) := by
+    intro p hp q hq h
+    have h1 := hf p hp
+    have h2 := hf q hq
+    omega
+  let A := insert 0 (S.image f)
+  have hnot : 0 ∉ S.image f := by
+    intro h
+    obtain ⟨p,hp,he⟩ := Finset.mem_image.mp h
+    have h1 := hf p hp
+    have h2 := (hS p hp).2.2.1
+    omega
+  have hc : S.card < A.card := by
+    dsimp [A]
+    rw [Finset.card_insert_of_notMem hnot, Finset.card_image_of_injOn hi]
+    omega
+  have hA0 : ∀ a ∈ A, 2*a+1 ∈ insert 1 S := by
+    intro a ha
+    change a ∈ insert 0 (S.image f) at ha
+    rcases Finset.mem_insert.mp ha with h | h
+    · simp [h]
+    · obtain ⟨p,hp,he⟩ := Finset.mem_image.mp h
+      have hh := hf p hp
+      rw [← he, hh]
+      exact Finset.mem_insert_of_mem hp
+  have hA : ∀ a ∈ A, a ≤ D ∧ 2*a+1 < N := by
+    intro a ha
+    have hm := Finset.mem_insert.mp (hA0 a ha)
+    rcases hm with he | hp
+    · omega
+    · have h := (hS (2*a+1) hp).2.2.2
+      omega
+  have hs : ∀ a ∈ A, SupportedOn (N-(2*a+1)) S := by
+    intro a ha
+    rcases Finset.mem_insert.mp (hA0 a ha) with he | hp
+    · rw [he]
+      exact hroot
+    · exact hclosed _ hp
+  obtain ⟨a,ha,hw,hb⟩ := exact_support_separation A S N D hc hA
+    (fun p hp => ⟨(hS p hp).1,(hS p hp).2.1⟩) hs
+  exact ⟨2*a+1,hA0 a ha,hw,hb⟩
+
+theorem closed_support_size_exclusion (S : Finset ℕ) (N D : ℕ)
+    (hN : 2*D+1 < N)
+    (hS : ∀ p ∈ S, Nat.Prime p ∧ Odd p ∧ 3 ≤ p ∧ p ≤ 2*D+1)
+    (hroot : SupportedOn (N-1) S)
+    (hclosed : ∀ p ∈ S, SupportedOn (N-p) S)
+    (hsize : D^S.card < N-(2*D+1)) : False := by
+  obtain ⟨a,ha,_,hb⟩ := closed_support_separation S N D hN hS hroot hclosed
+  rcases Finset.mem_insert.mp ha with he | hp
+  · omega
+  · have h := (hS a hp).2.2.2
+    omega
+
+#print axioms closed_support_separation
+#print axioms closed_support_size_exclusion
+end SanchezClosureSeparation
