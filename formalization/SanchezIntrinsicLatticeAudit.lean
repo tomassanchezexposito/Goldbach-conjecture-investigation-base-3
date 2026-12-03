@@ -1127,3 +1127,41 @@ theorem word_product_divides_start_difference (N : ℤ)
 #print axioms cycle_cofactor_congruence
 #print axioms word_product_divides_start_difference
 end SanchezAffinePathAudit
+
+
+namespace SanchezCoreEscapeAudit
+open SanchezSmallClosureAudit
+
+theorem small_factor_of_composite (N n : ℕ) (S K : Finset ℕ)
+    (hn : 2 ≤ n) (hnN : n ≤ N-1) (hnprime : ¬ Nat.Prime n)
+    (hs : SupportedOn n S)
+    (hK : ∀ p ∈ S, p*p ≤ N-1 → p ∈ K) :
+    ∃ p ∈ K, p ∣ n := by
+  let p := n.minFac
+  have hp : Nat.Prime p := Nat.minFac_prime (by omega : n ≠ 1)
+  have hd : p ∣ n := Nat.minFac_dvd n
+  have hsq : p*p ≤ n := by
+    simpa [p,pow_two] using Nat.minFac_sq_le_self (by omega : 0<n) hnprime
+  exact ⟨p,hK p (hs p hp hd) (le_trans hsq hnN),hd⟩
+
+theorem two_step_core_escape (N a w : ℕ) (S K : Finset ℕ)
+    (hclosed : ∀ p ∈ S, ¬ Nat.Prime (N-p) ∧ SupportedOn (N-p) S)
+    (hK : ∀ p ∈ S, p*p ≤ N-1 → p ∈ K)
+    (ha : a ∈ S) (hw : 2 ≤ w) (hwN : w+1 < N)
+    (hd : w ∣ N-a)
+    (havoid : ∀ p ∈ K, ¬ p ∣ w)
+    (havoid2 : ∀ p ∈ K, ¬ p ∣ N-w) : False := by
+  have hs : SupportedOn w S :=
+    fun p hp hpdiv => (hclosed a ha).2 p hp (dvd_trans hpdiv hd)
+  have hpw : Nat.Prime w := by
+    by_contra hnp
+    obtain ⟨p,hp,hdp⟩ := small_factor_of_composite N w S K hw (by omega) hnp hs hK
+    exact havoid p hp hdp
+  have hmem : w ∈ S := hs w hpw (dvd_refl w)
+  obtain ⟨p,hp,hdp⟩ := small_factor_of_composite N (N-w) S K
+    (by omega) (by omega) (hclosed w hmem).1 (hclosed w hmem).2 hK
+  exact havoid2 p hp hdp
+
+#print axioms small_factor_of_composite
+#print axioms two_step_core_escape
+end SanchezCoreEscapeAudit
