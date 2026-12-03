@@ -1012,3 +1012,67 @@ theorem large_three_cycle_fixture :
 #print axioms two_cycle_product_bound
 #print axioms large_three_cycle_fixture
 end SanchezAnchoredBoundaryAudit
+
+
+namespace SanchezSmallCoreAudit
+open SanchezPendingAudit SanchezAnchoredBoundaryAudit
+
+def LargeStep {X : Type*} (E : X → X → Prop) (C : Set X) (a b : X) : Prop :=
+  E a b ∧ b ∉ C
+
+def Transfer {X : Type*} (E : X → X → Prop) (C : Set X) (a b : X) : Prop :=
+  ∃ x : X, Walk (LargeStep E C) a x ∧ E x b ∧ b ∈ C
+
+theorem large_path_expansion {X : Type*} (E : X → X → Prop) (C : Set X)
+    (root a b : X) (ha : Walk E root a) (hb : Walk (LargeStep E C) a b) :
+    Walk E root b := by
+  induction hb with
+  | start => exact ha
+  | @step x y _ hxy ih => exact Walk.step ih hxy.1
+
+theorem transfer_walk_expansion {X : Type*} (E : X → X → Prop) (C : Set X)
+    (root a : X) (ha : Walk (Transfer E C) root a) : Walk E root a := by
+  induction ha with
+  | start => exact Walk.start
+  | @step x y _ hxy ih =>
+    obtain ⟨z,hz,he,_⟩ := hxy
+    exact Walk.step (large_path_expansion E C root x z ih hz) he
+
+theorem small_core_decomposition {X : Type*} (E : X → X → Prop) (C : Set X)
+    (root v : X) (hr : root ∈ C) (hv : Walk E root v) :
+    ∃ a ∈ C, Walk (Transfer E C) root a ∧ Walk (LargeStep E C) a v := by
+  induction hv with
+  | start => exact ⟨root,hr,Walk.start,Walk.start⟩
+  | @step x y _ hxy ih =>
+    obtain ⟨a,ha,hw,hl⟩ := ih
+    by_cases hy : y ∈ C
+    · exact ⟨y,hy,Walk.step hw ⟨x,hl,hxy,hy⟩,Walk.start⟩
+    · exact ⟨a,ha,hw,Walk.step hl ⟨hxy,hy⟩⟩
+
+theorem exact_core_terminal_equivalence {X : Type*} (E : X → X → Prop)
+    (C T : Set X) (root : X) (hr : root ∈ C) :
+    (∃ v ∈ T, Walk E root v) ↔
+      ∃ a ∈ C, Walk (Transfer E C) root a ∧
+        ∃ v ∈ T, Walk (LargeStep E C) a v := by
+  constructor
+  · intro h
+    obtain ⟨v,hv,hw⟩ := h
+    obtain ⟨a,ha,hc,hl⟩ := small_core_decomposition E C root v hr hw
+    exact ⟨a,ha,hc,v,hv,hl⟩
+  · intro h
+    obtain ⟨a,_,hc,v,hv,hl⟩ := h
+    exact ⟨v,hv,large_path_expansion E C root a v
+      (transfer_walk_expansion E C root a hc) hl⟩
+
+theorem unique_large_successor (N a p q : ℕ) (ha : 1 ≤ a) (haN : a < N)
+    (hp : Nat.Prime p) (hq : Nat.Prime q)
+    (hps : N-1 < p*p) (hqs : N-1 < q*q)
+    (hpd : p ∣ N-a) (hqd : q ∣ N-a) : p=q :=
+  unique_large_factor (N-a) p q (by omega) hp hq (by omega) (by omega) hpd hqd
+
+#print axioms large_path_expansion
+#print axioms transfer_walk_expansion
+#print axioms small_core_decomposition
+#print axioms exact_core_terminal_equivalence
+#print axioms unique_large_successor
+end SanchezSmallCoreAudit
