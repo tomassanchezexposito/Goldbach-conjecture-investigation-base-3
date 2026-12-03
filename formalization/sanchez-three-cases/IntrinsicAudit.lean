@@ -160,7 +160,11 @@ theorem anchored_sets_not_equal :
     ThreeCaseCoverage.Residual 50 ∧ Nat.Prime 5 ∧ 5 ∣ 50 ∧
     5 ∣ 50 / 2 ∧ Candidate 50 1 ∧
     ¬ Forbidden 5 1 ∧ Forbidden 5 (S 50 - 1) := by
-  refine ⟨by decide, by decide, by decide, by decide, by decide, ?_, ?_⟩
+  refine ⟨?_, by decide, by decide, by decide, ?_, ?_, ?_⟩
+  · unfold ThreeCaseCoverage.Residual ThreeCaseCoverage.InDomain
+    decide
+  · unfold Candidate S
+    decide
   · rintro ⟨k, hk⟩
     norm_num at hk <;> omega
   · exact ⟨2, by decide⟩
