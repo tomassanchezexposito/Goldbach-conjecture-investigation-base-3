@@ -1,3 +1,3 @@
 import SanchezThreeCases.Defs
-import SanchezThreeCases.Algebra
 import SanchezThreeCases.Open
+import SanchezThreeCases.Algebra
