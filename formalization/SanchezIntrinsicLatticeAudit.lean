@@ -334,7 +334,7 @@ theorem root_quotient (a b t w : ℤ) (ha : 3 ≤ a) (hab : a < b)
   omega
 
 theorem two_power_product_bound (a c A B : ℤ) (ha : 1 ≤ a) (hc : 3 ≤ c)
-    (hA0 : 0 < A) (hB0 : 0 < B)
+    (_hA0 : 0 < A) (hB0 : 0 < B)
     (hA : 2*A ≤ c-1) (hB : 2*B ≤ c-a) : 4*A*B < c*c := by
   have h1 : (2*A)*(2*B) ≤ (c-1)*(c-a) :=
     mul_le_mul hA hB (by omega) (by omega)
@@ -351,7 +351,7 @@ theorem product_excludes_square (a c A B N : ℤ)
   nlinarith only [h,hprod,hN,hc,sq_nonneg (c-1)]
 
 theorem no_two_pure_in_interval (N M r u v : ℕ)
-    (hr : 3 ≤ r) (huv : u < v) (hM : 3*M ≤ N-1)
+    (hN : 4 ≤ N) (hr : 3 ≤ r) (huv : u < v) (hM : 3*M ≤ N-1)
     (hlo : N-M ≤ r^u) (hhi : r^v ≤ N-1) : False := by
   have hsep := pure_powers_separation r u v (r^u) (r^v) hr huv rfl rfl
   omega
@@ -391,15 +391,16 @@ theorem root_lattice_obstruction {A G : Type*} [CommGroup A] [CommGroup G]
     (ha : f a = z) (hz : z^2=1) (hne : z ≠ 1)
     (hb : ∀ b ∈ rows, f b = z) :
     a ∉ Subgroup.closure ((fun b => b/a) '' rows ∪ {a^2}) := by
-  have hsub : Subgroup.closure ((fun b => b/a) '' rows ∪ {a^2}) ≤ f.ker := by
-    apply Subgroup.closure_le.mpr
+  have hsub0 : ((fun b => b/a) '' rows ∪ {a^2}) ⊆ (f.ker : Set A) := by
     intro x hx
     change f x = 1
     rcases hx with hx | hx
     · obtain ⟨b,hbr,rfl⟩ := hx
       simp [hb b hbr,ha]
     · have he : x = a^2 := hx
-      rw [he,map_pow,ha,hz]
+      simp [he,ha,hz]
+  have hsub : Subgroup.closure ((fun b => b/a) '' rows ∪ {a^2}) ≤ f.ker :=
+    Subgroup.closure_le.mpr hsub0
   intro hx
   have hm := hsub hx
   change f a = 1 at hm
@@ -465,3 +466,103 @@ theorem exact_two_shared_example :
 #print axioms exact_local_hall_example
 #print axioms exact_two_shared_example
 end SanchezStructuralAudit
+
+
+namespace SanchezSmallClosureAudit
+open SanchezStructuralAudit
+
+def SupportedOn (n : ℕ) (S : Finset ℕ) : Prop :=
+  ∀ r : ℕ, Nat.Prime r → r ∣ n → r ∈ S
+
+theorem single_support_power (n p : ℕ) (hn : n ≠ 0)
+    (h : SupportedOn n {p}) : n = p ^ n.factorization p := by
+  apply Nat.eq_pow_of_factorization_eq_single hn
+  ext r
+  by_cases hr : r = p
+  · subst r
+    simp
+  · have hz : n.factorization r = 0 := by
+      by_contra hne
+      have hp : Nat.Prime r := by
+        by_contra hnp
+        exact hne (Nat.factorization_eq_zero_of_not_prime n hnp)
+      have hdvd := Nat.dvd_of_factorization_pos hne
+      have hmem := h r hp hdvd
+      exact hr (Finset.mem_singleton.mp hmem)
+    simp [Finsupp.single_apply, hr, Ne.symm hr, hz]
+
+theorem self_not_factor (N p : ℕ) (hle : p ≤ N) (hn : ¬ p ∣ N) :
+    ¬ p ∣ N-p := by
+  intro hd
+  have hh := Nat.dvd_add hd (dvd_refl p)
+  rw [Nat.sub_add_cancel hle] at hh
+  exact hn hh
+
+theorem singleton_closed_impossible (N p : ℕ)
+    (hlarge : p+1 < N) (hn : ¬ p ∣ N)
+    (h : SupportedOn (N-p) {p}) : False := by
+  have hprime := Nat.minFac_prime (by omega : N-p ≠ 1)
+  have hdvd := Nat.minFac_dvd (N-p)
+  have he := Finset.mem_singleton.mp (h _ hprime hdvd)
+  rw [he] at hdvd
+  exact self_not_factor N p (by omega) hn hdvd
+
+theorem two_closed_impossible (N a b : ℕ)
+    (ha : 3 ≤ a) (hab : a < b) (hM : 3*b ≤ N-1)
+    (hna : ¬ a ∣ N) (hnb : ¬ b ∣ N)
+    (hroot : SupportedOn (N-1) {a,b})
+    (hleft : SupportedOn (N-a) {a,b})
+    (hright : SupportedOn (N-b) {a,b}) : False := by
+  have hN : 4 ≤ N := by
+    by_contra! h
+    omega
+  have hna' := self_not_factor N a (by omega) hna
+  have hnb' := self_not_factor N b (by omega) hnb
+  have hbdiv : b ∣ N-a := by
+    have hprime := Nat.minFac_prime (by omega : N-a ≠ 1)
+    have hdvd := Nat.minFac_dvd (N-a)
+    have hmem := hleft _ hprime hdvd
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hmem
+    rcases hmem with he | he
+    · rw [he] at hdvd
+      exact False.elim (hna' hdvd)
+    · rwa [he] at hdvd
+  have hbroot : ¬ b ∣ N-1 := by
+    intro hd
+    have hdiff := Nat.dvd_sub hd hbdiv
+    have he : N-1-(N-a) = a-1 := by omega
+    rw [he] at hdiff
+    have hh := Nat.le_of_dvd (by omega : 0 < a-1) hdiff
+    omega
+  have hroot' : SupportedOn (N-1) {a} := by
+    intro r hp hd
+    have hmem := hroot r hp hd
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hmem
+    rcases hmem with he | he
+    · simp [he]
+    · rw [he] at hd
+      exact False.elim (hbroot hd)
+  have hright' : SupportedOn (N-b) {a} := by
+    intro r hp hd
+    have hmem := hright r hp hd
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hmem
+    rcases hmem with he | he
+    · simp [he]
+    · rw [he] at hd
+      exact False.elim (hnb' hd)
+  have hu := single_support_power (N-b) a (by omega) hright'
+  have hv := single_support_power (N-1) a (by omega) hroot'
+  have huv : (N-b).factorization a < (N-1).factorization a := by
+    by_contra! hh
+    have hle := Nat.pow_le_pow_right (show 0<a by omega) hh
+    rw [← hu, ← hv] at hle
+    omega
+  apply no_two_pure_in_interval N b a _ _ hN ha huv hM
+  · omega
+  · omega
+
+#print axioms single_support_power
+#print axioms self_not_factor
+#print axioms singleton_closed_impossible
+#print axioms two_closed_impossible
+end SanchezSmallClosureAudit
