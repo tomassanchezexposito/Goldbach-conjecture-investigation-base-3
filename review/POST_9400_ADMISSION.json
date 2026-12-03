@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "id": "POST9400-ADMISSION",
+  "baseline_commit": "94dbe043c1dfe0d5d7ee20f5325c6f8b4f7c9297",
+  "mode": "STOP_AND_ESCALATE",
+  "last_executed_numbered_activity": 9304,
+  "stage_12000_closed": false,
+  "allowed_actions": [
+    "recover_sources",
+    "review_existing_proofs",
+    "archived_regression",
+    "pinned_formal_rebuild",
+    "prepare_review_dossier",
+    "integrity_audit"
+  ],
+  "blocked_actions": [
+    "new_numbered_stage",
+    "new_L4_attempt",
+    "publish",
+    "merge",
+    "deploy_agent"
+  ],
+  "review_claims": [
+    "T73.5",
+    "T74.3",
+    "T75.1"
+  ],
+  "priority_claim": "T74.3",
+  "human_review_status": "PENDING",
+  "new_candidate_status": "NONE",
+  "release_rule": "Only a separately reviewed and owner-authorized policy revision can change mode. Evidence must pin exact sources, record specialist verdicts and a distinct quantified prime-specific input with novelty, deletion and finite-bridge checks. No autonomous unlock, no numbered filler.",
+  "max_independent_attempts_after_admission": 2,
+  "scope": "Not a deployed workflow. Existing CI or schedules are not changed by this file."
+}
