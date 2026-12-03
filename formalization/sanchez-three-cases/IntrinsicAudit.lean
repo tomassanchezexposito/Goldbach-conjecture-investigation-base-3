@@ -166,7 +166,8 @@ theorem anchored_sets_not_equal :
   · unfold Candidate S
     decide
   · rintro ⟨k, hk⟩
-    norm_num at hk <;> omega
+    norm_num at hk
+    omega
   · exact ⟨2, by decide⟩
 
 /-- Boundary proposition, not a claim of strict logical independence. -/
