@@ -400,7 +400,7 @@ theorem root_lattice_obstruction {A G : Type*} [CommGroup A] [CommGroup G]
     · have he : x = a^2 := hx
       simp [he,ha,hz]
   have hsub : Subgroup.closure ((fun b => b/a) '' rows ∪ {a^2}) ≤ f.ker :=
-    Subgroup.closure_le.mpr hsub0
+    (Subgroup.closure_le f.ker).mpr hsub0
   intro hx
   have hm := hsub hx
   change f a = 1 at hm
@@ -489,7 +489,7 @@ theorem single_support_power (n p : ℕ) (hn : n ≠ 0)
       have hdvd := Nat.dvd_of_factorization_pos hne
       have hmem := h r hp hdvd
       exact hr (Finset.mem_singleton.mp hmem)
-    simp [Finsupp.single_apply, hr, Ne.symm hr, hz]
+    simp [hr, hz]
 
 theorem self_not_factor (N p : ℕ) (hle : p ≤ N) (hn : ¬ p ∣ N) :
     ¬ p ∣ N-p := by
@@ -598,11 +598,12 @@ theorem root_even_lte_two (N t : ℕ) (hN : 4 ≤ N)
     Finsupp.add_apply,Nat.Prime.factorization_self Nat.prime_two] at h
   omega
 
-theorem root_even_lte_odd (N p t : ℕ) [Fact (Prime p)]
+theorem root_even_lte_odd (N p t : ℕ)
     (hp : Nat.Prime p) (hN : 4 ≤ N) (hpodd : Odd p)
     (hdiv : p ∣ N) (ht : t ≠ 0) :
     ((N-1)^(2*t)-1).factorization p =
       N.factorization p+t.factorization p := by
+  letI : Fact (Nat.Prime p) := ⟨hp⟩
   let R := (N-1)^2
   have hR : R-1=N*(N-2) := root_square_identity_nat N hN
   have hRpos : 1<R := by
