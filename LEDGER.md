@@ -717,3 +717,11 @@ Base 323ca70fde333afaafeaf164e25f516289ff9eaa; branch research/stages8001-9000-c
 - R9003.1: for every such cutoff and every fixed nonempty Type II exponent interval, N=4^(q-1) in H for odd prime q, coefficients selecting m,k=1 mod q and odd, give absolute discrepancy >> x/(log x)^3. Refutes (II) with B>3 for this model, not other comparison sequences or structured coefficient classes.
 - C9004.1: 148 exact local cases and CRT fixture with 147 admissible pairs modulo 210 passed in Python; finite algebra only.
 - G9004.1: bounded block terminated after 9001–9004; 9005–9100 NOT EXECUTED. Scoped stop for hybrid comparison, not a new global impossibility. All historical obligations remain open, O351.1 retained. No specialist-reviewed L4 re-entry, no stage 12000 closure, no merge. Source: results/stages9001-9100/ResearchReport.md, commit dab26e73faaf9815d071080923521c784fc24d92.
+
+
+## Bounded POST-9000 block 9101–9200
+
+- K9102.1: on residual N=4^j with z=O(log log x), artificial A*=(1+lambda)b_z has zero prime mass but matches b_z in Type I and all one-sided additive-frequency bilinear tests with arbitrary divisor-bounded first coefficient, including bounded polylog-periodic second coefficients, with arbitrary log savings (Davenport and exact expansion). Classical parity example extended to specific comparison; internal analytic deduction pending independent review.
+- K9103.1: alpha=lambda(m), beta=lambda(k) on an interior product box gives discrepancy >>x for w*=lambda b_z via CRT. Discriminates this model, not a sufficient prime-producing test. Actual-prime bound remains open.
+- C9104.1: exact rational script executed: 18000 factorization/multiplicativity cases, 1028 zero prime weights, 50 local density checks, all PASS.
+- G9104.1: restricted Fourier/periodic coefficients alone cannot force positivity; scoped no-go only. 9101–9104 executed; 9105–9200 NOT EXECUTED. O78.1/O75.1/O351.1 remain open. No stage 12000 closure, no merge, no independent referee. Report commit 42609c1fa2e6212429009777cc013b675c5b8817; verifier commit e5dd0ae64f783e7bbb419b6395dfcb60b89f21f7.
