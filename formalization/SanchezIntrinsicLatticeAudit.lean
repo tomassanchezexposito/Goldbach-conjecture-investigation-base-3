@@ -911,3 +911,104 @@ theorem closed_support_size_exclusion (S : Finset ℕ) (N D : ℕ)
 #print axioms closed_support_separation
 #print axioms closed_support_size_exclusion
 end SanchezClosureSeparation
+
+
+namespace SanchezAnchoredBoundaryAudit
+
+/- Boundary correction: congruence coincidence does not imply equality of
+the finite quadratic filters. These are exact local lemmas, not coverage. -/
+theorem divisor_reflection (p q r : ℕ) (hN : r ∣ p+q) :
+    r ∣ p ↔ r ∣ q := by
+  constructor
+  · intro hp
+    have hh := Nat.dvd_sub hN hp
+    simpa using hh
+  · intro hq
+    have hh := Nat.dvd_sub hN hq
+    simpa using hh
+
+theorem divisor_direct_subset_reflected (p q r : ℕ)
+    (hpq : p ≤ q) (hN : r ∣ p+q)
+    (hp : r ∣ p ∧ r*r ≤ p) : r ∣ q ∧ r*r ≤ q :=
+  ⟨(divisor_reflection p q r hN).mp hp.1, le_trans hp.2 hpq⟩
+
+theorem distinct_prime_pair_coprime (p q : ℕ) (hp : Nat.Prime p)
+    (hq : Nat.Prime q) (hne : p ≠ q) :
+    Nat.Coprime p (p+q) ∧ Nat.Coprime q (p+q) := by
+  constructor
+  · apply hp.coprime_iff_not_dvd.mpr
+    intro hd
+    have hqdiv : p ∣ q := (divisor_reflection p q p hd).mp (dvd_refl p)
+    exact hne ((Nat.prime_dvd_prime_iff_eq hp hq).mp hqdiv)
+  · apply hq.coprime_iff_not_dvd.mpr
+    intro hd
+    have hpdiv : q ∣ p := (divisor_reflection p q q hd).mpr (dvd_refl q)
+    exact hne ((Nat.prime_dvd_prime_iff_eq hq hp).mp hpdiv).symm
+
+theorem boundary_fixture_50 :
+    (49:ℕ)=7^2 ∧ (25:ℕ)=5^2 ∧
+    (∀ a : ℕ, a ≤ 10 → ¬ (5 ∣ 3+2*a ∧ 25 ≤ 3+2*a)) ∧
+    (∀ a : ℕ, a ≤ 10 →
+      (5 ∣ 47-2*a ∧ 25 ≤ 47-2*a ↔ a=1 ∨ a=6)) := by
+  refine ⟨by decide,by decide,?_,?_⟩
+  · intro a ha h
+    omega
+  · intro a ha
+    interval_cases a <;> decide
+
+theorem unique_large_factor (n p q : ℕ) (hn : 0 < n)
+    (hp : Nat.Prime p) (hq : Nat.Prime q)
+    (hps : n < p*p) (hqs : n < q*q)
+    (hpd : p ∣ n) (hqd : q ∣ n) : p=q := by
+  by_contra hne
+  have hd := Nat.Prime.dvd_mul_of_dvd_ne hne hp hq hpd hqd
+  have hle := Nat.le_of_dvd hn hd
+  rcases le_total p q with h | h
+  · have hm := Nat.mul_le_mul_left p h
+    omega
+  · have hm := Nat.mul_le_mul_right q h
+    omega
+
+theorem large_factor_small_cofactor (n r c : ℕ)
+    (h : n=r*c) (hr : n < r*r) : c<r ∧ c*c≤n := by
+  have hc : c<r := by
+    by_contra! hle
+    have hm := Nat.mul_le_mul_left r hle
+    omega
+  have hm := Nat.mul_le_mul_right c (le_of_lt hc)
+  exact ⟨hc, by omega⟩
+
+theorem two_cycle_product_bound (N p q u v : ℕ)
+    (hp : Nat.Prime p) (hq : Nat.Prime q) (hne : p ≠ q)
+    (hv : 0 < v)
+    (h1 : N = p+(2*u+1)*q) (h2 : N = q+(2*v+1)*p) :
+    2*p*q+p+q ≤ N := by
+  have he : u*q = v*p := by nlinarith only [h1,h2]
+  have hdiv : q ∣ v*p := by
+    rw [← he]
+    exact ⟨u, by ring⟩
+  have hvd : q ∣ v := by
+    rcases hq.dvd_mul.mp hdiv with hd | hd
+    · exact hd
+    · exact False.elim (hne ((Nat.prime_dvd_prime_iff_eq hq hp).mp hd).symm)
+  have hqv := Nat.le_of_dvd hv hvd
+  have hm := Nat.mul_le_mul_right p (show 2*q+1 ≤ 2*v+1 by omega)
+  nlinarith only [h2,hm]
+
+theorem large_three_cycle_fixture :
+    (136:ℕ)-1=3^3*5 ∧ 136/2=4*17 ∧
+    Nat.Prime 13 ∧ Nat.Prime 41 ∧ Nat.Prime 19 ∧
+    135<13^2 ∧ 135<41^2 ∧ 135<19^2 ∧
+    136-13=3*41 ∧ 136-41=5*19 ∧ 136-19=9*13 ∧
+    136-3=7*19 ∧ Nat.Prime 5 ∧ Nat.Prime 131 ∧ 5+131=136 := by
+  norm_num
+
+#print axioms divisor_reflection
+#print axioms divisor_direct_subset_reflected
+#print axioms distinct_prime_pair_coprime
+#print axioms boundary_fixture_50
+#print axioms unique_large_factor
+#print axioms large_factor_small_cofactor
+#print axioms two_cycle_product_bound
+#print axioms large_three_cycle_fixture
+end SanchezAnchoredBoundaryAudit
