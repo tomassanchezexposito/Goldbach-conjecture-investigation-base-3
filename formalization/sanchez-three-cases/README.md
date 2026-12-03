@@ -1,20 +1,24 @@
 # Lean formalization of the three-case statement
 
-Status: **the universal conjecture is OPEN.** It is stated in `SanchezThreeCases/Open.lean`
-with a `sorry` on purpose. CI passing does not prove it.
+The universal three-case proposition and strong Goldbach remain OPEN.
+Open.lean declares propositions as definitions, not proved theorems or axioms.
+There are no intentionally unfinished proof terms in this project.
 
-## What is verified
+Definitions use the core Lean Nat and Int types. Composite means at least two
+and not prime. The residual set H includes the even-target and composite
+conditions. The algebra module establishes the two case equivalences, the
+logical reduction to H, the implication from strong Goldbach, and the three
+reflected-double identities over Int. It does not establish the universal
+existence of a prime pair.
 
-- `Defs.lean`: definitions of elementary primality and of the three cases.
-- `Algebra.lean`: the reflected-double identity `N - 2p = 2q - N ⇔ p + q = N` (fully proved, no `sorry`).
+Build with the pinned Lean toolchain using lake build. The CI workflow
+compiles, checks warnings strictly, and checks the transitive axiom lists of
+all eight named theorems against the standard Lean axiom allowlist.
+Actual CI evidence, not this README, determines the verification status.
+The separate Python verifier checks a finite range and is not a Lean theorem
+or a universal proof.
 
-## What is not verified
-
-- No finite check is included yet. A finite check is not a proof of the universal statement.
-- The Lean toolchain was not compiled locally before this commit: the first CI run is the first build.
-
-## Build
-
-    lake build
-
-The toolchain is pinned in `lean-toolchain`. CI runs the same build on each push to `lean/**`.
+Historical note: the original branch included an open proof placeholder and
+its first Actions run (47148046014) failed without returned jobs. The repair
+preserves the conjecture as a proposition, without introducing an assumption.
+No main merge or research-stage promotion is authorised by this build.
