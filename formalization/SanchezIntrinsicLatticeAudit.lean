@@ -763,3 +763,76 @@ theorem nearby_odd_products_antichain (x y : ℕ)
 #print axioms separation_excludes_large_power_cover
 #print axioms nearby_odd_products_antichain
 end SanchezSeparationAudit
+
+
+namespace SanchezExactSeparation
+open scoped BigOperators
+open SanchezSeparationAudit SanchezSmallClosureAudit
+
+theorem exact_supported_product (n : ℕ) (R : Finset ℕ)
+    (hn : n ≠ 0) (hs : SupportedOn n R) :
+    (∏ r ∈ R, r^n.factorization r) = n := by
+  have hsub : n.primeFactors ⊆ R := by
+    intro r hr
+    exact hs r (Nat.prime_of_mem_primeFactors hr) (Nat.dvd_of_mem_primeFactors hr)
+  calc
+    (∏ r ∈ R, r^n.factorization r) =
+        ∏ r ∈ n.primeFactors, r^n.factorization r := by
+      symm
+      apply Finset.prod_subset hsub
+      intro r _ hr
+      have hz : n.factorization r = 0 := by
+        exact Finsupp.notMem_support_iff.mp hr
+      simp [hz]
+    _ = n := (Nat.prod_primeFactors_pow_factorization hn).symm
+
+theorem exact_support_separation (A R : Finset ℕ) (N D : ℕ)
+    (hcard : R.card < A.card)
+    (hA : ∀ a ∈ A, a ≤ D ∧ 2*a+1 < N)
+    (hR : ∀ r ∈ R, Nat.Prime r ∧ Odd r)
+    (hs : ∀ a ∈ A, SupportedOn (N-(2*a+1)) R) :
+    ∃ a ∈ A, (∀ r ∈ R, r^(N-(2*a+1)).factorization r ≤ D) ∧
+      N-(2*a+1) ≤ D^R.card := by
+  classical
+  have hne : A.Nonempty := Finset.card_pos.mp (by omega)
+  let w (a r : ℕ) := r^(N-(2*a+1)).factorization r
+  have hchoose : ∀ r : ℕ, ∃ b ∈ A, ∀ a ∈ A,
+      (N-(2*a+1)).factorization r ≤ (N-(2*b+1)).factorization r :=
+    fun r => Finset.exists_max_image A (fun a => (N-(2*a+1)).factorization r) hne
+  choose pick hmem hmax using hchoose
+  have hpick : ∀ r ∈ R, pick r ∈ A := fun r _ => hmem r
+  have hA' : ∀ a ∈ A, a ≤ D ∧ 2*a+1 ≤ N :=
+    fun a ha => ⟨(hA a ha).1, le_of_lt (hA a ha).2⟩
+  have hpos : ∀ a ∈ A, ∀ r ∈ R, 0 < w a r := by
+    intro a _ r hr
+    exact pow_pos (hR r hr).1.pos _
+  have hodd : ∀ a ∈ A, ∀ r ∈ R, Odd (w a r) := by
+    intro a _ r hr
+    exact (hR r hr).2.pow _
+  have hdvd : ∀ a ∈ A, ∀ r ∈ R, w a r ∣ N-(2*a+1) := by
+    intro a ha r hr
+    exact ((hR r hr).1.pow_dvd_iff_le_factorization (by have := (hA a ha).2; omega)).mpr le_rfl
+  have hdiv : ∀ a ∈ A, ∀ r ∈ R, w a r ∣ w (pick r) r := by
+    intro a ha r _
+    exact pow_dvd_pow r (hmax r a ha)
+  have hprod : ∀ a ∈ A, ∏ r ∈ R, w a r = N-(2*a+1) := by
+    intro a ha
+    exact exact_supported_product _ R (by have := (hA a ha).2; omega) (hs a ha)
+  obtain ⟨a,ha,_,hw,hbound⟩ :=
+    unselected_row_bound A R N D w pick hcard hA' hpick hpos hodd hdvd hdiv hprod
+  exact ⟨a,ha,hw,hbound⟩
+
+theorem exact_support_exclusion (A R : Finset ℕ) (N D : ℕ)
+    (hcard : R.card < A.card)
+    (hA : ∀ a ∈ A, a ≤ D ∧ 2*a+1 < N)
+    (hR : ∀ r ∈ R, Nat.Prime r ∧ Odd r)
+    (hs : ∀ a ∈ A, SupportedOn (N-(2*a+1)) R)
+    (hsize : D^R.card < N-(2*D+1)) : False := by
+  obtain ⟨a,ha,_,hw⟩ := exact_support_separation A R N D hcard hA hR hs
+  have h := (hA a ha).1
+  omega
+
+#print axioms exact_supported_product
+#print axioms exact_support_separation
+#print axioms exact_support_exclusion
+end SanchezExactSeparation
