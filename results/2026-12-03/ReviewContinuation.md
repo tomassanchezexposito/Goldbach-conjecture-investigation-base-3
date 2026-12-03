@@ -1,0 +1,24 @@
+# 2026-12-03 — review continuation 04–07
+Baseline 393da1cf2ea16d6de1b5d9028fb8952acff59145. L0/L3 review only. No new L4 attack. Historical proof IDs unchanged. Specialist verdicts for proposed activities 04 and 05 remain NOT_REVIEWED; the present internal source checks do not substitute for them.
+
+## 04–05: source and precision checks
+Montgomery–Vaughan, Multiplicative Number Theory I, ch.6 p.182 (6.17)–(6.19), DOI 10.1017/CBO9780511618314.008: reopened PDF extracted text. Page image request failed. Tao, 254A Notes 3 (2015), discrepancy definition and Theorem 17: reopened HTML; the center is the coprime mass, not y. The endpoint bound applies to Q <= sqrt(y)/log^B y; the historical mesh at Q=X^(2/5) is compatible for sufficiently large X. No full independent proof review of these external theorems.
+Erratum to D2026-12-03.01 prose: the SIGNED sum sum_k g_N(k) equals S(N), not the absolute mass. Absolute 1/4 moment T_N is a separate positive majorant. Historical derivation uses the correct signed Euler product and is not changed. For p not dividing N, signed local sum is 1-1/(p-1)^2, whereas absolute local sum is 1+1/(p-1)^2. No new analytic defect identified. Not human certification.
+
+## 06: formal evidence recovery (partial)
+GitHub Actions run 46629315628 job 142579331254, success. Original raw job log retrieved, timestamps removed before parsing wrapped axiom lists. 98 distinct printed declarations with axioms and one axiom-free definition ThreeCaseExceptional.CompositeNat; total 99 distinct. Only propext, Classical.choice, Quot.sound. Source bdcb82691fe89f5615ff3648035534ac52d12ba9, Lean 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9), Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Logs include coverage_iff_residual, goldbach_iff_coverage_and_boundary, coverage_iff_residual_sieve, cardinality_identity, finite_cutoff. Separately recovered run 46897727400 job 143518577054: five distinct local cube-jump declarations, allowed axioms only, strict -DwarningAsError=true, PASS. These are historical logs, not newly executed builds. Do not add these 104 to historical 285; no full 285-target rebuild. Local executable checks found no Lean, Lake, Sage or PARI/GP. No workflow rerun triggered. No claim that remote-only source files have been copied locally.
+
+## 07: auditable error envelope (internal deduction, not an independent review verdict)
+Retain T74.3 definitions. Let C>=1,c>0 be constants satisfying |A_mu(t)| <= C exp(-c sqrt(log t)) for all real t>=1; existence follows from (6.18) after enlarging C. Constants not numerically instantiated. Partial summation and the derivative of 1/zeta(1+s) at s=0 give
+B_mu(t)+1 = A_mu(t) log t + integral_t^infty A_mu(u) du/u.
+The integral converges absolutely by the displayed estimate; uniform tails justify the derivative limit. Consequently
+|B_mu(t)+1| <= C exp(-c sqrt(log t)) [log t+2 sqrt(log t)/c+2/c^2].
+Indeed substitute v=sqrt(log u), integrate 2v exp(-cv). For U>=2 set L=log U,
+a=C T_N [exp(-c sqrt(L/2))+U^(-1/8)],
+b=a [2L+2 sqrt(L)/c+2/c^2]+T_N U^(-1/4).
+Using the convolution and splitting k<=sqrt U versus sqrt U<k<=U, the absolute 1/4 moment bounds the second part by T_N U^(-1/8). For A_N this gives |A_N(U)|<=a; also holds for the sum with a removed local g_N factor since its moment is <=T_N. For B_N+S(N), expand the finite convolution into B_mu(U/k)+1 and log(k) A_mu(U/k), plus sum_{k>U}g_N(k). The small-k exponential bound and large-k trivial exponential <=1 yield |B_N(U)+S(N)|<=b. The signed omitted tail has absolute value <=T_N U^(-1/4).
+Let H_N(V)=sum_{p^j<=V,p not dividing N} log(p)/phi(p^j). By exact removed-factor identity (74.5), |C_N(U,V)|<=a H_N(V). Hence for 1<=t<=X,
+|K(t)-S(N)|<= a(log X+H_N(V))+b = E_K^*(N,X).
+On the compact weight support t>=sigma X>=1, integration bounds |E_K| <= X ||w||_infty^2 E_K^*. This explicit symbolic envelope uses T_N, C,c, not an effective numerical threshold. T_N finite, uniform exp(O_B((log X)^(1/4))) in historical domain. For U=V=floor X^(1/5), it recovers o(1) kernel error uniformly. This is bookkeeping of existing estimates, not a new lower-bound input.
+For T73.5 retain E_I^*>=|E_I| from BV with weight-dependent constants (not numerically known here); P_X<=D_X from proper powers. Then e_X=P_X-E_I-E_K <= D_X+E_I^*+X||w||_infty^2 E_K^*. A3 > -F_X + this one-sided budget implies r_X>0, hence R(N)>0 on H. The lower bound on A3 remains OPEN; no finite bridge claimed. No human verdict, no numerical effectiveness, no promotion of T74.3. No new novelty claim. Gate STOP_AND_ESCALATE unchanged.
+Next: obtain independent written T74.3/T73.5 verdicts in parallel, arrange authorized clean pinned Lean rebuild (not simply replay historical evidence), then review T75.1 and numeric constants only if a distinct actual-prime input exists. No repeat of same internal proof absent a concrete new defect. Source recovery remains incomplete. No merge or publication.
