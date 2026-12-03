@@ -75,12 +75,12 @@ theorem factor_size (r c N : ℕ) (hc : 3 ≤ c) (h : r*c ≤ N-1) :
 theorem closed_factor_coprime_core (N p r : ℤ)
     (hN : r ∣ N) (hC : r ∣ N-p) : r ∣ p := by
   have h := dvd_sub hN hC
-  convert h using 1 <;> ring
+  convert h using 1; ring
 
 theorem shared_difference (N a b r : ℤ)
     (ha : r ∣ N-a) (hb : r ∣ N-b) : r ∣ b-a := by
   have h := dvd_sub ha hb
-  convert h using 1 <;> ring
+  convert h using 1; ring
 
 theorem odd_halving (r d t : ℤ) (hr : r = 2*t+1)
     (h : r ∣ 2*d) : r ∣ d := by
@@ -122,7 +122,7 @@ theorem pure_powers_separation (r u v x y : ℕ)
     _ ≤ x*r := Nat.mul_le_mul_left x hr
     _ ≤ y := hpow
 
-theorem ratio_interval (N M x y : ℤ) (hN : 0 < N)
+theorem ratio_interval (N M x y : ℤ) (_hN : 0 < N)
     (hM : 3*M ≤ N-1) (hx : N-M ≤ x) (hy : y ≤ N-1) :
     2*y < 3*x := by omega
 
@@ -134,7 +134,7 @@ theorem incidence_count (k E m I : ℕ)
     (hi : I = k+E) (hm : k+1+m ≤ I) : m+1 ≤ E := by omega
 
 theorem mixed_row_budget (k E m s : ℤ)
-    (hs : 0 ≤ s) (h : m+1+max (s-2) 0 ≤ E)
+    (_hs : 0 ≤ s) (h : m+1+max (s-2) 0 ≤ E)
     (p : ℤ) (hk : k ≤ p+2*m-2) :
     k ≤ p+2*E-4-2*max (s-2) 0 := by omega
 
@@ -158,7 +158,7 @@ theorem bounded_products {R : Type*} (s : Finset R) (x : R → ℕ)
   classical
   calc
     (∏ r ∈ s, x r) ≤ ∏ _r ∈ s, D := by
-      exact Finset.prod_le_prod' h
+      exact Finset.prod_le_prod h
     _ = D^s.card := by simp
 
 theorem hall_deficit_one (t u v : ℕ)
@@ -181,7 +181,7 @@ theorem relation_ratio {F : Type*} [Field F] (N p : F)
     (hp : p ≠ 0) (hR : N-1 ≠ 0) :
     ((N-p)/p)/(N-1)-1 = N*(1-p)/(p*(N-1)) := by
   field_simp
-  <;> ring
+  ring
 
 theorem square_zero_binomial {R : Type*} [CommRing R] (x : R)
     (hx : x*x = 0) (n : ℕ) :
@@ -230,16 +230,16 @@ theorem root_lifting_square (N : ℤ) :
 
 theorem seed_residue (N s t : ℤ) (h : N = 2*s+6) (ht : t ∣ N-1) :
     t ∣ 2*s+5 := by
-  convert ht using 1 <;> linarith
+  convert ht using 1; linarith
 
 theorem residue_distinct (N p r : ℤ) (hr : 3 ≤ r)
     (h1 : r ∣ N-1) (h2 : r ∣ p) (h3 : r ∣ N-p) : False := by
   have hN : r ∣ N := by
     have h := dvd_add h2 h3
-    convert h using 1 <;> ring
+    convert h using 1; ring
   have hone : r ∣ (1:ℤ) := by
     have h := dvd_sub hN h1
-    convert h using 1 <;> ring
+    convert h using 1; ring
   obtain ⟨k,hk⟩ := hone
   have hkpos : 0 < k := by
     by_contra! hle
@@ -290,3 +290,178 @@ theorem exact_example_472 :
 #print axioms exact_example_188
 #print axioms exact_example_472
 end SanchezPendingAudit
+
+
+namespace SanchezStructuralAudit
+open scoped BigOperators
+open SanchezPendingAudit
+
+theorem small_multiple_zero (a x k : ℤ) (ha : 0 < a)
+    (hx : 0 ≤ x) (hxa : x < a) (he : x = a*k) : x = 0 := by
+  by_cases hk : k ≤ 0
+  · have hh := mul_nonpos_of_nonneg_of_nonpos (le_of_lt ha) hk
+    omega
+  · have hk1 : 1 ≤ k := by omega
+    have hh := mul_le_mul_of_nonneg_left hk1 (le_of_lt ha)
+    simp only [mul_one] at hh
+    omega
+
+theorem middle_congruences_impossible (N a b u v : ℤ)
+    (ha : 0 < a) (hab : a < b)
+    (hN : N = 1+b*u) (hNa : N-a = 1+b*v) : False := by
+  have he : a = b*(u-v) := by nlinarith only [hN,hNa]
+  have hz := small_multiple_zero b a (u-v) (by omega) (by omega) hab he
+  omega
+
+theorem opposite_signs_impossible (a c u v : ℤ) (ha : 3 ≤ a)
+    (h1 : c = 1+a*u) (h2 : c = -1+a*v) : False := by
+  have he : (2 : ℤ) = a*(v-u) := by nlinarith only [h1,h2]
+  have hz := small_multiple_zero a 2 (v-u) (by omega) (by omega) (by omega) he
+  omega
+
+theorem root_quotient (a b t w : ℤ) (ha : 3 ≤ a) (hab : a < b)
+    (hw : 0 < w) (hb : b = 1+a*t)
+    (hprod : a*a-a+1 = b*w) : w = 1 := by
+  have hlt : w < a := by
+    by_contra! h
+    have h1 := mul_lt_mul_of_pos_left hab (show 0 < a by omega)
+    have h2 := mul_le_mul_of_nonneg_right h (show 0 ≤ b by omega)
+    nlinarith only [h1,h2,hprod,ha]
+  have hm := congrArg (fun x : ℤ => x*w) hb
+  have he : w-1 = a*(a-1-t*w) := by nlinarith only [hprod,hm]
+  have hz := small_multiple_zero a (w-1) (a-1-t*w) (by omega)
+    (by omega) (by omega) he
+  omega
+
+theorem two_power_product_bound (a c A B : ℤ) (ha : 1 ≤ a) (hc : 3 ≤ c)
+    (hA0 : 0 < A) (hB0 : 0 < B)
+    (hA : 2*A ≤ c-1) (hB : 2*B ≤ c-a) : 4*A*B < c*c := by
+  have h1 : (2*A)*(2*B) ≤ (c-1)*(c-a) :=
+    mul_le_mul hA hB (by omega) (by omega)
+  have h2 : (c-1)*(c-a) ≤ (c-1)*(c-1) :=
+    mul_le_mul_of_nonneg_left (by omega) (by omega)
+  have h3 : (c-1)*(c-1) < c*c := by nlinarith only [hc]
+  nlinarith only [h1,h2,h3]
+
+theorem product_excludes_square (a c A B N : ℤ)
+    (ha : 1 ≤ a) (hc : 3 ≤ c) (hA0 : 0 < A) (hB0 : 0 < B)
+    (hA : 2*A ≤ c-1) (hB : 2*B ≤ c-a)
+    (hprod : N-c = A*B) (hN : c*c ≤ N-1) : False := by
+  have h := two_power_product_bound a c A B ha hc hA0 hB0 hA hB
+  nlinarith only [h,hprod,hN,hc,sq_nonneg (c-1)]
+
+theorem no_two_pure_in_interval (N M r u v : ℕ)
+    (hr : 3 ≤ r) (huv : u < v) (hM : 3*M ≤ N-1)
+    (hlo : N-M ≤ r^u) (hhi : r^v ≤ N-1) : False := by
+  have hsep := pure_powers_separation r u v (r^u) (r^v) hr huv rfl rfl
+  omega
+
+theorem closed_walk {X : Type*} (edge : X → X → Prop)
+    (root : X) (C : Set X) (hr : root ∈ C)
+    (hc : ∀ a b, a ∈ C → edge a b → b ∈ C)
+    {v : X} (hv : Walk edge root v) : v ∈ C := by
+  induction hv with
+  | start => exact hr
+  | @step a b _ hab ih => exact hc a b ih hab
+
+theorem no_terminal_in_closed_walk {X : Type*} (edge : X → X → Prop)
+    (root : X) (C : Set X) (T : Set X) (hr : root ∈ C)
+    (hc : ∀ a b, a ∈ C → edge a b → b ∈ C)
+    (hdisj : ∀ a ∈ C, a ∉ T)
+    {v : X} (hv : Walk edge root v) : v ∉ T :=
+  hdisj v (closed_walk edge root C hr hc hv)
+
+theorem one_positive_relation_impossible {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (B : ι → ι → ℤ) (y : ι → ℤ) (i : ι)
+    (hdiag : B i i = -1) (hoff : ∀ j, j ≠ i → 0 ≤ B j i)
+    (hyi : 0 < y i) (hy : ∀ j, j ≠ i → y j ≤ 0)
+    (hdep : ∑ j, y j * B j i = 0) : False := by
+  have hsum : ∑ j ∈ Finset.univ.erase i, y j * B j i ≤ 0 := by
+    apply Finset.sum_nonpos
+    intro j hj
+    have hne := (Finset.mem_erase.mp hj).1
+    exact mul_nonpos_of_nonpos_of_nonneg (hy j hne) (hoff j hne)
+  have hsplit := Finset.sum_erase_add (s := Finset.univ)
+    (f := fun j => y j * B j i) (Finset.mem_univ i)
+  rw [hdiag, hdep] at hsplit
+  nlinarith
+
+theorem root_lattice_obstruction {A G : Type*} [CommGroup A] [CommGroup G]
+    (f : A →* G) (a : A) (rows : Set A) (z : G)
+    (ha : f a = z) (hz : z^2=1) (hne : z ≠ 1)
+    (hb : ∀ b ∈ rows, f b = z) :
+    a ∉ Subgroup.closure ((fun b => b/a) '' rows ∪ {a^2}) := by
+  have hsub : Subgroup.closure ((fun b => b/a) '' rows ∪ {a^2}) ≤ f.ker := by
+    apply Subgroup.closure_le.mpr
+    intro x hx
+    change f x = 1
+    rcases hx with hx | hx
+    · obtain ⟨b,hbr,rfl⟩ := hx
+      simp [hb b hbr,ha]
+    · have he : x = a^2 := hx
+      rw [he,map_pow,ha,hz]
+  intro hx
+  have hm := hsub hx
+  change f a = 1 at hm
+  exact hne (ha.symm.trans hm)
+
+noncomputable def stabilized_quotient_equiv {G H : Type*} [CommGroup G] [CommGroup H]
+    (f : G →* H) (K : Subgroup G) (L : Subgroup H)
+    (hs : Function.Surjective f)
+    (hforward : ∀ x ∈ K, f x ∈ L)
+    (hlift : ∀ y ∈ L, ∃ x ∈ K, f x = y)
+    (hker : ∀ x, f x = 1 → x ∈ K) : G ⧸ K ≃* H ⧸ L := by
+  let g := (QuotientGroup.mk' L).comp f
+  have hEq : K = g.ker := by
+    ext x
+    change x ∈ K ↔ (QuotientGroup.mk' L) (f x) = 1
+    rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
+    exact (stabilization_membership f K L hforward hlift hker x).symm
+  have hs' : Function.Surjective g := (QuotientGroup.mk'_surjective L).comp hs
+  exact (QuotientGroup.quotientMulEquivOfEq hEq).trans
+    (QuotientGroup.quotientKerEquivOfSurjective g hs')
+
+theorem quotient_relation_surjection {A G : Type*} [CommGroup A] [CommGroup G]
+    (f : A →* G) (L : Subgroup A) (K : Subgroup G)
+    (hf : Function.Surjective f) (h : ∀ x ∈ L, f x ∈ K) :
+    ∃ q : A ⧸ L →* G ⧸ K, Function.Surjective q := by
+  let g := (QuotientGroup.mk' K).comp f
+  have hker : L ≤ g.ker := by
+    intro x hx
+    change (QuotientGroup.mk' K) (f x) = 1
+    rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff]
+    exact h x hx
+  refine ⟨QuotientGroup.lift L g hker, ?_⟩
+  intro y
+  obtain ⟨z,hz⟩ := QuotientGroup.mk'_surjective K y
+  obtain ⟨x,rfl⟩ := hf z
+  refine ⟨(QuotientGroup.mk' L) x, ?_⟩
+  simpa [g] using hz
+
+theorem exact_local_hall_example :
+    Nat.Prime 7 ∧ Nat.Prime 733 ∧ Nat.Prime 1327 ∧
+    (4000:ℕ)-7 = 3*11^3 ∧ 4000-733=3^3*11^2 ∧
+    4000-1327=3^5*11 := by norm_num
+
+theorem exact_two_shared_example :
+    (492076:ℕ)-1=3^9*5^2 ∧ 492076-36451=3^6*5^4 ∧
+    492076-70201=3^3*5^6 ∧ 492076-3=263*1871 ∧
+    492076-263=7^2*10037 ∧ Nat.Prime 10037 ∧ Nat.Prime 482039 ∧
+    10037+482039=492076 := by norm_num
+
+#print axioms small_multiple_zero
+#print axioms middle_congruences_impossible
+#print axioms opposite_signs_impossible
+#print axioms root_quotient
+#print axioms two_power_product_bound
+#print axioms product_excludes_square
+#print axioms no_two_pure_in_interval
+#print axioms closed_walk
+#print axioms no_terminal_in_closed_walk
+#print axioms one_positive_relation_impossible
+#print axioms root_lattice_obstruction
+#print axioms stabilized_quotient_equiv
+#print axioms quotient_relation_surjection
+#print axioms exact_local_hall_example
+#print axioms exact_two_shared_example
+end SanchezStructuralAudit
