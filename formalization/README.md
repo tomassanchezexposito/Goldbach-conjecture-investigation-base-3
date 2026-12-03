@@ -20,3 +20,8 @@ The current CI includes ThreeCaseObstruction.lean and has successfully completed
 ## Intrinsic lattice / multiseed audit (3 December 2026; separate verification branch)
 
 The [new audit module](SanchezIntrinsicLatticeAudit.lean) is separate from the historical Stage 77–81 hash manifest and build script. Its pinned source commit is `5168dbba651533f12dda1e5e76aec2ecfb5f5c66`, independently rebuilt by [run 47172289449](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47172289449). All 57 explicit axiom audits were matched to the source and allowlist. See [ResearchReport](../results/2026-12-03/intrinsic-lattice-audit/ResearchReport.md), [declaration-level manifest](../results/2026-12-03/intrinsic-lattice-audit/formal_audit.json), and [open obligations](../results/2026-12-03/intrinsic-lattice-audit/LEDGER_DELTA.md). The historic hashes and formal sources remain unchanged. The full group-order and shared-core theorems and universal coverage are not certified by these auxiliary statements.
+
+
+## Exact-support separation review (3 December 2026)
+
+[ResearchReport](../results/2026-12-03/exact-support-separation/ResearchReport.md) · [Ledger delta](../results/2026-12-03/exact-support-separation/LEDGER_DELTA.md) · [Audit manifest](../results/2026-12-03/exact-support-separation/formal_audit.json). Nine additional declarations, 66 total in the pinned module; [successful strict CI](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47175129301). Conditional separation is verified from exact prime support. Universal escape remains OPEN. This is a branch-local review, not a new numbered stage or admission revision.

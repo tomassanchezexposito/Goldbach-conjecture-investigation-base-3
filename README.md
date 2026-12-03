@@ -97,3 +97,8 @@ All mathematical writing and commit messages within this repository are in Engli
 - [Successful pinned Lean 4.36.0 run](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47172289449)
 
 This appendix catalogues the verification branch only: 57 audited declarations, including 50 new declarations, no unapproved axioms. It is partial formalization, not a universal proof or an admission of new numbered research. Main and the POST9400 policy are unchanged.
+
+
+## Exact-support separation review (3 December 2026)
+
+[ResearchReport](results/2026-12-03/exact-support-separation/ResearchReport.md) · [Ledger delta](results/2026-12-03/exact-support-separation/LEDGER_DELTA.md) · [Audit manifest](results/2026-12-03/exact-support-separation/formal_audit.json). Nine additional declarations, 66 total in the pinned module; [successful strict CI](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/47175129301). Conditional separation is verified from exact prime support. Universal escape remains OPEN. This is a branch-local review, not a new numbered stage or admission revision.
