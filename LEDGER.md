@@ -734,3 +734,11 @@ Base 323ca70fde333afaafeaf164e25f516289ff9eaa; branch research/stages8001-9000-c
 - K9203.2: comparison mass of y-rough integers of Omega=3 is of order S(N)x/log x*(log log x)^2, by uniform Siegel–Walfisz and Mertens. This is not an actual triple-correlation estimate; cannot neglect higher odd factors in comparison parity mass. Internal deduction pending independent review.
 - C9204.1: local exact verifier executed, 240 partition, 1200 Bonferroni and 240 odd-factor correction cases, all PASS; finite algebra only.
 - G9204.1: 9201–9204 executed; 9205–9300 NOT EXECUTED; scoped stop on unproved least-factor inequality, not a global impossibility. O78.1/O75.1/O351.1 remain open. No merge or stage 12000 closure. Report commit 13bc9f7c6ab6226d593ec30099684026b1a28ccf; verifier commit cf1f6e02a147fb0cddc3bd319744e49e67036ea8.
+
+
+## Bounded POST-9000 block 9301–9400
+
+- K9302.1: any fixed finite family of nonconstant positive-leading integer polynomials other than X has simultaneous composite values on all sufficiently large prime parameters in a reduced AP refining any given reduced AP. Schur divisor argument + CRT + Dirichlet; PNT-AP gives positive relative density. Internal complete derivation, independent analytic review pending; no literature priority claim.
+- R9303.1: for fixed d>=1, no finite portfolio of integer-polynomial endpoint formulas F_i(p),4p^d-F_i(p) covers all residual targets N=4p^d with genuine prime p=1 mod 3; one fixed reduced AP defeats all formulas simultaneously. Extends A319.1 to this specific portfolio; not a counterexample to the conjecture, not a no-go for adaptive or conditional prime-pair transport. Internal derivation pending independent proof review.
+- C9304.1: Python trial division/modular witnesses and independent C++ sieve/trial division agree: p<=100000, 16 prime parameters, 80 failed templates. First p=457, N=835396, genuine pair (5,835391). Exact finite verification only. Source SHA256 values in report.
+- G9304.1: scoped stop for fixed finite polynomial portfolios; 9301–9304 executed, 9305–9400 NOT EXECUTED. O78.1/O75.1/O351.1 open, no new global blocker or L4 admission. No merge or stage 12000 closure. Report commit 8a353a1d9a3af510395df49204f3c9600ee9f59e; verifier commits 34741dacac1158e13c098ba0903d35ab3ee95907 and efa028a040cefe517b87053b699af65b95a8832a.
