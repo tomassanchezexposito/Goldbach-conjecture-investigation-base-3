@@ -1,0 +1,10 @@
+2026-12-03T16:29:07.7184624Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-03T16:29:07.8933508Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-03T16:29:13.3227823Z 'SanchezThreeCases.reflected_double_symmetry' depends on axioms: [propext, Quot.sound]
+2026-12-03T16:29:13.3228929Z 'SanchezThreeCases.reflected_distance' depends on axioms: [propext, Quot.sound]
+2026-12-03T16:29:13.3230016Z 'SanchezThreeCases.case_one_iff' depends on axioms: [propext, Quot.sound]
+2026-12-03T16:29:13.3230517Z 'SanchezThreeCases.case_two_iff' depends on axioms: [propext, Quot.sound]
+2026-12-03T16:29:13.3230996Z 'SanchezThreeCases.three_cases_on_H' depends on axioms: [propext, Quot.sound]
+2026-12-03T16:29:13.3231567Z 'SanchezThreeCases.conjecture_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-03T16:29:13.3232180Z 'SanchezThreeCases.strong_implies_three_cases' depends on axioms: [propext, Quot.sound]
+2026-12-03T16:29:13.3815251Z PASS: eight audited theorems; no unapproved axioms. Universal propositions OPEN.
