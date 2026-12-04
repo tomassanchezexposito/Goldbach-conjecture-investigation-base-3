@@ -1,7 +1,7 @@
 name: Intrinsic origin-3 formulation audit
 on:
   push:
-    branches: [lean/intrinsic-origin3-audit]
+    branches: [lean/o78-cardinality-audit]
     paths:
       - 'formalization/sanchez-three-cases/**'
       - '.github/workflows/intrinsic-origin3-audit.yml'
@@ -62,13 +62,14 @@ jobs:
           for m in Defs Open Algebra; do
             lean --root="$src" -DwarningAsError=true -o "$build/SanchezThreeCases/$m.olean" "$src/SanchezThreeCases/$m.lean" 2>&1 | tee "$out/$m.log"
           done
-          lean --root="$src" -DwarningAsError=true "$src/IntrinsicAudit.lean" 2>&1 | tee "$out/IntrinsicAudit.log"
+          lean --root="$src" -DwarningAsError=true -o "$build/IntrinsicAudit.olean" "$src/IntrinsicAudit.lean" 2>&1 | tee "$out/IntrinsicAudit.log"
+          lean --root="$src" -DwarningAsError=true "$src/O78_1_Cardinality.lean" 2>&1 | tee "$out/O78_1_Cardinality.log"
           python3 - <<'PY'
           import os,pathlib,re
           out=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"intrinsic-audit-output"
           pat=re.compile(r"'([^\n]+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
           allowed={"propext","Classical.choice","Quot.sound"}
-          for mod,count in (("ThreeCaseCoverage",13),("ThreeCaseSieve",20),("IntrinsicAudit",16)):
+          for mod,count in (("ThreeCaseCoverage",13),("ThreeCaseSieve",20),("IntrinsicAudit",16),("O78_1_Cardinality",2)):
               rows=pat.findall((out/(mod+".log")).read_text())
               assert len(rows)==count and len({n for n,_ in rows})==count,(mod,rows)
               for n,d in rows:
