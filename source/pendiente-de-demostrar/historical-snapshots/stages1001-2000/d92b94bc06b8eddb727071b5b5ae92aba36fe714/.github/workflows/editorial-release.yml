@@ -1,0 +1,40 @@
+name: Editorial release verification
+on:
+  push:
+    branches: [publication/v1.3.1-editorial-audit, verification/lean-stages119-130, main]
+    paths:
+      - 'publications/2026-12-01-sanchez-v1.3.1/**'
+      - '.github/workflows/editorial-release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the archived bytes before building
+        working-directory: publications/2026-12-01-sanchez-v1.3.1
+        run: sha256sum --strict -c SHA256SUMS
+      - name: Install build tools
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pandoc texlive-latex-extra texlive-fonts-recommended texlive-lang-english lmodern poppler-utils
+      - name: Rebuild in temporary directory
+        working-directory: publications/2026-12-01-sanchez-v1.3.1
+        run: |
+          set -euo pipefail
+          pdfinfo Sanchez_Conjecture_v1.3.1_EN.pdf
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          cp manuscript.md "$d/"
+          cd "$d"
+          export SOURCE_DATE_EPOCH=$(date -u -d '2026-12-01 00:00:00' +%s)
+          pandoc manuscript.md --standalone -t latex -o manuscript.tex -V colorlinks=true -V linkcolor=blue -V urlcolor=blue -V documentclass=article
+          for i in 1 2; do pdflatex -interaction=nonstopmode -halt-on-error -jobname=rebuild manuscript.tex > build-$i.log || { tail -n 60 build-$i.log; exit 1; }; done
+          pdfinfo rebuild.pdf
+          pdftotext rebuild.pdf text.txt
+          grep -i 'remains open' text.txt
+          pdftoppm -scale-to 500 -png rebuild.pdf proof
+          echo "Rebuild and render PASS; archived artefacts were not overwritten."

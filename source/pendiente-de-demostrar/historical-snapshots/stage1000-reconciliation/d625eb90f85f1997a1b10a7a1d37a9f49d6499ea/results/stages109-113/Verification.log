@@ -1,0 +1,6 @@
+Exact scalar moment inequalities: 4851 PASS
+Exact rational finite vector fixtures: 6561 PASS
+Strict threshold sharpness: PASS
+Symbolic antiderivative (SymPy): PASS
+High precision quadrature checks: 36 PASS
+Scope: finite algebra fixtures and symbolic integration only.

@@ -1,0 +1,7 @@
+Exact trial factorization and Eratosthenes primality agree on all integers through 10000
+All complete pair-set comparisons PASS (direct vs modular / quotient / square).
+Totals: {"D": 10101, "J": 0, "J_star": 0, "PP": 284299, "SS": 37636, "SS0": 27535, "endpoint_positions": 6245001, "improved": 2211, "modular_blocks": 371776, "modular_terms": 260738, "overlap": 358, "residual": 3211, "shared": 6948, "squares": 3511, "targets": 4997}
+Witness: {'first_clean': [276, 133, 143]}
+Record SHA256: b0d9794fa27ec5764b323b8c8ead5931ecc6ac2bcdeb392b4eb98d628d464fef
+Local timings (seconds, non-deterministic): direct=1.005358 modular=0.322055 quotient+square=0.044642
+Scope: finite verification only; no universal existence assertion.

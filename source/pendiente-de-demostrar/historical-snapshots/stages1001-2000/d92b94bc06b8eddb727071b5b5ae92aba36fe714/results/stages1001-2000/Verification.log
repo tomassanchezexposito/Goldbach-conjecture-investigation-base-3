@@ -1,0 +1,4 @@
+historical_grid {'fixtures': 45, 'widths': 135, 'orthogonality': 225, 'integer_brackets': 2925, 'shifts': 2880, 'means': 45}
+additional_grid {'fixtures': 16, 'widths': 48, 'orthogonality': 184, 'integer_brackets': 1040, 'shifts': 1024, 'means': 16}
+PASS: recurrence and Newton factorial-moment cross-check; finite only
+elapsed_seconds 1.76; exit 0

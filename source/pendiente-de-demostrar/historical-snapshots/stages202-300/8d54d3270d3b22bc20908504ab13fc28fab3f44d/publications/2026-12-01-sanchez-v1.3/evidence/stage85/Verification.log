@@ -1,0 +1,6 @@
+m=3, unit pairs=4, exclusion A fraction=3/4, exclusion B fraction=1/2: PASS
+m=15, unit pairs=64, exclusion A fraction=39/64, exclusion B fraction=3/8: PASS
+m=105, unit pairs=2304, exclusion A fraction=403/768, exclusion B fraction=5/16: PASS
+m=1155, unit pairs=230400, exclusion A fraction=36673/76800, exclusion B fraction=9/32: PASS
+Unordered dyadic triangle area: 3/16
+These are exact finite algebra checks only; no coverage scan or analytic proof verification.

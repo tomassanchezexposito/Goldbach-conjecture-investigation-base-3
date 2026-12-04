@@ -1,0 +1,10 @@
+range=4..100000 even_targets=49999 case_I=9591 case_II_not_I=4461 residual=35947 zero_residual_PP=0 nonpositive_residual_L=0
+PP=18626980 PS=10967886 SP=6754832 SS=3931535 min_L=2 first_at=16
+min_U_log2_over_N N=188 z=5 PP=5 PS=2 SP=2 SS=0 U=14 V=9 L=5 ratio_approx=2.0419390533043
+max_V_log2_over_N N=60060 z=39 PP=1564 PS=943 SP=595 SS=345 U=4666 V=3447 L=1219 ratio_approx=6.94841939023877
+min_L_log2_over_N N=66692 z=40 PP=407 PS=290 SP=177 SS=112 U=1281 V=986 L=295 ratio_approx=0.545767320788707
+min_U_log2_over_NF N=36 z=3 PP=4 PS=1 SP=0 SS=0 U=9 V=5 L=4 ratio_approx=1.6052009977842
+max_V_log2_over_NF N=124 z=4 PP=5 PS=5 SP=1 SS=0 U=16 V=11 L=5 ratio_approx=1.99247351735915
+Independent trial-division coverage: {1: 9591, 2: 4461, 3: 35947}
+Canonical witness record SHA-256: 7d18394839cfbc370da14631abbb816fc727ade6e33efdec85e70ffd0a41bb2d
+Exact rational separation: 14*36/188 < 3447*100/60060: PASS

@@ -1,0 +1,54 @@
+name: Stage 201 r1 reviewer PDF build
+on:
+  pull_request:
+    branches: [research/stages191-200-editorial]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review-pdfs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pandoc texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra lmodern poppler-utils
+      - name: Verify source hashes and build both papers
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p review-output
+          test "$(git hash-object publications/stage201-review/Paper-I.md)" = 13387c31b912deeb12061d4286187c639f95f321
+          test "$(git hash-object publications/stage201-review/Paper-II.md)" = 3e94d92dfd31941c3505a4a8a1bf88c2dd11aaa5
+          printf '%s\n' '6df16d668cb696a6361c97a4ee5ee790f199cb93cbe355d66b49d0aa661271e5  publications/stage201-review/Paper-I.md' '519d334225649d2722cc70e06865929670e20ca240e54d7e70e622e0e5d8cf95  publications/stage201-review/Paper-II.md' | sha256sum -c -
+          (cd formalization && sha256sum -c SHA256SUMS.stage200)
+          export SOURCE_DATE_EPOCH=1796194800
+          pandoc --version | head -n 2
+          pdflatex --version | head -n 2
+          for paper in I II; do
+            cp "publications/stage201-review/Paper-$paper.md" "review-output/Paper-$paper.md"
+            pandoc "review-output/Paper-$paper.md" --from=markdown --standalone -V documentclass=article -o "review-output/Paper-$paper.tex"
+            (
+              cd review-output
+              pdflatex -interaction=nonstopmode -halt-on-error "Paper-$paper.tex" > "Paper-$paper.build1.log"
+              pdflatex -interaction=nonstopmode -halt-on-error "Paper-$paper.tex" > "Paper-$paper.build2.log"
+            )
+            pdfinfo "review-output/Paper-$paper.pdf" | tee "review-output/Paper-$paper.pdfinfo"
+            pdftotext -layout "review-output/Paper-$paper.pdf" "review-output/Paper-$paper.txt"
+            test -s "review-output/Paper-$paper.txt"
+            pdftoppm -r 100 -png "review-output/Paper-$paper.pdf" "review-output/Paper-$paper-page"
+            grep -nE 'Overfull|Undefined|LaTeX Warning' "review-output/Paper-$paper.log" || true
+          done
+          (cd review-output && sha256sum Paper-I.md Paper-II.md Paper-I.tex Paper-II.tex Paper-I.pdf Paper-II.pdf > SHA256SUMS && cat SHA256SUMS)
+          echo "PASS: exact source hashes, two PDF builds and page renders; manual visual review still required."
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage201-review-pdfs-r1
+          path: review-output/
+          if-no-files-found: warn
+          retention-days: 30

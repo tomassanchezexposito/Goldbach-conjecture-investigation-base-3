@@ -1,0 +1,60 @@
+name: Stage 3001-4000 guarded window components
+on:
+  pull_request:
+    branches: [research/stages2001-3000-labelled-spectrum]
+    paths:
+      - 'results/stages3001-4000/ThreeCaseWindow.lean'
+      - '.github/workflows/stage3001-4000-window-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  window-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Audit seven elementary declarations at pinned source
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/window-audit-output"
+          f="$GITHUB_WORKSPACE/results/stages3001-4000/ThreeCaseWindow.lean"
+          test "$(git hash-object "$f")" = d2959e4812e9da225852fedd5f5abdb6962b112d
+          lake env lean --version
+          lake env lean -DwarningAsError=true "$f" 2>&1 | tee "$GITHUB_WORKSPACE/window-audit-output/Lean.log"
+          python3 - <<'PY'
+          import os, pathlib, re
+          s=(pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'window-audit-output/Lean.log').read_text()
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          names={'ThreeCaseWindow.'+n for n in ('canonical_partition','reflected_clip','guarded_channels','local_stride_bound','upper_guard_failure','lower_guard_failure','width_one_collision')}
+          assert len(rows)==7 and {n for n,_ in rows}==names,rows
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for name, ds in rows: assert {x.strip() for x in ds.split(',') if x.strip()} <= allowed,(name,ds)
+          print('PASS: seven local guard and window arithmetic declarations; not a Goldbach proof.')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: window-lean-audit
+          path: window-audit-output/
+          if-no-files-found: warn
+          retention-days: 30

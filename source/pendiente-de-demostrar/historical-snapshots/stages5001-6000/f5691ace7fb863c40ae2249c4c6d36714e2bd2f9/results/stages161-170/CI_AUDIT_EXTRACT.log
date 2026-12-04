@@ -1,0 +1,11 @@
+Stage 161: selected unmodified output lines, not complete job log.
+Run 46742890552; job 142984558911; PR #39 head 781f30701e6a4a66b26a4022c88bda08655b315b.
+Successful job; corrected source blob d128c0f001318450226f42edf4c9f4ad1c96ffed. Workflow pins Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, Lean 4.36.0, exact source and exact audit names; warnings as errors; no unauthorized axioms.
+
+2026-12-01T20:54:43.6709947Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T20:55:50.1865548Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T20:55:50.2223789Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T20:55:54.5657580Z 'ThreeCaseEnergyDraft.finite_product_domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T20:55:54.5658405Z 'ThreeCaseEnergyDraft.scalar_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T20:55:54.5659138Z 'ThreeCaseEnergyDraft.signed_error_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T20:55:54.8467261Z PASS: three exact declaration audits; no analytic theorem certified

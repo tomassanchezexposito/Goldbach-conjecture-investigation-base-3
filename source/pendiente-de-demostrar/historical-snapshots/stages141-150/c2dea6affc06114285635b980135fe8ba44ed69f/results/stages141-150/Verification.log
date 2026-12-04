@@ -1,0 +1,12 @@
+Third-order coefficient c2 9.480147277475568439321412 log-cross integral verified
+Exact rational parameter checks PASS
+Exhaustive binary NTT squares 1022 PASS
+X 10000 targets 2500 cutoffs 5 H 1687 PP 202946 SS 26998 J 0 SHA256 379496650ab3abe9e2c3e3818bf3e398ab91c015267b586502a41517ad4af3f2 setup 0.003415
+incremental runs [0.006634, 0.005945, 0.005136] median 0.005945 peak traced bytes 320817
+sparse runs [0.020241, 0.017092, 0.017146] median 0.017146 peak traced bytes 219036
+NTT runs [0.03538, 0.027553, 0.026161] median 0.027553 peak traced bytes 1196582
+X 50000 targets 12500 cutoffs 8 H 9018 PP 3757465 SS 765029 J 0 SHA256 e7699c7ccac47587f6fc574d0664197294ca2637ee7f74c78f8a35a25c4931f0 setup 0.012781
+incremental runs [0.055914, 0.059452, 0.05119] median 0.055914 peak traced bytes 2044241
+sparse runs [0.116903, 0.113185, 0.109387] median 0.113185 peak traced bytes 1887852
+NTT runs [0.137866, 0.113891, 0.116589] median 0.116589 peak traced bytes 4820590
+PASS: all per-target count rows identical; timings implementation-specific

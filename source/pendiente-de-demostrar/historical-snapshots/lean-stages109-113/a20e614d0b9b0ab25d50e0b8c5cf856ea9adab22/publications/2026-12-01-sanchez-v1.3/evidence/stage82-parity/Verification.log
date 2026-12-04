@@ -1,0 +1,14 @@
+N=16 H=1 z=2 PP=2 PS=1 SP=0 SS=0 L=2
+N=28 H=1 z=2 PP=2 PS=3 SP=1 SS=0 L=2
+N=88 H=1 z=4 PP=4 PS=3 SP=1 SS=0 L=4
+N=1112 H=1 z=10 PP=16 PS=13 SP=8 SS=3 L=13
+N=10000 H=1 z=21 PP=127 PS=78 SP=40 SS=17 L=110
+range=8..10000 H=0 targets=1786 PP=140783 PS=75140 SP=38071 SS=19113 nonpositive=0 product_nonpositive=73 minL=1 first=8
+range=8..10000 H=1 targets=3211 PP=284299 PS=147573 SP=73698 SS=37636 nonpositive=0 product_nonpositive=43 minL=2 first=16
+N=66692 H=1 z=40 PP=407 PS=290 SP=177 SS=112 L=295
+N=100000 H=1 z=46 PP=810 PS=498 SP=311 SS=168 L=642
+range=8..100000 H=0 targets=14050 PP=6734870 PS=3998956 SP=2473629 SS=1426804 nonpositive=0 product_nonpositive=78 minL=1 first=8
+range=8..100000 H=1 targets=35947 PP=18626980 PS=10967886 SP=6754832 SS=3931535 nonpositive=0 product_nonpositive=45 minL=2 first=16
+cutoff 10000 stats {'other': 1786, 'other_PP': 140783, 'other_SS': 19113, 'other_prod_nonpositive': 73, 'H': 3211, 'H_PP': 284299, 'H_SS': 37636, 'H_prod_nonpositive': 43} first [] minmargin (2, 16, 2, 2, 1, 0, 0) minratio (0.5751215231485842, 1112, 10, 16, 13, 8, 3) product [(28, 2, 2, 3, 1, 0), (88, 4, 4, 3, 1, 0), (92, 4, 4, 3, 1, 0), (96, 4, 7, 6, 2, 0), (124, 4, 5, 5, 1, 0)] examples {16: (True, 2, 2, 1, 0, 0), 28: (True, 2, 2, 3, 1, 0), 88: (True, 4, 4, 3, 1, 0), 100: (True, 4, 6, 2, 0, 1), 1000: (True, 9, 28, 13, 6, 2), 10000: (True, 21, 127, 78, 40, 17)}
+cutoff 100000 stats {'other': 14050, 'other_PP': 6734870, 'other_SS': 1426804, 'other_prod_nonpositive': 78, 'H': 35947, 'H_PP': 18626980, 'H_SS': 3931535, 'H_prod_nonpositive': 45} first [] minmargin (2, 16, 2, 2, 1, 0, 0) minratio (0.5457673207887072, 66692, 40, 407, 290, 177, 112) product [(28, 2, 2, 3, 1, 0), (88, 4, 4, 3, 1, 0), (92, 4, 4, 3, 1, 0), (96, 4, 7, 6, 2, 0), (124, 4, 5, 5, 1, 0)] examples {16: (True, 2, 2, 1, 0, 0), 28: (True, 2, 2, 3, 1, 0), 88: (True, 4, 4, 3, 1, 0), 100: (True, 4, 6, 2, 0, 1), 1000: (True, 9, 28, 13, 6, 2), 10000: (True, 21, 127, 78, 40, 17), 44100: (True, 35, 1007, 605, 358, 226), 100000: (True, 46, 810, 498, 311, 168)}
+CRT verified residue classes: 1275

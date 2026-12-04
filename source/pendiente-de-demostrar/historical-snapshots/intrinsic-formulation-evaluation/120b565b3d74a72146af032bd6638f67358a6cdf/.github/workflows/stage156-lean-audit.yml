@@ -1,0 +1,66 @@
+name: Stage 156 isolated Lean audit
+on:
+  push:
+    branches: [research/stages156-160-audit]
+    paths:
+      - '.github/workflows/stage156-lean-audit.yml'
+      - 'results/stages156-160/ThreeCaseEnergyDraft.lean'
+  pull_request:
+    branches: [research/stages151-155-audit]
+    paths:
+      - '.github/workflows/stage156-lean-audit.yml'
+      - 'results/stages156-160/ThreeCaseEnergyDraft.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Compile exact historical draft and audit declarations
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          lean --version | grep -F 'version 4.36.0'
+          lean --version | grep -F '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
+          f="$GITHUB_WORKSPACE/results/stages156-160/ThreeCaseEnergyDraft.lean"
+          test "$(git hash-object "$f")" = d128c0f001318450226f42edf4c9f4ad1c96ffed
+          lake env lean -DwarningAsError=true "$f" | tee "$GITHUB_WORKSPACE/stage156-audit.log"
+          python3 - <<'PY'
+          import os, pathlib, re
+          s=(pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"stage156-audit.log").read_text()
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          names={"ThreeCaseEnergyDraft."+x for x in ("finite_product_domination","scalar_energy_bound","signed_error_transfer")}
+          assert len(rows)==3 and {n for n,_ in rows}==names,rows
+          for n,ds in rows:
+              assert {d.strip() for d in ds.split(",") if d.strip()} <= {"propext","Classical.choice","Quot.sound"},(n,ds)
+          print("PASS: three exact declaration audits; no analytic theorem certified")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage156-axiom-log
+          path: stage156-audit.log
+          if-no-files-found: warn

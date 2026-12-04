@@ -1,0 +1,24 @@
+Exhaustive binary radix fixtures 2046 PASS
+Range 5002 10000 2500 cutoffs 5 common table setup seconds 0.004589
+direct seconds [0.071653, 0.068035, 0.065762] median 0.068035 median+common setup 0.072624 peak traced bytes 119158
+packed seconds [0.013082, 0.01786, 0.011685] median 0.013082 median+common setup 0.017671 peak traced bytes 461723
+incremental seconds [0.012306, 0.01137, 0.011329] median 0.01137 median+common setup 0.015959 peak traced bytes 333723
+Exact ordered output SHA256 379496650ab3abe9e2c3e3818bf3e398ab91c015267b586502a41517ad4af3f2 updates 4 removed endpoints 92
+H 1687 PP 202946 SS 26998 J 0
+Refined J* empty by Delta*>=Delta; no independent D counts claimed.
+PP normalised abs-error quantiles [0.5,0.9,0.99,1] [0.27491, 0.344604, 0.410925, 0.500487] [0.054317, 0.119117, 0.184458, 0.271888] largest second-order error target 6304
+SS normalised abs-error quantiles [0.5,0.9,0.99,1] [0.314414, 0.360256, 0.400681, 0.430712] [0.189044, 0.234533, 0.273622, 0.304785] largest second-order error target 7204
+Delta normalised abs-error quantiles [0.5,0.9,0.99,1] [0.587413, 0.67004, 0.748645, 0.801022] [0.239062, 0.318106, 0.394528, 0.440858] largest second-order error target 7582
+C2 truncated at 10000 = 0.660168296506 omitted relative error bounded by 0.00020004 ; floating diagnostics only.
+Range 50002 100000 25000 cutoffs 11 common table setup seconds 0.07362
+direct seconds [4.200178, 4.272595, 4.368113] median 4.272595 median+common setup 4.346215 peak traced bytes not measured
+packed seconds [0.769598, 0.681408, 0.642605] median 0.681408 median+common setup 0.755029 peak traced bytes not measured
+incremental seconds [0.542214, 0.493541, 0.468155] median 0.493541 median+common setup 0.567161 peak traced bytes not measured
+Exact ordered output SHA256 5f6e73e72b7e3f654ef62ae8ff5f7cd7ad5ac4f8fb49dd8886bda40c5c60149d updates 10 removed endpoints 1062
+H 18465 PP 13382577 SS 2910038 J 0
+Refined J* empty by Delta*>=Delta; no independent D counts claimed.
+PP normalised abs-error quantiles [0.5,0.9,0.99,1] [0.217671, 0.24713, 0.274758, 0.324903] [0.039512, 0.068106, 0.095242, 0.14201] largest second-order error target 56128
+SS normalised abs-error quantiles [0.5,0.9,0.99,1] [0.216324, 0.243244, 0.263951, 0.297265] [0.116544, 0.143595, 0.164071, 0.194403] largest second-order error target 52792
+Delta normalised abs-error quantiles [0.5,0.9,0.99,1] [0.433894, 0.470879, 0.502979, 0.557942] [0.155929, 0.192407, 0.224074, 0.281955] largest second-order error target 80788
+C2 truncated at 100000 = 0.660162345467 omitted relative error bounded by 2.00004e-05 ; floating diagnostics only.
+PASS: exact finite counts; no universal or analytic proof inferred.

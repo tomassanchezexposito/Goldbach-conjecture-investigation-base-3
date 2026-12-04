@@ -1,0 +1,49 @@
+STAGE 80 REPRODUCIBILITY MANIFEST
+Recorded: 2026-12-01 UTC
+Project directory: /home/user/goldbach-stage77-lean
+Execution limit: 20 minutes (respected)
+
+ENVIRONMENT
+Lean 4.36.0; Lean commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9.
+Existing Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Python 3.14.4; standard library only; exact integer arithmetic.
+No software installation or historical-file edits.
+
+REPRODUCTION
+cd /home/user/goldbach-stage77-lean/mathlib
+source ../activate.sh
+lake env bash -c 'export LEAN_PATH="/home/user/goldbach-stage77-lean:/home/user/goldbach-stage77-lean/stage79/.build:$LEAN_PATH"; lean --root=.. -o ../stage80/ThreeCaseExceptional.olean ../stage80/ThreeCaseExceptional.lean'
+
+cd /home/user/goldbach-stage77-lean/stage80
+python3 verify_exceptional.py
+
+Expected: both commands exit 0. The Lean compiler prints the axiom audit recorded in `Verification.log`. Python checks independent primality algorithms, exact exception-set identities through 10,000, and four finite witnesses per CRT family. These finite checks do not prove the CRT infinitude argument or either universal conjecture.
+
+DELIVERABLES
+Exactly six requested deliverables are in this directory:
+1. ThreeCaseExceptional.lean
+2. verify_exceptional.py
+3. Verification.log
+4. Reproducibility.manifest.txt (this file; self hash omitted)
+5. ResearchReport.md
+6. LEDGER_DELTA.md
+
+The Lean `.olean`, captured raw compiler output, and `.research/` source downloads are incidental reproducibility files, not deliverables.
+
+HISTORICAL FILE PRESERVATION
+SHA-256 values below match the pre-work baseline:
+f2a04679ede013584a45445e2375ea174c2635ee08a4212e609399e8241520ca  ../LEDGER_CANONICAL.md
+d356d191bf7b56b09499007e39bd462d83ea347e3189965640421f604cb61b1c  ../LEDGER_DELTA.md
+659fcd9e61ab94eb24fc24949b91d3750474ccc2e4a0be5fdc9a72d0d59a3a39  ../ThreeCaseCoverage.lean
+265aa8d22a233e36f57c98a6d9491c5ec6876c74f128346c81858b92f0029f17  ../ThreeCaseSieve.lean
+2119e20f69829ed797e9c783cb43598953ecac2976201c543c0a1de944015bb1  ../stage79/ThreeCaseIntersections.lean
+e7773f14f5fb2e2e7085e99add5f701a95c4eac1970e1a69fe350da318b9845a  ../stage79/LEDGER_DELTA.md
+
+No commit, push, or GitHub publication was made.
+
+DELIVERABLE SHA-256 (excluding this manifest)
+0ce7835353adb9e2b5f6f6e8ddbe80946254eb86d61b3ceeb183cb4803f1190a  stage80/ThreeCaseExceptional.lean
+70c6c0d59dc85338c4caf898c29484655fd4758b20e22ef4284299043e66ff84  stage80/verify_exceptional.py
+215d57e5b09a3798193395093924bd33246afc30c12b01339ca85e6bac2d20c6  stage80/Verification.log
+6bc901fc7478b5c5a47811590651d8146425450b1a837f80a99449ec651aace2  stage80/ResearchReport.md
+2941359dd4d3bc83c16af0c20a4a7d04e5ebcf04734743330d3efaa4a017b345  stage80/LEDGER_DELTA.md

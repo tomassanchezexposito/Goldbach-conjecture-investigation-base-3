@@ -1,0 +1,191 @@
+Selected original lines from CI run 46693878664, job 142808399793, certified commit 92c876c22d6d40f4e3eb2e799f18ab2e9f8edc9a.
+2026-12-01T16:40:23.5203844Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T16:40:23.5566087Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-12-01T16:41:14.7141920Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T16:41:14.7508855Z Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+2026-12-01T16:41:14.7917833Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T16:41:14.8232507Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T16:41:14.8265969Z ThreeCaseCoverage.lean: OK
+2026-12-01T16:41:14.8266432Z ThreeCaseSieve.lean: OK
+2026-12-01T16:41:14.8266861Z ThreeCaseIntersections.lean: OK
+2026-12-01T16:41:14.8267182Z ThreeCaseExceptional.lean: OK
+2026-12-01T16:41:14.8267521Z ThreeCaseObstruction.lean: OK
+2026-12-01T16:41:14.8267856Z ThreeCaseResidualCounting.lean: OK
+2026-12-01T16:41:18.1046744Z 'ThreeCaseCoverage.coverage_iff_set_union' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:18.1047405Z 'ThreeCaseCoverage.reflection_iff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:18.1048131Z 'ThreeCaseCoverage.case_three_iff_sum' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:18.1048563Z 'ThreeCaseCoverage.case_one_iff' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:18.1048956Z 'ThreeCaseCoverage.case_two_iff' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:18.1049467Z 'ThreeCaseCoverage.coverage_at_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:18.1050047Z 'ThreeCaseCoverage.coverage_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:18.1051141Z 'ThreeCaseCoverage.goldbach_iff_coverage_and_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:18.1051643Z 'ThreeCaseCoverage.two_not_covered' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:18.1052095Z 'ThreeCaseCoverage.fourteen_all_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:18.1053029Z 'ThreeCaseCoverage.sixteen_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:18.1053547Z 'ThreeCaseCoverage.sixteen_case_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:18.1054301Z 'ThreeCaseCoverage.bounded_coverage_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5191108Z 'ThreeCaseSieve.oddPrime_three_le' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:22.5191643Z 'ThreeCaseSieve.anchor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5192288Z 'ThreeCaseSieve.forbidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5192781Z 'ThreeCaseSieve.prime_iff_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5193275Z 'ThreeCaseSieve.prime_iff_finite_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5193923Z 'ThreeCaseSieve.reflected_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5194439Z 'ThreeCaseSieve.simultaneous_primes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5195136Z 'ThreeCaseSieve.finite_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5195832Z 'ThreeCaseSieve.pair_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5196325Z 'ThreeCaseSieve.pair_unique_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5196883Z 'ThreeCaseSieve.caseThree_iff_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5197386Z 'ThreeCaseSieve.four_six_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5197887Z 'ThreeCaseSieve.four_six_not_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5198391Z 'ThreeCaseSieve.residual_ge_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5198918Z 'ThreeCaseSieve.coverage_iff_residual_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5199515Z 'ThreeCaseSieve.pair_unique_finite_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5200001Z 'ThreeCaseSieve.mem_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5200455Z 'ThreeCaseSieve.mem_unremoved' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5200942Z 'ThreeCaseSieve.mem_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:22.5201450Z 'ThreeCaseSieve.cardinality_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5271994Z 'ThreeCaseIntersections.candidate_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5272994Z 'ThreeCaseIntersections.progression_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5274309Z 'ThreeCaseIntersections.direct_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5275100Z 'ThreeCaseIntersections.reflected_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5275668Z 'ThreeCaseIntersections.reflected_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5276287Z 'ThreeCaseIntersections.direct_reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5276827Z 'ThreeCaseIntersections.crt_congruences' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5277404Z 'ThreeCaseIntersections.parameter_lt_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5277976Z 'ThreeCaseIntersections.residue_interval_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5278873Z 'ThreeCaseIntersections.crt_interval_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5279502Z 'ThreeCaseIntersections.same_modulus_interval_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5280083Z 'ThreeCaseIntersections.direct_direct_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5280723Z 'ThreeCaseIntersections.reflected_reflected_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5281316Z 'ThreeCaseIntersections.direct_reflected_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5281869Z 'ThreeCaseIntersections.reflected_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5282477Z 'ThreeCaseIntersections.distinct_prime_interval_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5283104Z 'ThreeCaseIntersections.same_prime_compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5283697Z 'ThreeCaseIntersections.same_prime_natural_compatibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5284278Z 'ThreeCaseIntersections.same_prime_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5285150Z 'ThreeCaseIntersections.mixed_square_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5285715Z 'ThreeCaseIntersections.classes_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5286299Z 'ThreeCaseIntersections.removed_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5286861Z 'ThreeCaseIntersections.removed_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5287412Z 'ThreeCaseIntersections.survivor_telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5287944Z 'ThreeCaseIntersections.cubeRoot_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5288475Z 'ThreeCaseIntersections.le_cubeRoot_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5289015Z 'ThreeCaseIntersections.cubeRoot_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5289613Z 'ThreeCaseIntersections.late_endpoint_prime_or_semiprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5290197Z 'ThreeCaseIntersections.prime_not_semiprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5290737Z 'ThreeCaseIntersections.late_four_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5291286Z 'ThreeCaseIntersections.mem_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5291818Z 'ThreeCaseIntersections.late_class_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5292394Z 'ThreeCaseIntersections.late_classes_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5292979Z 'ThreeCaseIntersections.late_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5293502Z 'ThreeCaseIntersections.late_prime_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5294065Z 'ThreeCaseIntersections.remaining_elimination_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5294795Z 'ThreeCaseIntersections.late_survivor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.5295358Z 'ThreeCaseIntersections.late_remaining_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:26.6098002Z 'ThreeCaseIntersections.late_remaining_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0828496Z 'ThreeCaseExceptional.mem_threeCaseExceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0829201Z 'ThreeCaseExceptional.mem_goldbachExceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0829806Z 'ThreeCaseExceptional.mem_residualZeroExceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0830472Z 'ThreeCaseExceptional.no_coverage_iff_residual_no_threeCase' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0831058Z 'ThreeCaseExceptional.no_reflected_iff_zero_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0831625Z 'ThreeCaseExceptional.no_threeCase_iff_zero_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0832192Z 'ThreeCaseExceptional.threeCase_iff_residualZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0832836Z 'ThreeCaseExceptional.threeCaseExceptions_eq_residualZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0833482Z 'ThreeCaseExceptional.threeCase_eq_residualZero_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0834265Z 'ThreeCaseExceptional.threeCaseExceptions_subset_goldbachExceptions' depends on axioms: [propext,
+2026-12-01T16:41:29.0835503Z 'ThreeCaseExceptional.threeCase_card_le_goldbach_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0836106Z 'ThreeCaseExceptional.transfer_goldbach_exception_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0836641Z 'ThreeCaseExceptional.CompositeNat' does not depend on any axioms
+2026-12-01T16:41:29.0837133Z 'ThreeCaseExceptional.residual_composite_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:29.0837724Z 'ThreeCaseExceptional.origin3_reflected_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:31.3553879Z 'ThreeCaseCoverage.reflected_pair_of_sum' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:31.3565505Z 'ThreeCaseCoverage.goldbach_at_iff' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:31.3566034Z 'ThreeCaseCoverage.goldbach_implies_coverage' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:34.0459408Z 'ThreeCaseObstruction.composite_of_proper_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:34.0460223Z 'ThreeCaseObstruction.four_mul_le_even_square' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:34.0460762Z 'ThreeCaseObstruction.even_square_residual' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:34.0461301Z 'ThreeCaseObstruction.even_square_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:34.0461937Z 'ThreeCaseObstruction.factorial_square_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:34.0462629Z 'ThreeCaseObstruction.bounded_summands_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:34.0463268Z 'ThreeCaseObstruction.finite_summands_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:34.0463899Z 'ThreeCaseObstruction.fixed_finite_prime_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:34.0464476Z 'ThreeCaseObstruction.no_bounded_prime_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1991512Z 'ThreeCaseResidualCounting.mem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1992151Z 'ThreeCaseResidualCounting.mem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1992890Z 'ThreeCaseResidualCounting.mem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1993416Z 'ThreeCaseResidualCounting.mem_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1993959Z 'ThreeCaseResidualCounting.mem_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1994481Z 'ThreeCaseResidualCounting.map_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1995348Z 'ThreeCaseResidualCounting.map_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1996018Z 'ThreeCaseResidualCounting.map_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1996713Z 'ThreeCaseResidualCounting.map_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1997258Z 'ThreeCaseResidualCounting.card_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1997789Z 'ThreeCaseResidualCounting.card_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1998301Z 'ThreeCaseResidualCounting.card_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1998996Z 'ThreeCaseResidualCounting.card_inter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.1999702Z 'ThreeCaseResidualCounting.residual_eq_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2000389Z 'ThreeCaseResidualCounting.union_subset_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2001125Z 'ThreeCaseResidualCounting.partition_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2001824Z 'ThreeCaseResidualCounting.partition_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2002530Z 'ThreeCaseResidualCounting.residual_card_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2003338Z 'ThreeCaseResidualCounting.residual_card_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2004117Z 'ThreeCaseResidualCounting.bad_residues_odd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2004998Z 'ThreeCaseResidualCounting.bad_card_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2005627Z 'ThreeCaseResidualCounting.good_card_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2006144Z 'ThreeCaseResidualCounting.bad_card_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2006729Z 'ThreeCaseResidualCounting.good_card_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2007282Z 'ThreeCaseResidualCounting.local_factor_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:37.2007867Z 'ThreeCaseResidualCounting.local_factor_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7750914Z 'ThreeCaseSignedBalance.pp_eq_R' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7751546Z 'ThreeCaseSignedBalance.total_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7752268Z 'ThreeCaseSignedBalance.signed_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7752811Z 'ThreeCaseSignedBalance.signed_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7753370Z 'ThreeCaseSignedBalance.liouville_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7753953Z 'ThreeCaseSignedBalance.liouville_semiprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7754677Z 'ThreeCaseSignedBalance.liouville_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7755439Z 'ThreeCaseSignedBalance.score_class_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7755993Z 'ThreeCaseSignedBalance.sum_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:39.7756550Z 'ThreeCaseSignedBalance.liouville_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3392365Z 'ThreeCaseBalanceDeficit.left_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3392971Z 'ThreeCaseBalanceDeficit.right_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3393702Z 'ThreeCaseBalanceDeficit.endpoint_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3394292Z 'ThreeCaseBalanceDeficit.marginal_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3395178Z 'ThreeCaseBalanceDeficit.marginal_bound_sharp' depends on axioms: [propext, Quot.sound]
+2026-12-01T16:41:42.3395908Z 'ThreeCaseBalanceDeficit.majority_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3396992Z 'ThreeCaseBalanceDeficit.exact_deficit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3397709Z 'ThreeCaseBalanceDeficit.zero_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3398278Z 'ThreeCaseBalanceDeficit.nonpositive_iff_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:42.3398870Z 'ThreeCaseBalanceDeficit.abstract_converse_fails' does not depend on any axioms
+2026-12-01T16:41:44.6641026Z 'ThreeCaseBalanceCoverage.R_pos_iff_caseThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6641778Z 'ThreeCaseBalanceCoverage.residual_positive_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6642714Z 'ThreeCaseBalanceCoverage.signed_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6643327Z 'ThreeCaseBalanceCoverage.mem_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6643950Z 'ThreeCaseBalanceCoverage.mem_covered_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6644813Z 'ThreeCaseBalanceCoverage.exceptions_subset_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6645465Z 'ThreeCaseBalanceCoverage.bad_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6646132Z 'ThreeCaseBalanceCoverage.bad_partition_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6646826Z 'ThreeCaseBalanceCoverage.bad_card_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6647473Z 'ThreeCaseBalanceCoverage.exceptions_card_le_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6648150Z 'ThreeCaseBalanceCoverage.coverage_iff_resolve_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.6648807Z 'ThreeCaseBalanceCoverage.conditional_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T16:41:44.8401531Z ThreeCaseCoverage: 13 audits PASS
+2026-12-01T16:41:44.8402056Z ThreeCaseSieve: 20 audits PASS
+2026-12-01T16:41:44.8402459Z ThreeCaseIntersections: 39 audits PASS
+2026-12-01T16:41:44.8403135Z ThreeCaseExceptional: 15 audits PASS
+2026-12-01T16:41:44.8403517Z AuditStage77: 3 audits PASS
+2026-12-01T16:41:44.8403922Z ThreeCaseObstruction: 9 audits PASS
+2026-12-01T16:41:44.8404313Z ThreeCaseResidualCounting: 26 audits PASS
+2026-12-01T16:41:44.8404959Z ThreeCaseSignedBalance: 10 audits PASS
+2026-12-01T16:41:44.8405595Z ThreeCaseBalanceDeficit: 10 audits PASS
+2026-12-01T16:41:44.8406054Z ThreeCaseBalanceCoverage: 12 audits PASS
+2026-12-01T16:41:44.8406944Z PASS: 157 audits; only Classical.choice, Quot.sound, propext permitted.
+2026-12-01T16:41:44.8449388Z ThreeCaseCoverage.lean: OK
+2026-12-01T16:41:44.8449742Z ThreeCaseSieve.lean: OK
+2026-12-01T16:41:44.8450084Z ThreeCaseIntersections.lean: OK
+2026-12-01T16:41:44.8450351Z ThreeCaseExceptional.lean: OK
+2026-12-01T16:41:44.8450616Z ThreeCaseObstruction.lean: OK
+2026-12-01T16:41:44.8450936Z ThreeCaseResidualCounting.lean: OK
+2026-12-01T16:41:44.8489609Z 8f3998a7d56fa7856c602104f45ab038452284781174cca88400ec7aeadb17f4  /home/runner/work/Goldbach-conjecture-investigation-base-3/Goldbach-conjecture-investigation-base-3/formalization/ThreeCaseSignedBalance.lean
+2026-12-01T16:41:44.8491042Z 939f948fc10dd0ed569340cc0062d68b3e3ab6ff6400b7b871a851a2fa301f88  /home/runner/work/Goldbach-conjecture-investigation-base-3/Goldbach-conjecture-investigation-base-3/formalization/ThreeCaseBalanceDeficit.lean
+2026-12-01T16:41:44.8492328Z 70b9af420ccf26e5dc68b8b30849f1921d3a3034a826025b73e7174a0e217a16  /home/runner/work/Goldbach-conjecture-investigation-base-3/Goldbach-conjecture-investigation-base-3/formalization/ThreeCaseBalanceCoverage.lean
+2026-12-01T16:41:44.8493112Z PASS: clean compilation, 157 explicit axiom audits, source integrity verified.

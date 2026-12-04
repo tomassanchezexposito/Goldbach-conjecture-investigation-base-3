@@ -1,0 +1,5 @@
+fixtures 396 abstract 360 actual 36 large_actual 14
+largest_support 1230 max_active_core 7 max_fold_width 14 max_self_fold_width 14
+row_sha256 6e23ab51ae1992b360b62e127d2717f187b288870e818f70a30f428a2f41fcb3
+PASS: exact core cuts vs folded-order DP; exhaustive third check on supports <=12
+elapsed_seconds 8.32; exit 0

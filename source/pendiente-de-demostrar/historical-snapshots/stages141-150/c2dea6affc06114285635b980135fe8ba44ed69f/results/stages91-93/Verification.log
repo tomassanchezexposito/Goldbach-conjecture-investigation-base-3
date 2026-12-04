@@ -1,0 +1,6 @@
+Exact SPF and independent trial factorization agree for 0..10000.
+4997 even targets; all partition, divisor, size and signed balance checks PASS.
+Residual totals: {'H': 3211, 'PP': 284299, 'PS': 147573, 'SP': 73698, 'SS': 37636, 'shared': 6948, 'squares': 3511, 'overlap': 358, 'clean': 27535, 'D': 10101, 'J': 0, 'J_reduced': 0, 'improved': 2211}
+Witnesses: {'min_delta': (2, 16), 'min_reduced': (2, 16), 'shared_SS': (100, 35, 65, (5, 7), (5, 13)), 'square_SS': (116, 25, 91, (5, 5), (7, 13)), 'two_squares': (170, 49, 121, (7, 7), (11, 11)), 'clean_SS': (276, 133, 143, (7, 19), (11, 13))}
+Record SHA256: 9cdbb0dd928b5377a24c8bbfd508befac236123427f95eed366130a4cd1b2a7a
+Scope: finite verification only; no universal existence assertion.

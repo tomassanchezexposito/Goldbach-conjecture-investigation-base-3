@@ -1,0 +1,6 @@
+abstract 8192 actual 79 actual_common_divisor 30 rows 8271
+nonempty_self_orbits 4064 nonempty_paired_orbits 2626 strict_cover_matching_gap_fixtures 67 triangles 100
+full_prime_counterexample (16, 56, 66) edges 11 cover 7 weighted_cover 22 matching 6 triangles 1
+row_sha256 0de51b816087e97d8fffbc28361bac5dd4ea2d4f7293cb5879540d58ed2bda49
+PASS: exact residue-orbit covers and independent exhaustive reference
+elapsed_seconds 10.38; exit 0

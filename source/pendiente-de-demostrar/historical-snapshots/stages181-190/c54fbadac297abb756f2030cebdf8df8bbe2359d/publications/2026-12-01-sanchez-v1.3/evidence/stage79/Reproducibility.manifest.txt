@@ -1,0 +1,209 @@
+STAGE 79 REPRODUCIBILITY MANIFEST
+Recorded 2026-12-01T09:09:07.533991+00:00
+Research began: 2026-12-01 08:49:18 UTC (09:49:18 Europe/Madrid).
+Execution budget: 30 minutes. Structural research and direct-existence investigation are closed.
+Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9; existing toolchain/cache reused.
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Python 3.14.4; standard library only; exact integers.
+Canonical ledger Git blob SHA-1: 6bda0d0ff8eece93e2ca78fcc2d4a270dcc412a8
+CoCalc sampled project usage: 11,851,755,520 bytes of 16,000,000,000 bytes at 08:49:21 UTC.
+No installation, historical deletion, commit, push or GitHub publication.
+Exactly six deliverables: the five hashed files below plus this manifest.
+The manifest does not hash itself. .build contains incidental retained build/report/publication records.
+
+REPRODUCTION
+cd /home/user/goldbach-stage77-lean
+source ./activate.sh
+mkdir -p stage79/.build/imports
+cd mathlib
+lake env lean --root=.. -o ../stage79/.build/imports/ThreeCaseCoverage.olean ../ThreeCaseCoverage.lean
+lake env bash -c 'export LEAN_PATH="/home/user/goldbach-stage77-lean/stage79/.build/imports:$LEAN_PATH"; lean --root=.. -o ../stage79/.build/imports/ThreeCaseSieve.olean ../ThreeCaseSieve.lean' 
+lake env bash -c 'export LEAN_PATH="/home/user/goldbach-stage77-lean/stage79/.build/imports:$LEAN_PATH"; lean --root=.. -o ../stage79/.build/ThreeCaseIntersections.olean ../stage79/ThreeCaseIntersections.lean' 
+cd ../stage79
+python3 verify_intersections.py
+Expected: all four processes exit 0. Printed axiom audits: 13 + 20 + 39 = 72.
+Only propext, Classical.choice and Quot.sound; no custom mathematical axiom or incomplete proof.
+All mathematical counts, failure rows and record digest are deterministic; elapsed seconds vary.
+
+FINAL EXECUTION RECEIPTS
+[
+  {
+    "label": "Stage 77 baseline",
+    "exit_code": 0,
+    "seconds": 6.401,
+    "audits": 13
+  },
+  {
+    "label": "Stage 78 baseline",
+    "exit_code": 0,
+    "seconds": 8.413,
+    "audits": 20
+  },
+  {
+    "label": "Stage 79 certification",
+    "exit_code": 0,
+    "seconds": 7.06,
+    "audits": 39
+  },
+  {
+    "label": "Independent exact verification",
+    "exit_code": 0,
+    "seconds": 16.111
+  }
+]
+
+VERIFICATION SUMMARY
+{
+  "status": "PASS",
+  "range": "every even N from 8 through 10000 inclusive",
+  "totals": {
+    "targets": 4997,
+    "ordered_prime_pairs": 1839521,
+    "intersection_counts": 5518563,
+    "candidates": 6245001,
+    "removed": 5819919,
+    "survivors": 425082,
+    "late_survivors": 816313,
+    "PP": 425082,
+    "PS": 222713,
+    "SP": 111769,
+    "SS": 56749,
+    "residual_targets": 3211,
+    "residual_survivors": 284299,
+    "compatible_empty_DR": 509,
+    "zero_survivor_targets": 0,
+    "zero_residual_survivor_targets": 0
+  },
+  "discrepancies": 0,
+  "record_sha256": "8310bd6f1d944d4d00d0187c8e122ad652b25d0e74c4c23e3a4cedcdea312fc0",
+  "actual_prime_counterexample_pairwise_lower": {
+    "N": 88,
+    "candidate_count": 21,
+    "S1": 23,
+    "S2": 7,
+    "proposed_lower": 5,
+    "actual_R": 4,
+    "triple_witness_a": 11,
+    "eliminating_primes": [
+      3,
+      5,
+      7
+    ],
+    "endpoints": [
+      25,
+      63
+    ],
+    "prime_pairs": [
+      [
+        5,
+        83
+      ],
+      [
+        17,
+        71
+      ],
+      [
+        29,
+        59
+      ],
+      [
+        41,
+        47
+      ]
+    ]
+  },
+  "number_of_pairwise_lower_failures": 4950,
+  "compatible_but_empty_example": {
+    "N": 12,
+    "r": 3,
+    "u": 3,
+    "upper": 0
+  },
+  "small_prime_surviving_example": {
+    "N": 32,
+    "a": 0,
+    "prime": 3,
+    "cutoff": 3
+  },
+  "union_bound_nonpositive_targets": 4944,
+  "star_bound_nonpositive_targets": 4635,
+  "abstract_union_sizes": [
+    3,
+    4
+  ],
+  "seconds": 16.033
+}
+Verification.log lists all 4,950 genuine-prime inequality counterexamples and all 509 compatible-empty same-prime cases.
+Ordered prime indices include every eligible odd prime and one sentinel above the square cutoff.
+All larger primes have empty elimination sets by square-start bounds; no infinite prime sweep is claimed.
+Record SHA-256 covers canonical JSON lines for N, cube cutoff, all intersection counts, every least-prime class, complete survivor positions and all four late classes.
+
+DELIVERABLE SHA-256
+2119e20f69829ed797e9c783cb43598953ecac2976201c543c0a1de944015bb1  ThreeCaseIntersections.lean
+85d687ea8e41036cf368c0a2912f9e2d145c6cdde1fc1d5e8173e49c93651e29  verify_intersections.py
+c72f5785b48be89ea99924bc5b90ebab8b08d23855929036aa48aedee9deb92d  Verification.log
+3592518f7687b0e5eefd188353a1a75cfab81dbbed05c7208de6c01a771d2ef5  ResearchReport.pdf
+e7773f14f5fb2e2e7085e99add5f701a95c4eac1970e1a69fe350da318b9845a  LEDGER_DELTA.md
+
+IMMUTABLE LOCAL BASELINE SHA-256 (BEFORE = AFTER; 34 FILES)
+37e42e3595284cc082bffa2a4ccd1443dfacacc1f3833092ca03b229b4c4724b  .stage78-build/ResearchReport.pdf
+df6798d79fb0c703e3c9ef8d741be34e41b093518712c8c460031543aca072a6  .stage78-build/ResearchReport.tex
+9d4ca594c3ddc2a1c8e9fbf9cde2df1b0c80db4fd3f4fa0153a913137f7dbf4a  .stage78-build/baseline-before.sha256
+fc271261d40281d83d6a07cc7ef7428d8aaabbcbee975b8cabd05dad534618eb  .stage78-build/baseline-recompile.log
+22f45a8b43bbbe6d740b18e7ef9052e00a2c4271c5cf25ab8006cfb5d2b39f9b  .stage78-build/development.log
+1203f6bf6ad7ab14f5ee527ea0b8837631d94f76cb016d03bcf0e03b733ec130  .stage78-build/publication-LEDGER_DELTA.md.json
+2dcaafae728c9ec7e34dfdef1dff24b4462fecde2cd9d9905d4dce9ad78ea4af  .stage78-build/publication-ResearchReport.pdf.json
+9119cd7aa113601f5316492771602ef92b8cb75464b6c4c0c85349297d2ce214  .stage78-build/publication-ThreeCaseSieve.log.json
+325fcd28c10fc749d631638badf9e31fa363401101a3337b6f9feaed470fffb9  .stage78-build/publication-ThreeCaseSieve.manifest.txt.json
+7ea270b3ca448eec0512d1fc27ab16f5d379fabb0813910937ae502f62398fb7  .stage78-build/publication-lean.json
+646fc7b6e97ef8b4ccdd09dbf8ca05fb47c843a353170effb370caee95f88232  .stage78-build/publication-verify_sieve.py.json
+a41710e4dc5ef430e1c4e398c72d8f8ab18854fc9bc6da9ffa06524a9d385fa3  .stage78-build/python-results.json
+d3c02bb08a5d7ec6d52f902b904340d8931f5f0dc93761ef6c8ae58625f4adbe  .stage78-build/report-build.json
+64fecb2e3db8eb5436ed81fbc14acba5412f0bd8846be8baab69d03780ce1aae  .stage78-build/report-extracted.txt
+7eb272e473e1bce967faab8c8d67f684fe4284ca0e9409d7120a8b51f7ad3f62  .stage78-build/report-page-1.png
+73dc82e4875d21b12e1653dfb353aa8a48323aa58b83d0c8f6e0f3d01c88b418  .stage78-build/report-page-2.png
+f2a04679ede013584a45445e2375ea174c2635ee08a4212e609399e8241520ca  LEDGER_CANONICAL.md
+d356d191bf7b56b09499007e39bd462d83ea347e3189965640421f604cb61b1c  LEDGER_DELTA.md
+37e42e3595284cc082bffa2a4ccd1443dfacacc1f3833092ca03b229b4c4724b  ResearchReport.pdf
+e1b16b519b1bba308751a07cffadeb415b0a692acbda12e165211332e278177f  Smoke.lean
+659fcd9e61ab94eb24fc24949b91d3750474ccc2e4a0be5fdc9a72d0d59a3a39  ThreeCaseCoverage.lean
+fc271261d40281d83d6a07cc7ef7428d8aaabbcbee975b8cabd05dad534618eb  ThreeCaseCoverage.log
+e547f9623e12cdf2cfc5d5d6f65e697b7febc91d9a196c35630fe4e2740568c2  ThreeCaseCoverage.manifest.txt
+e63885f64e52804099826aba2537f0a87c98a8e809a09c8b46ce8016e4f029c7  ThreeCaseCoverage.olean
+265aa8d22a233e36f57c98a6d9491c5ec6876c74f128346c81858b92f0029f17  ThreeCaseSieve.lean
+20b0eda0ba591c36afdb67f0ea033ee11d0ab21a9ca2a02bdab0eb5a63630e4b  ThreeCaseSieve.log
+a3cc3dd30e2f1e0e637f6634de4834f9e18346f6927baac4c376e28512c1d08b  ThreeCaseSieve.manifest.txt
+2c6fb32899289ed7d6277e5ba1f5845ed6bf6c772f2d2a04b1427d4c76853a4d  ThreeCaseSieve.olean
+326275118a99b7956f59178f24360c6913135149d0f779e7934839f743baebb8  activate.sh
+f6f6a29760887380f409c38aa7326a376c8de933668361fe3b092a8fda66d4b6  cache.log
+a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+b0d932f5dde921ef4ecbd698e54d8be7ac1b082fd5eb27663c50fe70ab77fa04  reproduce.sh
+60b772ca46ba149bd04fad84ac15e993704b305fa22022839dae52ba97149e60  verify_sieve.py
+
+INSPECTED HISTORICAL AND LIBRARY SOURCE SHA-256
+4756f47a70fe54faec02f10cb0b97922b8d9f48b8210fa3bee0aa299b190cd7e  /home/user/goldbach-research-github/results/stage63/01_shared_prime_modular_lemma.md
+fcbdbef0ae13f20ae2190b976f9c990b0beac4c63b05dc1e2d9f7d5bb36df9dc  /home/user/goldbach-stage75/results/stage73/02_binary_von_mangoldt_decomposition.md
+3a53aca74ce49d39a486d594a7b63847759fcdc8b5d7253a102bc02a6f99d8b5  /home/user/goldbach-stage75/results/stage75/01_duplication_gate.md
+e04f0d26997cf666fd091e88649230e47e6dc85370c53c43801d0e68eb23c4f7  /home/user/goldbach-stage75/results/stage75/03_negative_assessment.md
+d871f49f8be94b6f34d6f8f1a5c8d991cb59426f11060d88f29db6a5bac7f873  /home/user/goldbach-stage75/results/stage75/LEDGER_DELTA.md
+3efa0fed83c60be2accebdc1ad86cc37243496bd1b37f5935ba4815ea50a113c  /home/user/goldbach-stage76-audited/results/stage76_closure/01_audit_report.md
+62e3729ebb5372d64ee7ffb00354c5a7b0b8db2b7f6e22ce1812dee552f91165  /home/user/goldbach-stage77-lean/mathlib/Mathlib/Data/Nat/ModEq.lean
+d9b12ed44b833a11aa33eca0e0fffc5ec2d879cf903039bae0f44b7451934e9e  /home/user/goldbach-stage77-lean/mathlib/Mathlib/Data/Nat/Prime/Defs.lean
+
+REPORT BUILD (INCIDENTAL SOURCE RETAINED)
+a0b4e7b3ff0e462c68414aec079e49f20ce88c6098d782908793940d1fc22ed4  .build/ResearchReport.tex
+"/opt/cocalc/bin/node" "/opt/cocalc/bin2/cocalc-cli.js" project build /home/user/goldbach-stage77-lean/stage79/.build/ResearchReport.tex --build-timeout 2m
+Copy the built .build/ResearchReport.pdf to ResearchReport.pdf.
+Build exit 0; exactly 2 pages; zero build/typesetting diagnostics. PDF timestamps may change on rebuild.
+
+PRIMARY LITERATURE REVIEWED 1 DECEMBER 2026
+https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/
+https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/
+Targeted local-history and literature review; no exhaustive novelty claim.
+
+STOPPING STATE
+M0-M6 complete at L0-L1. No L2 theorem. No new independently justified universal positive lower bound.
+O78.1 remains the first missing existence theorem. G75.0 stays closed. O75.1 remains open.
+Both universal conjectures remain unproved. No independent human review claimed.
+Workbench file-preview publication is local to the originating CoCalc chat; no GitHub operation is performed.

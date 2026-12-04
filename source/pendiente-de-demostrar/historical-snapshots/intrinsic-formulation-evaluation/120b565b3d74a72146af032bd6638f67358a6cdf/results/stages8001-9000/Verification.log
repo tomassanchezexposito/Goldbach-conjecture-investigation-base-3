@@ -1,0 +1,6 @@
+X 1200 targets 100 D PP_ordered rough discarded epsilon2 rectangle 17303 6528 2315 8416 44 48 rectangle_product 48
+X 6000 targets 500 D PP_ordered rough discarded epsilon2 rectangle 307717 104624 41573 161343 177 1012 rectangle_product 1012
+X 24000 targets 2000 D PP_ordered rough discarded epsilon2 rectangle 3824838 1218248 561051 2044928 611 12555 rectangle_product 12555
+rows 2600 fields 20800 row_sha256 aaf470e01b8676461167f9312ba51c4c87519ef8b6ed8e3b65bfe3239167ff0b
+PASS: independent trial-division vs Eratosthenes/product classification, exact decomposition and rectangle product
+elapsed_seconds 1.66; exit 0

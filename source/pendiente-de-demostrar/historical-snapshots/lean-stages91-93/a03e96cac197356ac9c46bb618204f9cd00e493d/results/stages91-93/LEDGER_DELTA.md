@@ -1,0 +1,10 @@
+# Stages 91–93 — LEDGER delta
+
+- T91.1 — Formally verified: coprime filtering preserves all distinct prime pairs; Delta_c=Delta+SS_g>=Delta; positive corrected balance is sufficient.
+- T92.1 — Formally verified: shared late prime factor divides N and exceeds z; shared semiprime factorization into smaller prime endpoints.
+- K92.2 — Elementary derivation pending independent universal review: exact SS_g sum over eligible prime divisors; SS_g<=N/(z+1)=O(N^(2/3)), which is o(N/log^2 N).
+- C92.3 — Exact computational observation: trial factorization and independent quotient counts agree on 3211 residual targets through 10000; 6948 of 37636 SS pairs removed, gain at 1311 targets.
+- R93.1 — Refuted automatic exclusion of coprime SS on H: N=116, 25+91. Not a counterexample to coverage.
+- G93.0 — Scoped stop: common-factor elimination alone supplies no target-uniform signed lower margin. O78.1/O75.1 unchanged; G75.0 unchanged. No new existence theorem.
+- Evidence: Successful clean CI [run 46695826412](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/46695826412), 2026-12-01, job 142815420433, immutable source commit 067fabbdb88bafea0e4f9434f2d89130c5d8224f. Ten new theorem audits passed, 167 total explicit audits (166 theorem audits and one definition); only propext, Classical.choice and Quot.sound. All nine earlier source hashes matched. New source SHA-256: 23c32a8da307ed5813d10644095009bf5150527aa826be70fb52b20b5dd8d587. This does not certify the full quotient counting identity or its asymptotic bound, which are separate mathematical deductions.
+- The archived trial-division verifier and log match their locally executed Git blob identifiers and SHA-256 values: verify_coprime.py 252bac99af869c8cd720880b85422d68e4171576cbea6cec6f0dbbddadfe24a2; Verification.log 18e0dfb4d5a7ac988a37ddcbeb1fb9a87a269f8c8ccd8636053e1a01a6148497. An independent SymPy prime enumeration and smallest-factor sieve reproduced H=3211, PP=284299, SS=37636, shared SS=6948, shared PS=954 and improved targets=1311. These bounded checks are not a universal proof.

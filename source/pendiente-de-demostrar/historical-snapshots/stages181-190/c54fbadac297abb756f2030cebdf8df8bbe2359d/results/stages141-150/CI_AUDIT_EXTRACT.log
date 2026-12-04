@@ -1,0 +1,13 @@
+Stage 141: selected unmodified output lines, not the complete job log.
+Run 46736206119; job 142960649436; PR #36 head 8d56e9155c0631745e23470ab7a770e4f7f45d1b.
+Verified successful job and successful compile/audit step. Exact historical draft blob: ab14a609f416bfd45afdd8a8d1229f81712afbd6
+Mathlib checkout fc4f59e577feb1a4956671bc04ac18aaaf8cd842. Workflow checks pinned toolchain and exact source blob before compiling, warnings as errors, and exact target set and permitted axioms.
+
+2026-12-01T20:18:57.2961471Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T20:20:04.7619575Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T20:20:04.7949021Z Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+2026-12-01T20:20:08.0856260Z 'ThreeCaseTransferDraft.sparse_square' depends on axioms: [propext, Quot.sound]
+2026-12-01T20:20:08.0856834Z 'ThreeCaseTransferDraft.bracket_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T20:20:08.0857384Z 'ThreeCaseTransferDraft.major_exponent_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T20:20:08.0857929Z 'ThreeCaseTransferDraft.cutoff_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T20:20:08.3377656Z PASS: four exact declaration audits; no analytic theorem certified

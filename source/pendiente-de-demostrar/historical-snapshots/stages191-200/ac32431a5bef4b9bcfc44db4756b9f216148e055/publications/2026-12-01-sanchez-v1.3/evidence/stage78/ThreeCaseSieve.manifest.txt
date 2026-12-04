@@ -1,0 +1,68 @@
+STAGE 78 REPRODUCIBILITY MANIFEST
+Recorded 2026-12-01T08:31:34.615324+00:00
+Working directory: /home/user/goldbach-stage77-lean
+Research began 2026-12-01 08:20:48 UTC (09:20:48 Europe/Madrid).
+User execution limit: 30 minutes. Core research complete at manifest generation.
+Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9
+Lake 5.0.0-src+611c117
+Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Python 3.14.4; exact integers; standard library only.
+Six deliverables total: the five hashed files below plus this manifest.
+This manifest cannot contain its own SHA-256 without a self-reference.
+Generated .olean files and .stage78-build contents are incidental build artifacts.
+
+REPRODUCTION
+cd /home/user/goldbach-stage77-lean
+source ./activate.sh
+cd mathlib
+lake env lean --root=.. -o ../ThreeCaseCoverage.olean ../ThreeCaseCoverage.lean
+lake env bash -c 'export LEAN_PATH="/home/user/goldbach-stage77-lean:$LEAN_PATH"; lean --root=.. -o ../ThreeCaseSieve.olean ../ThreeCaseSieve.lean'
+cd ..
+python3 verify_sieve.py
+
+Expected: baseline Lean exit 0; new Lean exit 0; Python exit 0.
+Python runtime may vary. Every other reported count and pair-record digest is deterministic.
+New theorem audits: 20. Baseline theorem audits: 13. Only standard Lean axioms.
+No installation, external credentials, custom axioms, or mathematical hypotheses required.
+
+DELIVERABLE SHA-256
+265aa8d22a233e36f57c98a6d9491c5ec6876c74f128346c81858b92f0029f17  ThreeCaseSieve.lean
+60b772ca46ba149bd04fad84ac15e993704b305fa22022839dae52ba97149e60  verify_sieve.py
+20b0eda0ba591c36afdb67f0ea033ee11d0ab21a9ca2a02bdab0eb5a63630e4b  ThreeCaseSieve.log
+37e42e3595284cc082bffa2a4ccd1443dfacacc1f3833092ca03b229b4c4724b  ResearchReport.pdf
+d356d191bf7b56b09499007e39bd462d83ea347e3189965640421f604cb61b1c  LEDGER_DELTA.md
+
+IMMUTABLE BASELINE SHA-256 (BEFORE = AFTER)
+659fcd9e61ab94eb24fc24949b91d3750474ccc2e4a0be5fdc9a72d0d59a3a39  ThreeCaseCoverage.lean
+fc271261d40281d83d6a07cc7ef7428d8aaabbcbee975b8cabd05dad534618eb  ThreeCaseCoverage.log
+e547f9623e12cdf2cfc5d5d6f65e697b7febc91d9a196c35630fe4e2740568c2  ThreeCaseCoverage.manifest.txt
+
+INSPECTED LOCAL EVIDENCE AND PINNED MATHLIB SOURCE SHA-256
+0643b5a190cfeef2d901988fdfe1bf3ba20a9961316e8fa3a336152f7679bf54  /home/user/goldbach-stage75/results/stage73/05_proof_ledger.md
+15bd3746fe010ae9c0db28d6ae42206094df449fded6ef9d575704c130cdcfde  /home/user/goldbach-stage75/results/stage74/LEDGER_DELTA.md
+3a53aca74ce49d39a486d594a7b63847759fcdc8b5d7253a102bc02a6f99d8b5  /home/user/goldbach-stage75/results/stage75/01_duplication_gate.md
+e04f0d26997cf666fd091e88649230e47e6dc85370c53c43801d0e68eb23c4f7  /home/user/goldbach-stage75/results/stage75/03_negative_assessment.md
+d871f49f8be94b6f34d6f8f1a5c8d991cb59426f11060d88f29db6a5bac7f873  /home/user/goldbach-stage75/results/stage75/LEDGER_DELTA.md
+8df39a4d1372a1b4b9d1a3c01c8454f1d21660b115c7b620e66018f6ef6d42d8  /home/user/goldbach-dependency-audit/results/dependency_audit_73_75/LEDGER_DELTA.md
+3efa0fed83c60be2accebdc1ad86cc37243496bd1b37f5935ba4815ea50a113c  /home/user/goldbach-stage76-audited/results/stage76_closure/01_audit_report.md
+d9b12ed44b833a11aa33eca0e0fffc5ec2d879cf903039bae0f44b7451934e9e  /home/user/goldbach-stage77-lean/mathlib/Mathlib/Data/Nat/Prime/Defs.lean
+98b2ab9c6337a0aee9c8d307ff2dc51c3ff165ef334b48f34da5e56fdbf3e977  /home/user/goldbach-stage77-lean/mathlib/Mathlib/Data/Nat/Prime/Basic.lean
+f4f00b3ba54d60ec096fb9a5baf43eca0b37868d4ea6b6fdd6b3c2469a6a16d0  /home/user/goldbach-stage77-lean/mathlib/Mathlib/NumberTheory/SelbergSieve.lean
+
+REPORT BUILD SOURCE (INCIDENTAL, RETAINED LOCALLY)
+df6798d79fb0c703e3c9ef8d741be34e41b093518712c8c460031543aca072a6  .stage78-build/ResearchReport.tex
+Build with the exact installed CoCalc CLI:
+"/opt/cocalc/bin/node" "/opt/cocalc/bin2/cocalc-cli.js" project build /home/user/goldbach-stage77-lean/.stage78-build/ResearchReport.tex --build-timeout 2m
+The delivered ResearchReport.pdf is exactly two pages. PDF timestamps can change on rebuild.
+
+PRIMARY SOURCES REVIEWED (1 DECEMBER 2026)
+https://www.cs.hmc.edu/~oneill/papers/Sieve-JFP.pdf
+https://raw.githubusercontent.com/leanprover-community/mathlib4/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Defs.lean
+https://terrytao.wordpress.com/2014/11/21/a-general-parity-problem-obstruction/
+Targeted novelty/formalization check, not an exhaustive literature review.
+No canonical root LEDGER exists in the inspected local chain; named REG-LOG entries absent.
+
+STOPPING STATE
+M1-M5 completed, including the optional cardinality theorem. M6 records the unchanged
+open survivor-existence obligation. Three-case coverage and strong Goldbach remain
+separate conjectures. No universal existence proof or independent human review claimed.

@@ -1,0 +1,5 @@
+# Editorial patch record — v1.3.1
+
+Baseline 77fefd6fc56660d09613304518ee71b2805fd695; audit source: external handoff dated 1 December 2026. Manuscript blob 3c6b7fccec222461a474a5ccf1c45b15706eaf60. Original v1.3 and all historical mathematical sources preserved. M1 explicit prime range and min H; M2 monotonicity and sharpened necessary constant; M3 uniform reduced-class error; M4 small-prime endpoints and continuity set; M5 correct integer cutoff rather than false floor inequality and arbitrary fixed tolerance; M6 target-dependent matching deletion, no fixed infinite subset claim; M7 source supplements, Zhao explicitly preprint, cite accessible arXiv section of [7] (journal proof numbering not independently matched). G4 identifies CompositeNat; G5 neutral title. The density-one remark is prospective; no change to Proposition 9 or evidence label. No new submission, peer review or effective threshold.
+
+Build using Pandoc standalone LaTeX, then pdflatex twice. Build evidence and checksums to be recorded only after execution; visual review and final publication remain separate gates.

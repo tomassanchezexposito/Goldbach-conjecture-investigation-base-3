@@ -1,0 +1,13 @@
+Exact parameter fixtures and symbolic derivative: PASS
+X 10000 targets 2500 H 1687 PP 202946 SS 26998 J 0 minDelta 44 SHA256 379496650ab3abe9e2c3e3818bf3e398ab91c015267b586502a41517ad4af3f2 setup 0.003191
+direct runs [0.050404, 0.049719, 0.048941, 0.051025] median 0.050062
+full runs [0.00728, 0.006611, 0.006433, 0.006274] median 0.006522
+incremental runs [0.00835, 0.005245, 0.005314, 0.004975] median 0.005279
+sparse runs [0.017346, 0.018162, 0.017274, 0.018575] median 0.017754
+PASS: identical complete count rows across four methods and four rotations
+X 100000 targets 25000 H 18465 PP 13382577 SS 2910038 J 0 minDelta 246 SHA256 5f6e73e72b7e3f654ef62ae8ff5f7cd7ad5ac4f8fb49dd8886bda40c5c60149d setup 0.028466
+direct runs [3.096877, 3.13774, 3.044175, 3.166885] median 3.117308
+full runs [0.386508, 0.368897, 0.375305, 0.390717] median 0.380906
+incremental runs [0.275559, 0.261272, 0.260152, 0.272525] median 0.266899
+sparse runs [0.30629, 0.307577, 0.298757, 0.294386] median 0.302523
+PASS: identical complete count rows across four methods and four rotations

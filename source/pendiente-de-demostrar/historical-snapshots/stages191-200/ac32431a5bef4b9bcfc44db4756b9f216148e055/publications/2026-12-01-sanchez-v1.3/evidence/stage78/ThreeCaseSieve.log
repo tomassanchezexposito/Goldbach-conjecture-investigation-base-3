@@ -1,0 +1,139 @@
+STAGE 78 VERIFICATION LOG
+Recorded 2026-12-01T08:31:34.615324+00:00
+Classification: Formally verified theorem audits and Computational observations.
+Existing toolchain reused; no installation. No GitHub writes or historical deletions.
+
+REPRODUCTION COMMANDS (run in order)
+cd /home/user/goldbach-stage77-lean
+source ./activate.sh
+cd mathlib
+lake env lean --root=.. -o ../ThreeCaseCoverage.olean ../ThreeCaseCoverage.lean
+lake env bash -c 'export LEAN_PATH="/home/user/goldbach-stage77-lean:$LEAN_PATH"; lean --root=.. -o ../ThreeCaseSieve.olean ../ThreeCaseSieve.lean'
+cd ..
+python3 verify_sieve.py
+
+Module import note: --root=.. sets the local module root; LEAN_PATH adds the
+unchanged baseline's generated .olean. No certified source edits are required.
+Initial environment probe without --root=.. exited 1 (input outside module root).
+An import attempted before baseline compilation completed also exited 1.
+Both were resolved by this procedure; neither was a mathematical proof failure.
+
+BASELINE RECOMPILATION: EXIT STATUS 0
+'ThreeCaseCoverage.coverage_iff_set_union' depends on axioms: [propext, Quot.sound]
+'ThreeCaseCoverage.reflection_iff_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseCoverage.case_three_iff_sum' depends on axioms: [propext, Quot.sound]
+'ThreeCaseCoverage.case_one_iff' depends on axioms: [propext, Quot.sound]
+'ThreeCaseCoverage.case_two_iff' depends on axioms: [propext, Quot.sound]
+'ThreeCaseCoverage.coverage_at_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseCoverage.coverage_iff_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseCoverage.goldbach_iff_coverage_and_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseCoverage.two_not_covered' depends on axioms: [propext, Quot.sound]
+'ThreeCaseCoverage.fourteen_all_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseCoverage.sixteen_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseCoverage.sixteen_case_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseCoverage.bounded_coverage_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+NEW MODULE COMPILATION: EXIT STATUS 0; NO WARNINGS
+'ThreeCaseSieve.oddPrime_three_le' depends on axioms: [propext, Quot.sound]
+'ThreeCaseSieve.anchor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.forbidden_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.prime_iff_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.prime_iff_finite_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.reflected_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.simultaneous_primes_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.finite_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.pair_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.pair_unique_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.caseThree_iff_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.four_six_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.four_six_not_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.residual_ge_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.coverage_iff_residual_sieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.pair_unique_finite_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.mem_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.mem_unremoved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.mem_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeCaseSieve.cardinality_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+STATIC AND AXIOM AUDIT: PASS
+20 theorem declarations; exactly 20 matching #print axioms commands.
+No sorry, admit, sorryAx, custom axiom declaration, or native_decide in new source.
+All printed dependencies belong to {propext, Classical.choice, Quot.sound}.
+These are standard logical axioms, not unproved number-theoretic hypotheses.
+ResidualSieveConjecture and CoverageConjecture are propositions, not axioms.
+No universal existence assertion has been proved. No external independent review.
+
+PYTHON VERIFICATION: EXIT STATUS 0
+Command: python3 verify_sieve.py
+{
+  "algorithms": {
+    "comparison": "complete sets of ordered representatives p<q of unordered distinct pairs",
+    "independent": "trial division by every integer d with 2 <= d <= isqrt(n), cached for 0..10000",
+    "sieve": "origin-3 additive crossing; discovered odd primes; square starts; per-target regeneration"
+  },
+  "classification": "Computational observation",
+  "counts": {
+    "candidate_indices": 6245001,
+    "even_targets": 4997,
+    "identity_or_correspondence_failures": 0,
+    "odd_candidate_classifications": 12492500,
+    "pair_set_mismatches": 0,
+    "prime_classification_mismatches": 0,
+    "residual_surviving_pairs": 284299,
+    "residual_targets": 3211,
+    "surviving_pairs": 425082
+  },
+  "discrepancies": [],
+  "elapsed_seconds": 5.633736,
+  "pair_records_sha256": "be67f8e5b7879f1db47180f6cb88245060d6851bf06947fee6a3f5d68600614b",
+  "python": "3.14.4",
+  "range": {
+    "first": 8,
+    "inclusive": true,
+    "last": 10000,
+    "step": 2
+  },
+  "residual_counterexamples": [],
+  "small_boundaries": {
+    "4": {
+      "case_I": [
+        3,
+        1
+      ],
+      "case_II": [
+        2,
+        2
+      ]
+    },
+    "6": {
+      "case_I": [
+        5,
+        1
+      ],
+      "case_II": [
+        3,
+        3
+      ]
+    }
+  },
+  "targets_without_distinct_pairs": [],
+  "universal_proof": false
+}
+
+BASELINE SHA-256 CHECK BEFORE/AFTER: PASS
+ThreeCaseCoverage.lean: before=659fcd9e61ab94eb24fc24949b91d3750474ccc2e4a0be5fdc9a72d0d59a3a39; after=659fcd9e61ab94eb24fc24949b91d3750474ccc2e4a0be5fdc9a72d0d59a3a39; UNCHANGED
+ThreeCaseCoverage.log: before=fc271261d40281d83d6a07cc7ef7428d8aaabbcbee975b8cabd05dad534618eb; after=fc271261d40281d83d6a07cc7ef7428d8aaabbcbee975b8cabd05dad534618eb; UNCHANGED
+ThreeCaseCoverage.manifest.txt: before=e547f9623e12cdf2cfc5d5d6f65e697b7febc91d9a196c35630fe4e2740568c2; after=e547f9623e12cdf2cfc5d5d6f65e697b7febc91d9a196c35630fe4e2740568c2; UNCHANGED
+
+REPORT BUILD: EXIT STATUS 0
+CoCalc project build .stage78-build/ResearchReport.tex; state succeeded.
+Final build: zero errors, warnings, or typesetting diagnostics. PDF: exactly 2 A4 pages.
+Both pages visually inspected. Report build inputs and receipts are incidental
+files under .stage78-build, not additional deliverables.
+
+NOVELTY AND STOP
+No canonical root LEDGER or REG-LOG-3CASE/REG-LOG-GOLDBACH entry found in the
+inspected local repository files and refs. Available Stage 73-76 evidence chain,
+G75.0 and O75.1 were inspected. No repeated Type II argument was attempted.
+First missing theorem: for every residual N, at least one exact reflected sieve
+index survives. This obligation is unchanged. Strong Goldbach remains distinct.

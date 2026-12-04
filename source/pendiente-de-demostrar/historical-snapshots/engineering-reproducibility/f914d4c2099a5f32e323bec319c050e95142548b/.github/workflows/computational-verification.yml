@@ -1,0 +1,70 @@
+name: Computational reproducibility
+on:
+  push:
+    branches: [engineering/reproducibility-audit, verification/lean-stages119-130, main]
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'tests/**'
+      - 'results/**'
+      - 'publications/**'
+      - '.github/workflows/computational-verification.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run historical full C++ experiments"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Python regression tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check tracked manifests
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' p; do
+            if [[ "$(basename "$p")" == SHA256SUMS ]]; then
+              echo "Checking $p"
+              (cd "$(dirname "$p")" && sha256sum --strict -c SHA256SUMS)
+            fi
+          done < <(git ls-files -z)
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          for p in Path("publications").rglob("GIT_BLOB_MANIFEST.tsv"):
+              for row in p.read_text().splitlines()[1:]:
+                  path, expected = row.split("\t")
+                  actual = subprocess.check_output(["git","hash-object",str(p.parent/path)],text=True).strip()
+                  assert actual == expected, (path,actual,expected)
+              print(p, "PASS")
+          PY
+      - name: Exact rational local checks
+        shell: bash
+        run: |
+          for s in 85 86; do
+            python3 "publications/2026-12-01-sanchez-v1.3/evidence/stage$s/verify_local_factors.py"
+          done
+      - name: Compile C++ verifiers
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=$(mktemp -d)
+          trap 'rm -rf "$d"' EXIT
+          i=0
+          while IFS= read -r -d '' p; do
+            echo "Compiling $p"
+            g++ -O3 -std=c++17 "$p" -o "$d/verify-$i"
+            if [[ "${{ inputs.full }}" == true ]]; then timeout 120 "$d/verify-$i"; fi
+            i=$((i+1))
+          done < <(git ls-files -z '*.cpp')
+          echo "Compiled $i C++ verifiers"

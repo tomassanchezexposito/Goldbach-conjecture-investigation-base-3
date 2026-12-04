@@ -1,0 +1,10 @@
+Exact CRT lifts and clipped wheel index comparisons: 1728 PASS
+Targets: 4997 pairs: 41250 SHA256: c7fb76556d9dd4deb7d945e542f15319921200e4befffb83a332e85c4c2c10a7
+modular choices {'modular': 4997} seconds [0.429469, 0.295735, 0.364559] median 0.364559
+reflection choices {'reflection': 4997} seconds [0.097198, 0.094475, 0.081365] median 0.094475
+hybrid choices {'modular': 2, 'reflection': 4995} seconds [0.133683, 0.097462, 0.112735] median 0.112735
+Targets: 4 pairs: 2861 SHA256: 67bf8f2d66276c4276cf64147b2dc0e2dc9d4d09b6fefeff933b6316f2361e9a
+modular choices {'modular': 4} seconds [0.023139, 0.029571, 0.03911] median 0.029571
+reflection choices {'reflection': 4} seconds [0.058029, 0.044418, 0.083332] median 0.058029
+hybrid choices {'modular': 4} seconds [0.025842, 0.024778, 0.034473] median 0.025842
+PASS; table setup excluded equally, list setup and selection included. Finite tests, not coverage proof.

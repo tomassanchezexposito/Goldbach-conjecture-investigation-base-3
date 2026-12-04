@@ -1,0 +1,17 @@
+run 10000 direct 0.050058
+run 10000 full 0.008944
+run 10000 incremental 0.006307
+run 10000 sparse 0.017525
+X 10000 targets 2500 H 1687 PP 202946 SS 26998 J 0 zero_PP 0 min_Delta 44 SHA256 379496650ab3abe9e2c3e3818bf3e398ab91c015267b586502a41517ad4af3f2 setup 0.003364 seconds {'direct': 0.050058, 'full': 0.008944, 'incremental': 0.006307, 'sparse': 0.017525}
+run 200000 direct 11.712055
+run 200000 full 2.281494
+run 200000 incremental 1.042014
+run 200000 sparse 0.815045
+X 200000 targets 50000 H 37643 PP 47858786 SS 11409824 J 0 zero_PP 0 min_Delta 437 SHA256 dedd36de9cfe9335c7b0ce18f818ceef6081ffc335d2afa3ef6e6a137aa417a9 setup 0.049688 seconds {'direct': 11.712055, 'full': 2.281494, 'incremental': 1.042014, 'sparse': 0.815045}
+Independent C++: stage130_crosscheck.cpp with X and second upper endpoint changed from 100000 to 200000.
+g++ (Debian 14.2.0-19) 14.2.0
+e24dd4d3bd2f31b2e5787ecf3daa23fae5ba5ae370f2b12de873d83924d9b91d  /tmp/stage134_crosscheck.cpp
+10000 1687 202946 26998 0 0 44
+200000 37643 47858786 11409824 0 0 437
+Stage126 major exponents: ['25/28', '41/42', '11/14', '37/42']
+SymPy exact Taylor derivative, logarithmic moment, sparse square identity: PASS; Fraction exponent fixtures: PASS

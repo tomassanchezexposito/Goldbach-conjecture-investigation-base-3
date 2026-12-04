@@ -1,0 +1,9 @@
+Symbolic Taylor derivatives and 39 numerical finite Parseval fixtures PASS
+continuous t 30 scaled third residual 44.9012525752
+continuous t 60 scaled third residual 40.6389832947
+continuous t 120 scaled third residual 38.7585933912
+X 100000 rows 25000 direct_checked 25000 H 18465 PP 13382577 SS 2910038 J 0 minDelta 246 digest 5f6e73e72b7e3f654ef62ae8ff5f7cd7ad5ac4f8fb49dd8886bda40c5c60149d
+C2 truncated 0.660162345467 relative tail bound 2.0000400007269548e-05 absolute error medians [0.43389419028801735, 0.15592889915731034, 0.08060444364716624] 90th percentiles [0.4708785571643688, 0.19240726368880096, 0.117082437386323]
+X 200000 rows 50000 direct_checked 497 H 37643 PP 47858786 SS 11409824 J 0 minDelta 437 digest dedd36de9cfe9335c7b0ce18f818ceef6081ffc335d2afa3ef6e6a137aa417a9
+C2 truncated 0.660162066821 relative tail bound 1.0000100000961964e-05 absolute error medians [0.39864111834708027, 0.13677736811502617, 0.06992657672130598] 90th percentiles [0.4376014545204992, 0.17185599241810834, 0.10313679409041779]
+PASS: exact count comparisons; floating diagnostics are not certified error bounds.

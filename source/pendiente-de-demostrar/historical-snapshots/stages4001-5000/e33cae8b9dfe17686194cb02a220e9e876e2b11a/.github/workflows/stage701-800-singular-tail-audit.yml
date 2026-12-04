@@ -1,0 +1,57 @@
+name: Stage 701-800 singular tail components
+on:
+  pull_request:
+    branches: [research/stages601-700-poisson-mixture]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  singular-tail-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Audit exact two declarations at pinned source
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/singular-tail-audit-output"
+          f="$GITHUB_WORKSPACE/results/stages701-800/ThreeCaseSingularTail.lean"
+          test "$(git hash-object "$f")" = e5444ecf67b710c341d8ff82c56bdb9802f11315
+          lake env lean --version
+          lake env lean -DwarningAsError=true "$f" 2>&1 | tee "$GITHUB_WORKSPACE/singular-tail-audit-output/Lean.log"
+          python3 - <<'PY'
+          import os, pathlib, re
+          s=(pathlib.Path(os.environ['GITHUB_WORKSPACE'])/'singular-tail-audit-output/Lean.log').read_text()
+          rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",s)
+          names={'ThreeCaseSingularTail.reciprocal_threshold','ThreeCaseSingularTail.factor_mean'}
+          assert len(rows)==2 and {n for n,_ in rows}==names,rows
+          allowed={'propext','Classical.choice','Quot.sound'}
+          for name, ds in rows: assert {x.strip() for x in ds.split(',') if x.strip()} <= allowed,(name,ds)
+          print('PASS: two distinct elementary singular-tail statements, not an asymptotic proof.')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: singular-tail-lean-audit
+          path: singular-tail-audit-output/
+          if-no-files-found: warn
+          retention-days: 30
