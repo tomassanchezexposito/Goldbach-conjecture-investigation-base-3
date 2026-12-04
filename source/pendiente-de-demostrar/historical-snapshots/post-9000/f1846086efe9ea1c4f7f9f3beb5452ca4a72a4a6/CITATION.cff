@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this research, cite the pinned version and distinguish verified statements from open analytical obligations."
+title: "Exact reflected sieving and the Sánchez three-case conjecture: research repository"
+type: software
+authors:
+  - family-names: "Sánchez Expósito"
+    given-names: "Tomás"
+repository-code: "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3"
+url: "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3"
+date-released: 2026-12-01

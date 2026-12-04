@@ -1,0 +1,9 @@
+distinct_H_families 1005 no_self_residue_families 156 self_blocks 895 comparison_rows 3555
+active_bound_sums_by_wheel 10355 6897 5397 4455 3983 actual_active_sum 1688 strict_spacing_improvements 699 max_spacing 97 max_actual 20
+threshold_strict_wheel_improvements 531 threshold_actual_smaller_than_active 365 zero_bound_rows 1180 exception_additions_across_wheels_rows 78
+best_reduction (78, (29884, 29980, 30010, 30042, 30128, 30266), 1, 2, 95, 36, 11, 17, 15037, 2)
+selected_threshold_bound_sum 2413 selected_threshold_actual_sum 954
+triangle_free_certificate (50, 70, 78) cycle (3, 67, 11, 59, 19, 31, 47) edge_count 16 triangle_vertices (21, 29, 49)
+row_sha256 1411111b30347a920188af4dfbe54c1d3ab9b72abceb153a81612ccdd341f65d
+PASS: periodic clipped unions, direct trial division, exact exceptions and same-side deletion
+elapsed_seconds 3.87; exit 0

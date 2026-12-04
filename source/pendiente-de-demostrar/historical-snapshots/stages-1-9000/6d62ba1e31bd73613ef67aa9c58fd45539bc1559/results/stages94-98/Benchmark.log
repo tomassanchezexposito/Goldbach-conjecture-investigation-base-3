@@ -1,0 +1,7 @@
+Identical task: full clean-SS pair sets on every even N from 8 to 10000
+Precomputation excluded; both perform identical output serialization and hashing.
+Clean pairs: 41250 SHA256: c7fb76556d9dd4deb7d945e542f15319921200e4befffb83a332e85c4c2c10a7
+Direct seconds: [0.661436, 0.667076, 0.659213, 0.659322, 0.669109]
+Modular seconds: [0.306977, 0.320585, 0.307156, 0.314858, 0.303888]
+Median direct 0.661436 s, modular 0.307156 s, measured ratio 2.153
+Timing is machine- and implementation-specific; no asymptotic claim.

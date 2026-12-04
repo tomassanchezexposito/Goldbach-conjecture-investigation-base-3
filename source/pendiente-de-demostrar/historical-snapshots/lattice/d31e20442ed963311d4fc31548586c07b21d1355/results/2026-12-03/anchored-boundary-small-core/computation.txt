@@ -1,0 +1,2 @@
+limit 20000 residuals 6698 full vertices total 220745 core anchors total 93728 max_full 93 max_core 31 cycle_targets 121 cycles by length {3: 54, 5: 17, 4: 30, 7: 7, 6: 6, 10: 3, 8: 5, 11: 1, 9: 1} first (136, [(13, 19, 41)])
+anchored checks: candidates 34548 odd prime divisor comparisons 412 surviving pairs 4585

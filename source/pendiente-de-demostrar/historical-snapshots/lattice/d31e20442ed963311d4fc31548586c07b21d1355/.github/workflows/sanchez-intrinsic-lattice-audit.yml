@@ -1,0 +1,36 @@
+name: Sanchez intrinsic lattice elementary audit
+on:
+  push:
+    branches:
+      - verification/sanchez-intrinsic-lattice-20261203
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  elementary-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .mathlib
+      - name: Install pinned Lean and Mathlib cache
+        run: |
+          set -euxo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd .mathlib
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.36.0
+          lake exe cache get
+      - name: Compile elementary statements and audit axioms
+        run: |
+          set -euxo pipefail
+          cd .mathlib
+          lean --version
+          lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/formalization/SanchezIntrinsicLatticeAudit.lean" | tee "$GITHUB_WORKSPACE/sanchez-elementary-audit.log"
+          if grep -Eq 'sorryAx|ofReduceBool|admit' "$GITHUB_WORKSPACE/sanchez-elementary-audit.log"; then exit 1; fi

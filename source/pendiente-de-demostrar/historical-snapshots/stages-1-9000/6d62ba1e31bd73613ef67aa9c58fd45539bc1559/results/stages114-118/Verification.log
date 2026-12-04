@@ -1,0 +1,11 @@
+Exact counts: 2500 targets; cutoff groups 5 ; H 1687
+PP,SS on H: 202946 26998 ; nonpositive balances 0
+Record SHA256: 379496650ab3abe9e2c3e3818bf3e398ab91c015267b586502a41517ad4af3f2
+direct seconds [0.727646, 0.75609, 0.734155] median 0.734155 peak traced bytes 53736
+packed seconds [0.015481, 0.012714, 0.009168] median 0.012714 peak traced bytes 255673
+Table setup excluded equally; all per-cutoff product construction and output included; peak traced allocations measured separately (not RSS).
+Symbolic second-order coefficient: -2*log(2)**2 + 2 + 3*log(2) = 3.118535513843433
+Continuous T= 30 scaled PP correction 2.161334367 scaled SS correction -1.323096337 scaled Delta correction 3.484430704
+Continuous T= 60 scaled PP correction 2.07633535 scaled SS correction -1.211491225 scaled Delta correction 3.287826575
+Continuous T= 120 scaled PP correction 2.037197631 scaled SS correction -1.16303068 scaled Delta correction 3.20022831
+PASS: exact convolution and symbolic expansion; analytic number theory not independently certified.

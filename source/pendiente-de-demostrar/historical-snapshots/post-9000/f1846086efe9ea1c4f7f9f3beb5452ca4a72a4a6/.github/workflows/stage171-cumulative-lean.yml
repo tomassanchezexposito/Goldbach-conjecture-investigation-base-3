@@ -1,0 +1,101 @@
+name: Stage 171-172 cumulative Lean audit
+on:
+  push:
+    branches: [research/stages171-180-audit]
+    paths:
+      - '.github/workflows/stage171-cumulative-lean.yml'
+      - 'results/stages171-180/ThreeCaseCoefficientDraft.lean'
+      - 'formalization/**'
+  pull_request:
+    branches: [research/stages161-170-audit]
+    paths:
+      - '.github/workflows/stage171-cumulative-lean.yml'
+      - 'results/stages171-180/ThreeCaseCoefficientDraft.lean'
+      - 'formalization/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MATHLIB_CACHE_GET_URL: ''
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Recompile historical audited modules without modifying their checker
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          test "$(git hash-object formalization/verify-lean.sh)" = 9af47bdb887ddbc22a05b51e2b7dbe03ca9bd488
+          test "$(git hash-object formalization/check-axioms.py)" = 2f36d9b42e5a7af58c363ada6d8f1c6f7b1a5a07
+          test "$(git hash-object formalization/SHA256SUMS)" = 2443f4944db2a723c80764c722694436cc335dd6
+          cd .ci-mathlib
+          lake env bash "$GITHUB_WORKSPACE/formalization/verify-lean.sh"
+      - name: Compile isolated modules and check unique cumulative audit targets
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/lean-verification-results"
+          audit() {
+            local rel="$1" blob="$2" module="$3"
+            test "$(git hash-object "$GITHUB_WORKSPACE/$rel")" = "$blob"
+            lake env lean -DwarningAsError=true "$GITHUB_WORKSPACE/$rel" 2>&1 | tee "$out/$module.log"
+          }
+          audit results/stages131-135/ThreeCaseTransferDraft.lean ab14a609f416bfd45afdd8a8d1229f81712afbd6 ThreeCaseTransferDraft
+          audit results/stages156-160/ThreeCaseEnergyDraft.lean d128c0f001318450226f42edf4c9f4ad1c96ffed ThreeCaseEnergyDraft
+          audit results/stages171-180/ThreeCaseCoefficientDraft.lean 446032920334f8502bf99870f4260963ed3a3283 ThreeCaseCoefficientDraft
+          python3 - <<'PY'
+          import pathlib, os, re
+          root=pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          out=root/"lean-verification-results"
+          pattern=re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
+          allowed={"propext","Classical.choice","Quot.sound"}
+          extra={
+              "ThreeCaseTransferDraft": {"sparse_square","bracket_error","major_exponent_slack","cutoff_parameters"},
+              "ThreeCaseEnergyDraft": {"finite_product_domination","scalar_energy_bound","signed_error_transfer"},
+              "ThreeCaseCoefficientDraft": {"weighted_signed_coefficients","alternating_product"},
+          }
+          historic=[]
+          for src in sorted((root/"formalization").glob("*.lean")):
+              log=out/(src.stem+".log")
+              if log.exists(): historic.extend(pattern.findall(log.read_text()))
+          assert len(historic)==236,len(historic)
+          all_rows=list(historic)
+          for mod, names in extra.items():
+              rows=pattern.findall((out/(mod+".log")).read_text())
+              assert len(rows)==len(names) and {n for n,_ in rows}=={mod+"."+s for s in names}, rows
+              all_rows.extend(rows)
+          assert len(all_rows)==245
+          assert len({n for n,_ in all_rows})==245,"duplicate audit target"
+          for name, ds in all_rows:
+              assert {d.strip() for d in ds.split(",") if d.strip()} <= allowed,(name,ds)
+          print("PASS: 245 distinct explicit audit targets; historical checker preserved.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lean-cumulative-stage171-172
+          path: lean-verification-results/
+          if-no-files-found: warn
+          retention-days: 30

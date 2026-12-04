@@ -1,0 +1,60 @@
+2026-12-01T19:26:15.0211563Z ThreeCaseCoverage.lean: OK
+2026-12-01T19:26:15.0212057Z ThreeCaseSieve.lean: OK
+2026-12-01T19:26:15.0212351Z ThreeCaseIntersections.lean: OK
+2026-12-01T19:26:15.0212692Z ThreeCaseExceptional.lean: OK
+2026-12-01T19:26:15.0213041Z ThreeCaseObstruction.lean: OK
+2026-12-01T19:26:15.0213427Z ThreeCaseResidualCounting.lean: OK
+2026-12-01T19:26:15.0213798Z ThreeCaseSignedBalance.lean: OK
+2026-12-01T19:26:15.0214164Z ThreeCaseBalanceDeficit.lean: OK
+2026-12-01T19:26:15.0214537Z ThreeCaseBalanceCoverage.lean: OK
+2026-12-01T19:26:15.0214912Z ThreeCaseRefinedBalance.lean: OK
+2026-12-01T19:26:15.0215627Z ThreeCaseFactorCounting.lean: OK
+2026-12-01T19:26:15.0216280Z ThreeCaseWheel.lean: OK
+2026-12-01T19:26:15.0216780Z ThreeCaseMomentTransfer.lean: OK
+2026-12-01T19:26:15.0217860Z ThreeCaseContinuousDensity.lean: OK
+2026-12-01T19:26:57.1845934Z Compiling ThreeCaseExactConvolution from source
+2026-12-01T19:26:59.5534680Z 'ThreeCaseExactConvolution.density_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5535374Z 'ThreeCaseExactConvolution.density_integral_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5536118Z 'ThreeCaseExactConvolution.radixPack_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5536933Z 'ThreeCaseExactConvolution.radix_digit' depends on axioms: [propext, Quot.sound]
+2026-12-01T19:26:59.5537468Z 'ThreeCaseExactConvolution.polynomial_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5538095Z 'ThreeCaseExactConvolution.convolution_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5538865Z 'ThreeCaseExactConvolution.binary_coeff_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5539477Z 'ThreeCaseExactConvolution.binary_convolution_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5540056Z 'ThreeCaseExactConvolution.cutoff_square_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-01T19:26:59.5540614Z 'ThreeCaseExactConvolution.packed_square_update' depends on axioms: [propext, Quot.sound]
+2026-12-01T19:26:59.5541184Z 'ThreeCaseExactConvolution.ordered_to_distinct' depends on axioms: [propext, Quot.sound]
+2026-12-01T19:26:59.7072556Z ThreeCaseExactConvolution 2 seconds
+2026-12-01T19:26:59.7261827Z ThreeCaseCoverage: 13 audits PASS
+2026-12-01T19:26:59.7262253Z ThreeCaseSieve: 20 audits PASS
+2026-12-01T19:26:59.7262577Z ThreeCaseIntersections: 39 audits PASS
+2026-12-01T19:26:59.7262902Z ThreeCaseExceptional: 15 audits PASS
+2026-12-01T19:26:59.7263179Z AuditStage77: 3 audits PASS
+2026-12-01T19:26:59.7263438Z ThreeCaseObstruction: 9 audits PASS
+2026-12-01T19:26:59.7263707Z ThreeCaseResidualCounting: 26 audits PASS
+2026-12-01T19:26:59.7263976Z ThreeCaseSignedBalance: 10 audits PASS
+2026-12-01T19:26:59.7264313Z ThreeCaseBalanceDeficit: 10 audits PASS
+2026-12-01T19:26:59.7264589Z ThreeCaseBalanceCoverage: 12 audits PASS
+2026-12-01T19:26:59.7264868Z ThreeCaseRefinedBalance: 21 audits PASS
+2026-12-01T19:26:59.7265141Z ThreeCaseFactorCounting: 23 audits PASS
+2026-12-01T19:26:59.7265386Z ThreeCaseWheel: 11 audits PASS
+2026-12-01T19:26:59.7265691Z ThreeCaseMomentTransfer: 8 audits PASS
+2026-12-01T19:26:59.7265969Z ThreeCaseContinuousDensity: 5 audits PASS
+2026-12-01T19:26:59.7266254Z ThreeCaseExactConvolution: 11 audits PASS
+2026-12-01T19:26:59.7266611Z PASS: 236 audits; only Classical.choice, Quot.sound, propext permitted.
+2026-12-01T19:26:59.7306257Z ThreeCaseCoverage.lean: OK
+2026-12-01T19:26:59.7306647Z ThreeCaseSieve.lean: OK
+2026-12-01T19:26:59.7306905Z ThreeCaseIntersections.lean: OK
+2026-12-01T19:26:59.7307199Z ThreeCaseExceptional.lean: OK
+2026-12-01T19:26:59.7307529Z ThreeCaseObstruction.lean: OK
+2026-12-01T19:26:59.7307837Z ThreeCaseResidualCounting.lean: OK
+2026-12-01T19:26:59.7308564Z ThreeCaseSignedBalance.lean: OK
+2026-12-01T19:26:59.7308910Z ThreeCaseBalanceDeficit.lean: OK
+2026-12-01T19:26:59.7309560Z ThreeCaseBalanceCoverage.lean: OK
+2026-12-01T19:26:59.7425992Z ThreeCaseRefinedBalance.lean: OK
+2026-12-01T19:26:59.7426308Z ThreeCaseFactorCounting.lean: OK
+2026-12-01T19:26:59.7426576Z ThreeCaseWheel.lean: OK
+2026-12-01T19:26:59.7426796Z ThreeCaseMomentTransfer.lean: OK
+2026-12-01T19:26:59.7427011Z ThreeCaseContinuousDensity.lean: OK
+2026-12-01T19:26:59.7441919Z 4af5c15309b4b3a6377ca39ca864b61b919c2cdf47c9447249a42559c3c5cbb3  /home/runner/work/Goldbach-conjecture-investigation-base-3/Goldbach-conjecture-investigation-base-3/formalization/ThreeCaseExactConvolution.lean
+2026-12-01T19:26:59.7442964Z PASS: clean compilation, 236 explicit axiom audits, source integrity verified.

@@ -1,0 +1,5 @@
+jump_rows 122 prime_roots 61 max_root 307 sum_c1 46878 sum_c3 27320
+selberg_certificates 48 weight_terms 192 residue_moduli_instances 264 divisor_expansions 122 tail_checks 366 root_checks 108
+row_sha256 a45ca687c990c603651457e3c604b618f6b8ff2e7b5ed5732f58ddae488037ff
+PASS: independent exact jump counts, rational matrix optima, residue remainders, divisor and tail identities
+elapsed_seconds 2.93; exit 0
