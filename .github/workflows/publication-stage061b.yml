@@ -47,13 +47,15 @@ jobs:
           lean --root="$src" -DwarningAsError=true -o "$build/PrimeCodecCore.olean" "$src/PrimeCodecCore.lean" 2>&1 | tee "$out/PrimeCodecCore.log"
           lean --root="$src" -DwarningAsError=true -o "$build/PrimeWireVar.olean" "$src/PrimeWireVar.lean" 2>&1 | tee "$out/PrimeWireVar.log"
           sha256sum "$src/PrimeWireStructure.lean" | tee -a "$out/hashes.log"
-          lean --root="$src" -DwarningAsError=true "$src/PrimeWireStructure.lean" 2>&1 | tee "$out/PrimeWireStructure.log"
+          lean --root="$src" -DwarningAsError=true -o "$build/PrimeWireStructure.olean" "$src/PrimeWireStructure.lean" 2>&1 | tee "$out/PrimeWireStructure.log"
+          sha256sum "$src/PrimeWireSemantics.lean" | tee -a "$out/hashes.log"
+          lean --root="$src" -DwarningAsError=true "$src/PrimeWireSemantics.lean" 2>&1 | tee "$out/PrimeWireSemantics.log"
           python3 - <<'PY'
           import pathlib,re,os
           src=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"formalization"
           out=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"stage061b-output"
           allowed={"propext","Classical.choice","Quot.sound"}
-          for mod,count in (("PrimeCodecCore",13),("PrimeWireVar",8),("PrimeWireStructure",16)):
+          for mod,count in (("PrimeCodecCore",13),("PrimeWireVar",8),("PrimeWireStructure",16),("PrimeWireSemantics",11)):
               names=re.findall(r"^#print axioms\s+(\S+)",(src/(mod+".lean")).read_text(),re.M)
               rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",(out/(mod+".log")).read_text())
               assert len(names)==count and sorted(n for n,_ in rows)==sorted(mod+"."+n for n in names)
