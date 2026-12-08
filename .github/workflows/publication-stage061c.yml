@@ -1,0 +1,74 @@
+name: Publication Stage 06.1c semantic composition
+on:
+  push:
+    branches: [verification/publication-stage06-1c-refinement]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Compile scalar and structural grammar and audit axioms
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/stage061c-output"
+          lake env bash -euo pipefail <<'SH'
+          src="$GITHUB_WORKSPACE/formalization"
+          out="$GITHUB_WORKSPACE/stage061c-output"
+          build="$(mktemp -d)"
+          trap 'rm -rf "$build"' EXIT
+          export LEAN_PATH="$build:${LEAN_PATH:-}"
+          lean --version | tee "$out/version.log"
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          (cd "$src" && sha256sum -c SHA256SUMS) | tee "$out/hashes.log"
+          sha256sum "$src/PrimeWireVar.lean" | tee -a "$out/hashes.log"
+          lean --root="$src" -DwarningAsError=true -o "$build/PrimeCodecCore.olean" "$src/PrimeCodecCore.lean" 2>&1 | tee "$out/PrimeCodecCore.log"
+          lean --root="$src" -DwarningAsError=true -o "$build/PrimeWireVar.olean" "$src/PrimeWireVar.lean" 2>&1 | tee "$out/PrimeWireVar.log"
+          sha256sum "$src/PrimeWireStructure.lean" | tee -a "$out/hashes.log"
+          lean --root="$src" -DwarningAsError=true -o "$build/PrimeWireStructure.olean" "$src/PrimeWireStructure.lean" 2>&1 | tee "$out/PrimeWireStructure.log"
+          sha256sum "$src/PrimeWireSemantics.lean" | tee -a "$out/hashes.log"
+          lean --root="$src" -DwarningAsError=true -o "$build/PrimeWireSemantics.olean" "$src/PrimeWireSemantics.lean" 2>&1 | tee "$out/PrimeWireSemantics.log"
+          sha256sum "$src/PrimeArchiveRefinement.lean" | tee -a "$out/hashes.log"
+          lean --root="$src" -DwarningAsError=true "$src/PrimeArchiveRefinement.lean" 2>&1 | tee "$out/PrimeArchiveRefinement.log"
+          python3 - <<'PY'
+          import pathlib,re,os
+          src=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"formalization"
+          out=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"stage061c-output"
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for mod,count in (("PrimeCodecCore",13),("PrimeWireVar",8),("PrimeWireStructure",16),("PrimeWireSemantics",11),("PrimeArchiveRefinement",11)):
+              names=re.findall(r"^#print axioms\s+(\S+)",(src/(mod+".lean")).read_text(),re.M)
+              rows=re.findall(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)",(out/(mod+".log")).read_text())
+              assert len(names)==count and sorted(n for n,_ in rows)==sorted(mod+"."+n for n in names)
+              for n,d in rows:
+                  assert {x.strip() for x in d.split(",") if x.strip()} <= allowed
+              print("PASS:",mod,count)
+          PY
+          SH
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage061c-composition-proof
+          path: stage061c-output/
+          retention-days: 30
