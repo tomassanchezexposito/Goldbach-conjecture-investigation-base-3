@@ -32,6 +32,18 @@ jobs:
           test "$(python3 src/prmc/cli.py rank fixture.prmc 17)" = 2
           test "$(python3 src/prmc/cli.py select fixture.prmc 2)" = 17
           echo 'PASS: CLI roundtrip and queries' | tee stage06-output/cli.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import prmc
+          blob=bytearray(Path("fixture.prmc").read_bytes()[:-32])
+          c=prmc.Cursor(blob);c.take(6)
+          for _ in range(6): c.var()
+          blob[c.pos]^=1
+          Path("bad.prmc").write_bytes(blob+hashlib.sha256(blob).digest())
+          PY
+          if python3 src/prmc/cli.py contains bad.prmc 17; then echo 'FAIL: query accepted corrupt decoded digest'; exit 1; fi
+          echo 'PASS: CLI rejects re-signed bad decoded digest' | tee -a stage06-output/cli.log
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
