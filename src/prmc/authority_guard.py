@@ -257,7 +257,7 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
         last_sample = 0.0
         exited_at = None
         violation_kind = Outcome.RESOURCE_LIMIT
-        while sel.get_map():
+        while sel.get_map() or proc.poll() is None:
             now = time.monotonic()
             if now >= deadline:
                 violation = "wall-clock budget exceeded"
@@ -276,7 +276,11 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
                 if peak_anon > profile.max_tree_rss_kib:
                     violation = "aggregate anonymous RSS budget exceeded (sampled)"
                     break
-            for key, _ in sel.select(timeout=min(0.05, max(0.0, deadline - now))):
+            delay = min(0.05, max(0.0, deadline - now))
+            if not sel.get_map():
+                time.sleep(delay)
+                continue
+            for key, _ in sel.select(timeout=delay):
                 chunk = os.read(key.fileobj.fileno(), 1 << 16)
                 if not chunk:
                     sel.unregister(key.fileobj)
@@ -332,6 +336,8 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
                                    + err.decode(errors="replace")[:500], **common)
         try:
             N, values = parse_authority_output(bytes(out))
+            if len(values) > profile.max_members:
+                return AuthorityResult(Outcome.RESOURCE_LIMIT, reason="member budget exceeded", **common)
         except ValueError as e:
             return AuthorityResult(Outcome.UNAVAILABLE, reason=f"malformed authority output: {e}", **common)
         return AuthorityResult(Outcome.ACCEPTED, N=N, values=values, output_sha256=values_sha256(values),
@@ -350,14 +356,19 @@ def decode_checked_file(path, command, profile=PRODUCTION):
     """Lean result cross-checked against the optimized Python decoder on the SAME snapshot
     bytes: N and the complete value sequence must agree. A disagreement is never accepted."""
     import prmc
-    r = run_authority(path, command, profile)
-    if not r.accepted:
-        raise AuthorityError(r)
-    with open(path, "rb") as f:
-        blob = f.read(profile.max_file + 1)
-    if hashlib.sha256(blob).hexdigest() != r.input_sha256:
-        raise AuthorityError(dataclasses.replace(r, outcome=Outcome.UNAVAILABLE,
-                                                 reason="input changed after authorization"))
+    # Use one private, read-only snapshot for both consumers. Never reopen the
+    # caller's path after authorization or equate byte strings by digest alone.
+    with tempfile.TemporaryDirectory(prefix="prmc-crosscheck-") as work:
+        os.chmod(work, 0o700)
+        try:
+            snap, blob = snapshot_file(path, profile, work)
+        except OverflowError as e:
+            raise AuthorityError(AuthorityResult(Outcome.RESOURCE_LIMIT, reason=str(e))) from e
+        except (OSError, ValueError) as e:
+            raise AuthorityError(AuthorityResult(Outcome.UNAVAILABLE, reason=str(e))) from e
+        r = run_authority(snap, command, profile)
+        if not r.accepted:
+            raise AuthorityError(r)
     try:
         a = prmc.Archive(blob)
         ok = a.verify() and a.N == r.N and tuple(a.values()) == r.values

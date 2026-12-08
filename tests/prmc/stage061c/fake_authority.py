@@ -26,6 +26,9 @@ elif mode == "flood_stdout":
 elif mode == "flood_stderr":
     while True:
         sys.stderr.buffer.write(b"e" * 65536)
+elif mode == "closed_pipes_sleep":
+    out.write(b"set\n3\n5\n7\n"); out.flush()
+    os.close(1); os.close(2); time.sleep(2); os._exit(0)
 elif mode == "sleep":
     time.sleep(3600)
 elif mode == "grandchild_sleep":

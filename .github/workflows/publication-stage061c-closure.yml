@@ -1,7 +1,7 @@
 name: Publication Stage 06.1c closure (IO refinement, resource guard, fixtures)
 on:
   push:
-    branches: [verification/publication-stage06-1c-closure-trial]
+    branches: [verification/publication-stage06-1c-closure-trial, verification/publication-stage06-1c-closure-hardening]
   workflow_dispatch:
 permissions:
   contents: read
