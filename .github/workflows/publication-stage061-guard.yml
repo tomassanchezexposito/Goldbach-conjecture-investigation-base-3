@@ -1,0 +1,33 @@
+name: Publication Stage 06.1 bounded verification profile
+on:
+  push:
+    branches: [verification/publication-stage06-1-guard]
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify source hashes and run independent differential checks
+        env:
+          PYTHONPATH: src/prmc
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p stage061-guard
+          echo '0bad2f87e51b425990a6b64d443a7e6f28ffad908df648c35d9db9d50708d4c8  src/prmc/prmc.py' | sha256sum -c
+          echo 'b05467224e3c766033b7f0a29e73cb37706f639183791266b266b9b00b09b2d3  src/prmc/guard.py' | sha256sum -c
+          echo 'fc0e4c8e4200b4714e62ea4c8f7ab61b2038f0e2e0ed8b15b908c08eb3e0d41a  tests/prmc/checks061.py' | sha256sum -c
+          python3 --version | tee stage061-guard/environment.txt
+          python3 -c 'import prmc;print(prmc.zstd_version())' | tee -a stage061-guard/environment.txt
+          python3 tests/prmc/checks061.py | tee stage061-guard/checks.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage061-guard-evidence
+          path: stage061-guard/
+          retention-days: 30
