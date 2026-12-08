@@ -4,6 +4,12 @@
 
 > **Mathematical status: OPEN.** The author's conjecture asserts inclusive coverage by a prime plus one, twice a prime, or two distinct primes with reflected doubles. The name is the author's proposed designation; no established nomenclature, priority, or universal proof is claimed.
 
+## PRMC research publication candidate (Stage 06.4; 8 December 2026)
+
+The [bounded closure dossier](docs/LEDGER_DELTA_PROPOSED_064_FINAL.md) records the reproducible research candidate, not a released product. PRMC v1 preserves ordered distinct unsigned integers or lower members of fixed-sum pairs, not arbitrary ordered/multiset data. Its reference authority is Lean on Linux under the checked cgroup wrapper and explicit foreign contracts. Python and native C++ are research codecs, not independent authorities. The tested native configurations are Ubuntu 24.04, Windows Server 2025 and macOS Intel. The 174-byte signed attestation is an offline experiment under cryptographic and trust assumptions, not a production remote service or proof of equality. Original AR-SIEVE timings are excluded; the reconstruction and negative benchmarks remain documented. Goldbach and O78.1 remain open.
+
+See [wire format](src/prmc/FORMAT.md), [native implementation and scope](docs/publication-stage062-native.md), [matched benchmark protocol](docs/publication-stage063-protocol.md) and [compact exchange](docs/publication-stage064compact.md). The canonical ledger has not yet incorporated the proposed publication deltas. Publication license and third-party notices must be approved before redistribution as a licensed software release.
+
 ## Current working paper (v1.3, 1 December 2026)
 
 **[The Sánchez Conjecture: Exact Reflected Sieving, Formal Verification and the Prime–Semiprime Balance](publications/2026-12-01-sanchez-v1.3/manuscript.md)**

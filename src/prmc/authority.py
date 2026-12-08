@@ -21,15 +21,28 @@ __all__ = ["AuthorityError", "AuthorityResult", "Outcome", "Profile", "PRODUCTIO
 
 
 def _with_blob(blob, fn, command, profile):
-    blob = bytes(blob)
-    with tempfile.TemporaryDirectory(prefix="prmc-blob-") as d:
-        os.chmod(d, 0o700)
-        p = os.path.join(d, "blob.prmc")
-        fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o400)
-        with os.fdopen(fd, "wb") as f:
-            f.write(blob)
-        return fn(p, command, profile)
-
+    # Reject unsupported platforms before copying bytes or creating scratch files.
+    if not _g.local_platform_supported():
+        raise AuthorityError(AuthorityResult(Outcome.UNAVAILABLE, reason=_g.PLATFORM_DENIAL))
+    if not isinstance(blob, (bytes, bytearray, memoryview)):
+        raise AuthorityError(AuthorityResult(Outcome.UNAVAILABLE, reason="expected bytes-like archive"))
+    try:
+        # nbytes is the buffer length, including non-byte element sizes. Do not
+        # invoke arbitrary __bytes__ methods or allocate from an integer argument.
+        with memoryview(blob) as view:
+            if view.nbytes > profile.max_file:
+                raise AuthorityError(AuthorityResult(Outcome.RESOURCE_LIMIT,
+                                                     reason="archive exceeds profile before copying"))
+            data = view.tobytes()
+        with tempfile.TemporaryDirectory(prefix="prmc-blob-") as d:
+            os.chmod(d, 0o700)
+            p = os.path.join(d, "blob.prmc")
+            fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o400)
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
+            return fn(p, command, profile)
+    except (OSError, ValueError, BufferError) as e:
+        raise AuthorityError(AuthorityResult(Outcome.UNAVAILABLE, reason=str(e))) from e
 
 def decode_authorized(blob, command, profile=PRODUCTION):
     """Return Lean's decoded (N, values) for in-memory bytes, or raise AuthorityError."""
