@@ -1,0 +1,68 @@
+name: Stage 06.4quater Darwin controlled replay and limit audit
+on:
+  push:
+    branches: [verification/publication-stage06-4-darwin-controlled-replay]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac-limits:
+    runs-on: macos-15-intel
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          python3 experiments/publication-stage064ter/test_mac_group.py stage064q-mac-limits
+          test -s stage064q-mac-limits/mac_group.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064q-mac-limits
+          path: stage064q-mac-limits/
+  mac-real:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - run: |
+          set -euxo pipefail
+          export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin:$PATH"
+          lean --version
+          lake --version
+          brew install boost openssl@3 zstd
+          cmake -S experiments/publication-stage064 -B buildmac -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix boost);$(brew --prefix openssl@3);$(brew --prefix zstd)"
+          cmake --build buildmac --config Release
+          cc -O2 -Wall -Wextra -Werror -I"$(brew --prefix openssl@3)/include" -I"$(brew --prefix zstd)/include" formalization/prime_authority_helper.c -L"$(brew --prefix openssl@3)/lib" -L"$(brew --prefix zstd)/lib" -lcrypto -lzstd -o buildmac/prmc-helper
+          mkdir -p stage064q-mac-real
+          cd .ci-mathlib
+          lake env python3 "$GITHUB_WORKSPACE/experiments/publication-stage064ter/replay_mac_authority.py" "$GITHUB_WORKSPACE/stage064q-mac-real" "$GITHUB_WORKSPACE/buildmac"
+          test -s "$GITHUB_WORKSPACE/stage064q-mac-real/mac_authority.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064q-mac-authority
+          path: |
+            stage064q-mac-real/*.log
+            stage064q-mac-real/*.json
+            stage064q-mac-real/*.stderr
+          retention-days: 30
