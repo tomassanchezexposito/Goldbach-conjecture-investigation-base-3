@@ -17,6 +17,7 @@ for m in mods:
     args=[str(lean),"--root="+str(src),"-DwarningAsError=true","-o",str(compiled/(m+".olean")),str(src/(m+".lean"))]
     r=subprocess.run(args,env=env,capture_output=True,timeout=240)
     (out/(m+".log")).write_bytes(r.stdout+r.stderr);assert r.returncode==0,(m,r.stdout[-2000:],r.stderr[-2000:])
+    print("compiled",m,flush=True)
 r=subprocess.run([sys.executable,str(root/"tools/audit_axioms_061c.py"),str(src),str(out)],capture_output=True,check=True,env=env)
 (out/"audit.log").write_bytes(r.stdout);assert b"TOTAL: 129" in r.stdout
 def bounded(cmd,cwd,cap,wall=180000,mem=8192):
@@ -76,11 +77,11 @@ with tempfile.TemporaryDirectory(prefix="prmc-win-test-") as tmp:
     d.unlink();assert subprocess.run([str(helper),"zstd","32",str(s),str(d)],timeout=10).returncode==3 and not d.exists()
     def gate(label,N,want):
         t0=time.monotonic()
-        rc,raw,err=bounded([lean,"--root="+str(src),"--run",src/"PrimeAuthorityIO.lean",helper,p],work,96+79*len(want))
+        rc,raw,err=bounded([lean,"--root="+str(src),"--run",src/"PrimeAuthorityIO.lean",helper,p],work,96+80*len(want))
         (out/(label+".lean.stderr")).write_bytes(err)
         assert rc==0,(label,rc,err[-2000:])
         n,xs,canonical_out=parse(raw);assert n==N and xs==want
-        rc,raw2,err2=bounded([native,"decode",p],work,96+79*len(want));assert rc==0,(label,rc,err2[-2000:])
+        rc,raw2,err2=bounded([native,"decode",p],work,96+80*len(want));assert rc==0,(label,rc,err2[-2000:])
         n2,xs2,canonical2=parse(raw2);assert n2==n and xs2==xs and canonical_out==canonical2
         results.append(dict(case=label,members=len(xs),N=N,sha256=hashlib.sha256(p.read_bytes()).hexdigest(),output_sha256=hashlib.sha256(canonical_out).hexdigest(),wall_seconds=time.monotonic()-t0))
         print(json.dumps(results[-1]),flush=True)
