@@ -1,0 +1,92 @@
+name: Stage 06.4 compact Linux attestation
+on:
+  push:
+    branches: [verification/publication-stage06-4-compact-attestation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - run: |
+          set -euxo pipefail
+          git diff --exit-code dd0babe99c25f39d2d03c88608fd8f9f73259468 HEAD -- formalization
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev libssl-dev libzstd-dev python3-cryptography
+          bash tools/replay_compact_064.sh "$GITHUB_WORKSPACE/.ci-mathlib" "$GITHUB_WORKSPACE/stage064signed"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage064compact-transcripts
+          path: stage064signed/
+          if-no-files-found: error
+  client:
+    needs: backend
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stage064compact-transcripts
+          path: incoming
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev libssl-dev libzstd-dev
+          cmake -S experiments/publication-stage064 -B build -DCMAKE_BUILD_TYPE=Release
+      - name: macOS dependencies
+        if: runner.os == 'macOS'
+        run: |
+          brew install boost openssl@3 zstd
+          cmake -S experiments/publication-stage064 -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix boost);$(brew --prefix openssl@3);$(brew --prefix zstd)"
+      - name: Windows dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          vcpkg install boost-multiprecision openssl zstd --triplet x64-windows-static
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S experiments/publication-stage064 -B build "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - shell: bash
+        run: |
+          set -euxo pipefail
+          python -m pip install cryptography==46.0.5
+          cmake --build build --config Release
+          exe=build/prmc-native
+          if [ "$RUNNER_OS" = Windows ]; then exe=build/Release/prmc-native.exe; fi
+          export PYTHONPATH="$GITHUB_WORKSPACE/src/prmc"
+          python experiments/publication-stage064compact/verify_client.py incoming/transcripts stage064client "$exe"
+          test -s stage064client/client.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stage064compact-client-${{ matrix.os }}
+          path: stage064client/
+          if-no-files-found: error
