@@ -183,7 +183,7 @@ theorem payload_grammar_sound {expand frame h R es ps xs}
         | none => simp [decodePayloads,hb,hl] at hr
         | some last =>
           cases hd : decodePayloads expand h R es ps with
-          | none => simp [decodePayloads,hb,hl,hd] at hr
+          | none => simp [decodePayloads,hb,hd] at hr
           | some rest =>
             simp [decodePayloads,hb,hl,hd] at hr
             obtain ⟨hlen,⟨hspan,hfinal⟩,hv,he⟩ := hr
