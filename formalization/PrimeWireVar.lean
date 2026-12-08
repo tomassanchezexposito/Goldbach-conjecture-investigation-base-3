@@ -44,7 +44,7 @@ theorem sound {f xs n tail} (h : parse f xs = some (n,tail)) :
     | cons b bs =>
       by_cases hl : b < 128
       · have he : some (b,bs) = some (n,tail) := by
-          simpa only [parse, if_pos hl] using h
+          simpa [parse, hl] using h
         have hp := Option.some.inj he
         have hv : b = n := congrArg Prod.fst hp
         have ht : bs = tail := congrArg Prod.snd hp
@@ -58,7 +58,7 @@ theorem sound {f xs n tail} (h : parse f xs = some (n,tail)) :
             rcases pair with ⟨v,rest⟩
             by_cases hv : 0 < v
             · have he : some (b-128+128*v,rest) = some (n,tail) := by
-                simpa only [parse, if_neg hl, if_pos hu, hp, if_pos hv] using h
+                simpa [parse, hl, hu, hp, hv] using h
               have hh := Option.some.inj he
               have hn : b-128+128*v = n := congrArg Prod.fst hh
               have ht : rest = tail := congrArg Prod.snd hh
@@ -71,7 +71,7 @@ theorem sound {f xs n tail} (h : parse f xs = some (n,tail)) :
 theorem consumes {f xs n tail} (h : Wire f xs n tail) :
     tail.length < xs.length ∧ xs.length ≤ tail.length + f := by
   induction h with
-  | last _ => simp; omega
+  | last _ => simp
   | more _ _ _ _ ih => simp only [List.length_cons]; omega
 
 def bounded (limit : ℕ) (xs : List ℕ) : Option (ℕ × List ℕ) :=
@@ -88,7 +88,7 @@ theorem bounded_sound {limit xs n tail}
     rcases p with ⟨v,rest⟩
     by_cases hv : v ≤ limit
     · have he : some (v,rest) = some (n,tail) := by
-        simpa only [bounded, hp, if_pos hv] using h
+        simpa [bounded, hp, hv] using h
       have hh := Option.some.inj he
       have hn : v = n := congrArg Prod.fst hh
       have ht : rest = tail := congrArg Prod.snd hh
