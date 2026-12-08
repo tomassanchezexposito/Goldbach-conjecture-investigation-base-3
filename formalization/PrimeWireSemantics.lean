@@ -41,6 +41,19 @@ def bitmapOffsets (xs : List ℕ) : List ℕ :=
   (List.range (8*xs.length)).filter
     (fun o => ((xs[o/8]?.getD 0)/2^(o%8))%2 == 1)
 
+/-- Performance refinement (06.1c): the specification `bitmapOffsets` indexes a `List`
+(quadratic in the bitmap length). This implementation indexes an `Array`; the `csimp`
+theorem proves the two functions equal, so compiled code uses this one with no change
+in meaning. -/
+def bitmapOffsetsFast (xs : List ℕ) : List ℕ :=
+  let a := xs.toArray
+  (List.range (8*xs.length)).filter
+    (fun o => ((a[o/8]?.getD 0)/2^(o%8))%2 == 1)
+
+@[csimp] theorem bitmapOffsets_eq_fast : @bitmapOffsets = @bitmapOffsetsFast := by
+  funext xs
+  simp [bitmapOffsets, bitmapOffsetsFast]
+
 theorem bitmap_membership (xs : List ℕ) (o : ℕ) :
     o ∈ bitmapOffsets xs ↔ o < 8*xs.length ∧ ((xs[o/8]?.getD 0)/2^(o%8))%2 = 1 := by
   simp [bitmapOffsets]
@@ -172,6 +185,7 @@ theorem decoded_coordinate_injective (w : PrimeCodecCore.Wheel) {u v : ℕ}
 theorem fixed_sum_member {N p : ℕ} (h : 2*p < N) :
     p < N-p ∧ p+(N-p)=N := by omega
 
+#print axioms bitmapOffsets_eq_fast
 #print axioms gaps_order
 #print axioms raw_delta_sound
 #print axioms raw_delta_invariants

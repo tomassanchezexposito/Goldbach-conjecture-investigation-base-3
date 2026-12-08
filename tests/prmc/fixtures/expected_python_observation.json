@@ -1,0 +1,28 @@
+[
+  {
+    "file": "pairs_N835396.prmc",
+    "sha256": "d12a5b65888c18e35f3551f0ff1a6281e12d5cb88588abc5582a221e335a84f9",
+    "bytes": 1880,
+    "count": 3458,
+    "N": 835396,
+    "W": 30030,
+    "B": 65536,
+    "first": 5,
+    "last": 417623,
+    "sequence_sha256_decimal_lf": "cc4629bc7ea54eedb91d6969393a331b32df424ff55ded46340ca6ae87adbca3",
+    "python_verify_and_iterate_seconds": 0.006
+  },
+  {
+    "file": "primes_2m_W30030_B65536.prmc",
+    "sha256": "ed6ba886b903eea75ca59c5d58fd2f340240bd472b775fc83134c78923fb2d60",
+    "bytes": 716892,
+    "count": 2000000,
+    "N": null,
+    "W": 30030,
+    "B": 65536,
+    "first": 11,
+    "last": 32452919,
+    "sequence_sha256_decimal_lf": "5d523d0dbbe379fef24be1334384c22bb1c4f65e27a708500c5165e685915030",
+    "python_verify_and_iterate_seconds": 2.651
+  }
+]

@@ -102,9 +102,12 @@ def OutputValid (maxValue count : ℕ) (N : Option ℕ)
 instance (maxValue count : ℕ) (N : Option ℕ)
     (hash : Digest) (serialize : Option ℕ → List ℕ → Bytes)
     (expected : Bytes) (xs : List ℕ) :
-    Decidable (OutputValid maxValue count N hash serialize expected xs) := by
-  unfold OutputValid
-  infer_instance
+    Decidable (OutputValid maxValue count N hash serialize expected xs) :=
+  -- 06.1c performance refinement: strict order is decided by the linear `IsChain` check,
+  -- equivalent to `Pairwise (· < ·)` (transitive); the generic `Pairwise` decision is quadratic.
+  decidable_of_iff (xs.length = count ∧ xs.IsChain (· < ·) ∧
+      (∀ x ∈ xs, x ≤ maxValue ∧ ∀ n ∈ N, 2*x < n) ∧ hash (serialize N xs) = expected)
+    (by unfold OutputValid; rw [List.isChain_iff_pairwise])
 
 def checkOutput (maxValue count : ℕ) (N : Option ℕ)
     (hash : Digest) (serialize : Option ℕ → List ℕ → Bytes)
