@@ -1,0 +1,35 @@
+name: Stage 06.5 audit public API boundary
+on:
+  push:
+    branches: [verification/publication-stage06-5-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - shell: bash
+        run: |
+          set -euxo pipefail
+          python experiments/publication-stage065/test_api_boundary.py stage065
+          python experiments/publication-stage064ter/test_platform_policy.py | tee stage065/file_policy.json
+          cp src/prmc/authority.py stage065/
+          cp src/prmc/authority_guard.py stage065/
+          cp src/prmc/native_gate.py stage065/
+          cp experiments/publication-stage065/test_api_boundary.py stage065/
+          test -s stage065/api_boundary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage065-audit-${{ matrix.os }}
+          path: stage065/
