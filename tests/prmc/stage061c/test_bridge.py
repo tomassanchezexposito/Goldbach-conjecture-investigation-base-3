@@ -12,8 +12,7 @@ AUTH = json.loads(sys.argv[2])
 HELPER = os.path.abspath(sys.argv[3])
 MUT = int(sys.argv[4]) if len(sys.argv) > 4 else 64
 HERE = os.path.dirname(os.path.abspath(__file__))
-PROF = dataclasses.replace(g.DEVELOPMENT, wall_seconds=float(os.environ.get("PRMC_TEST_WALL", "600")),
-                           address_space=int(os.environ.get("PRMC_TEST_AS", str(8 << 30))))
+PROF = dataclasses.replace(g.DEVELOPMENT, wall_seconds=float(os.environ.get("PRMC_TEST_WALL", "600")))
 ENV = {k: os.environ[k] for k in ("LEAN_PATH", "LD_LIBRARY_PATH") if k in os.environ}
 A, I, R, U = g.Outcome.ACCEPTED, g.Outcome.INVALID, g.Outcome.RESOURCE_LIMIT, g.Outcome.UNAVAILABLE
 
@@ -79,7 +78,7 @@ def main():
             hp = helper or [HELPER]
             r = g.run_authority(p, [*AUTH, *hp], PROF, env=ENV)
             row = dict(case=name, expected=expect, outcome=r.outcome, seconds=r.wall_seconds,
-                       peak_tree_rss_kib=r.peak_tree_rss_kib, count=len(r.values), reason=r.reason[:160])
+                       peak_tree_rss_kib=r.peak_tree_rss_kib, peak_tree_anon_kib=r.peak_tree_anon_kib, count=len(r.values), reason=r.reason[:160])
             ok = r.outcome == expect
             if compare_python and blob is not None:
                 pv = python_view(blob)

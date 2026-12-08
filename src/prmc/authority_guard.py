@@ -41,7 +41,7 @@ class Profile:
     cpu_seconds: int         # RLIMIT_CPU per process
     wall_seconds: float      # aggregate, enforced by killing the process group
     max_temp_file: int       # RLIMIT_FSIZE per process (bytes)
-    max_tree_rss_kib: int = 8 << 20  # aggregate, SAMPLED every 50 ms over the process group
+    max_tree_rss_kib: int = 8 << 20  # aggregate ANONYMOUS RSS, sampled every 50 ms over the group
     max_open_files: int = 64
     max_stderr: int = 64 * 1024
 
@@ -51,12 +51,14 @@ class Profile:
 
 
 # Measured profiles: see 03_TESTS_AND_CI/PROFILE.md and 04_EVIDENCE (fixtures_lean.jsonl).
+# With the full `import Mathlib` the Lean interpreter maps ~5-6 GiB of .olean files; those
+# file-backed pages count in VmRSS but are shared/reclaimable, so the budget is on RssAnon.
 # RLIMIT_AS is only a coarse per-process ceiling: the Lean runtime reserves several GiB of
 # address space (memory-mapped .olean files, thread stacks) and fails below ~8 GiB.
 # The effective memory budget is the sampled aggregate RSS of the process group.
 PRODUCTION = Profile("production-linux-v1", max_file=16 << 20, max_members=4_000_000,
                      address_space=32 << 30, cpu_seconds=240, wall_seconds=300,
-                     max_temp_file=160 << 20, max_tree_rss_kib=8 << 20)
+                     max_temp_file=160 << 20, max_tree_rss_kib=4 << 20)
 DEVELOPMENT = dataclasses.replace(PRODUCTION, name="development-linux-v1", max_members=10_000_000,
                                   cpu_seconds=1200, wall_seconds=1800, max_tree_rss_kib=16 << 20)
 
@@ -78,7 +80,8 @@ class AuthorityResult:
     output_sha256: str = ""          # SHA-256 of decimal ASCII + LF per value, no mode line
     stdout_sha256: str = ""          # SHA-256 of the exact authority stdout (mode line included)
     wall_seconds: float = 0.0
-    peak_tree_rss_kib: int = 0
+    peak_tree_rss_kib: int = 0       # sampled aggregate total RSS (includes mapped files)
+    peak_tree_anon_kib: int = 0      # sampled aggregate anonymous RSS (the budgeted quantity)
     max_child_rss_kib: int = 0
     exit_status: Optional[int] = None
 
@@ -180,8 +183,11 @@ def _limits(profile: Profile):
     return apply
 
 
-def _group_rss_kib(pgid: int) -> int:
-    total = 0
+def _group_rss_kib(pgid: int) -> Tuple[int, int]:
+    """(anonymous RSS, total RSS) summed over the process group, in KiB. File-backed pages
+    (e.g. memory-mapped Mathlib .olean files, shared and reclaimable) are reported in the
+    total but are not charged to the budget."""
+    anon = total = 0
     for pid in os.listdir("/proc"):
         if not pid.isdigit():
             continue
@@ -194,9 +200,11 @@ def _group_rss_kib(pgid: int) -> int:
                 for line in f:
                     if line.startswith(b"VmRSS:"):
                         total += int(line.split()[1])
+                    elif line.startswith(b"RssAnon:"):
+                        anon += int(line.split()[1])
         except (OSError, IndexError, ValueError):
             continue
-    return total
+    return anon, total
 
 
 def _group_alive(pgid: int) -> bool:
@@ -244,7 +252,7 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
         caps = {"out": profile.max_stdout(), "err": profile.max_stderr}
         bufs = {"out": out, "err": err}
         violation = None
-        peak = 0
+        peak = peak_anon = 0
         deadline = t0 + profile.wall_seconds
         last_sample = 0.0
         exited_at = None
@@ -262,10 +270,11 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
                 violation_kind = Outcome.UNAVAILABLE
                 break
             if now - last_sample > 0.05:
-                peak = max(peak, _group_rss_kib(pgid))
+                a, t = _group_rss_kib(pgid)
+                peak, peak_anon = max(peak, t), max(peak_anon, a)
                 last_sample = now
-                if peak > profile.max_tree_rss_kib:
-                    violation = "aggregate RSS budget exceeded (sampled)"
+                if peak_anon > profile.max_tree_rss_kib:
+                    violation = "aggregate anonymous RSS budget exceeded (sampled)"
                     break
             for key, _ in sel.select(timeout=min(0.05, max(0.0, deadline - now))):
                 chunk = os.read(key.fileobj.fileno(), 1 << 16)
@@ -305,6 +314,7 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
         wall = time.monotonic() - t0
         child_rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
         common = dict(input_sha256=digest_in, wall_seconds=round(wall, 3), peak_tree_rss_kib=peak,
+                      peak_tree_anon_kib=peak_anon,
                       max_child_rss_kib=child_rss, exit_status=status)
         if violation:
             return AuthorityResult(violation_kind, reason=violation, **common)

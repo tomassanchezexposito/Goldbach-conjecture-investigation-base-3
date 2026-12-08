@@ -40,7 +40,7 @@ def main():
         check("cpu_limit", "cpu", g.Outcome.RESOURCE_LIMIT)
         r = check("aggregate_rss_limit", "rss", g.Outcome.RESOURCE_LIMIT,
                   profile=dataclasses.replace(P, max_tree_rss_kib=200 << 10))
-        assert r.reason.startswith("aggregate RSS"), r.reason
+        assert r.reason.startswith("aggregate anonymous RSS"), r.reason
         check("memory_limit", "memory", g.Outcome.UNAVAILABLE)   # MemoryError -> exit 1, never Invalid
         r = check("temp_file_limit_enforced", "write_big_file", g.Outcome.UNAVAILABLE)
         assert "File too large" in r.reason  # RLIMIT_FSIZE enforced; Python sees EFBIG, never Invalid

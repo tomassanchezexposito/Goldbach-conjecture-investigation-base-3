@@ -19,6 +19,7 @@ with open(os.path.join(out, "fixtures_lean.jsonl"), "w") as log:
                    exit_status=r.exit_status, input_sha256=r.input_sha256, N=r.N, count=len(r.values),
                    output_sha256_decimal_lf=r.output_sha256, stdout_sha256=r.stdout_sha256,
                    wall_seconds=r.wall_seconds, peak_tree_rss_kib=r.peak_tree_rss_kib,
+                   peak_tree_anon_kib=r.peak_tree_anon_kib,
                    max_child_rss_kib=r.max_child_rss_kib)
         good = (r.accepted and r.input_sha256 == row["sha256"] and r.N == row["N"]
                 and len(r.values) == row["count"] and r.output_sha256 == row["sequence_sha256_decimal_lf"])
