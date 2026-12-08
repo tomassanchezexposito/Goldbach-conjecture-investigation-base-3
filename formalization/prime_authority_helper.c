@@ -1,36 +1,135 @@
-/* Trusted file-to-file external primitives, no PRMC parsing. */
+/* PRMC 06.1c trusted external primitives (SHA-256, one standard Zstd frame).
+ * No PRMC parsing. Linux/POSIX only.
+ *
+ * usage: prmc-helper MODE LIMIT SRC DST
+ *   MODE  = sha | zstd
+ *   LIMIT = decimal, no sign, <= 1 GiB (sha requires exactly 32)
+ *   SRC   = regular file, read through O_NOFOLLOW, size <= 1 GiB
+ *   DST   = must NOT exist; created with O_CREAT|O_EXCL|O_NOFOLLOW, mode 0600
+ *
+ * Exit status contract (classified by the Lean shell, see PrimeIORefinement.Resp):
+ *   0  success: DST holds exactly the answer to this request
+ *   3  INVALID: the request bytes are rejected by the format contract
+ *      (not a single standard frame, bad magic, trailing data, unknown or
+ *       oversized content size, dictionary required, corrupt data)
+ *   4  PROFILE: the frame is well formed but exceeds the deployment window profile
+ *   2  ENVIRONMENT: usage, I/O, allocation, or any other operational failure
+ * Any other status, a signal, or a timeout is treated as ENVIRONMENT by the caller.
+ * On any non-zero status DST is removed (best effort) so no residual data survives.
+ */
 #include <openssl/sha.h>
 #include <zstd.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <stdint.h>
-#include <errno.h>
-int main(int argc,char **argv){
-  if(argc!=5)return 2;
-  char *end=NULL;errno=0;unsigned long long limit=strtoull(argv[2],&end,10);
-  if(errno||!end||*end||limit>1073741824ULL)return 2;
-  FILE *in=fopen(argv[3],"rb");if(!in)return 2;
-  if(fseek(in,0,SEEK_END)){fclose(in);return 2;}
-  long len=ftell(in);if(len<0||len>1073741824L||fseek(in,0,SEEK_SET)){fclose(in);return 2;}
-  size_t n=(size_t)len;unsigned char *src=malloc(n?n:1);
-  if(!src){fclose(in);return 2;}
-  if(fread(src,1,n,in)!=n){free(src);fclose(in);return 2;}fclose(in);
-  unsigned char digest[32],*out=NULL;size_t outlen=0;int allocated=0;
-  if(!strcmp(argv[1],"sha")){
-    if(limit!=32||!SHA256(src,n,digest)){free(src);return 2;}
-    out=digest;outlen=32;
-  }else if(!strcmp(argv[1],"zstd")){
-    if(n<4||memcmp(src,"\x28\xb5\x2f\xfd",4)!=0){free(src);return 2;}
-    unsigned long long size=ZSTD_getFrameContentSize(src,n);
-    size_t frame=ZSTD_findFrameCompressedSize(src,n);
-    if(size>limit||ZSTD_isError(frame)||frame!=n){free(src);return 2;}
-    outlen=(size_t)size;out=malloc(outlen?outlen:1);allocated=1;
-    if(!out){free(src);return 2;}
-    size_t got=ZSTD_decompress(out,outlen,src,n);
-    if(ZSTD_isError(got)||got!=outlen){free(out);free(src);return 2;}
-  }else{free(src);return 2;}
-  FILE *f=fopen(argv[4],"wb");int ok=0;
-  if(f){ok=fwrite(out,1,outlen,f)==outlen;if(fclose(f))ok=0;}
-  if(allocated)free(out);free(src);return ok?0:2;
+#include <sys/stat.h>
+#include <unistd.h>
+
+#define MAX_IO (1ULL << 30)
+#ifndef PRMC_MAX_WINDOW
+#define PRMC_MAX_WINDOW (8ULL << 20)
+#endif
+enum { OK = 0, ENV = 2, INVALID = 3, PROFILE = 4 };
+
+static const char *g_dst = NULL;
+static int fail(int code) { if (g_dst) unlink(g_dst); return code; }
+
+static int parse_limit(const char *s, unsigned long long *out) {
+  if (!*s || strlen(s) > 10) return 0;
+  unsigned long long v = 0;
+  for (const char *p = s; *p; ++p) {
+    if (*p < '0' || *p > '9') return 0;
+    v = v * 10 + (unsigned)(*p - '0');
+  }
+  if (s[0] == '0' && s[1]) return 0; /* canonical decimal only */
+  if (v > MAX_IO) return 0;
+  *out = v;
+  return 1;
+}
+
+static int read_regular(const char *path, unsigned char **buf, size_t *len) {
+  /* O_NONBLOCK: opening a FIFO or device must not block before the type check. */
+  int fd = open(path, O_RDONLY | O_NOFOLLOW | O_CLOEXEC | O_NONBLOCK);
+  if (fd < 0) return 0;
+  struct stat st;
+  if (fstat(fd, &st) || !S_ISREG(st.st_mode) || st.st_size < 0 ||
+      (unsigned long long)st.st_size > MAX_IO) { close(fd); return 0; }
+  int fl = fcntl(fd, F_GETFL);
+  if (fl < 0 || fcntl(fd, F_SETFL, fl & ~O_NONBLOCK) < 0) { close(fd); return 0; }
+  size_t n = (size_t)st.st_size;
+  unsigned char *b = malloc(n ? n : 1);
+  if (!b) { close(fd); return 0; }
+  size_t got = 0;
+  while (got < n) {
+    ssize_t r = read(fd, b + got, n - got);
+    if (r < 0 && errno == EINTR) continue;
+    if (r <= 0) { free(b); close(fd); return 0; }
+    got += (size_t)r;
+  }
+  unsigned char extra;
+  ssize_t r = read(fd, &extra, 1); /* file must not have grown */
+  close(fd);
+  if (r != 0) { free(b); return 0; }
+  *buf = b; *len = n;
+  return 1;
+}
+
+/* RFC 8878 3.1.1.1: window size of a non-single-segment frame. */
+static int window_ok(const unsigned char *src, size_t n) {
+  if (n < 6) return 0;
+  unsigned char fhd = src[4];
+  if (fhd & 0x20) return 1; /* single segment: window = content size, bounded by LIMIT */
+  unsigned char wd = src[5];
+  unsigned long long base = 1ULL << (10 + (wd >> 3));
+  unsigned long long window = base + (base / 8) * (wd & 7);
+  return window <= PRMC_MAX_WINDOW;
+}
+
+int main(int argc, char **argv) {
+  if (argc != 5) return ENV;
+  unsigned long long limit;
+  if (!parse_limit(argv[2], &limit)) return ENV;
+  int sha = !strcmp(argv[1], "sha"), zst = !strcmp(argv[1], "zstd");
+  if (!sha && !zst) return ENV;
+  if (sha && limit != 32) return ENV;
+  unsigned char *src = NULL; size_t n = 0;
+  if (!read_regular(argv[3], &src, &n)) return ENV;
+  unsigned char digest[32], *out = NULL; size_t outlen = 0; int allocated = 0;
+  if (sha) {
+    if (!SHA256(src, n, digest)) { free(src); return ENV; }
+    out = digest; outlen = 32;
+  } else {
+    if (n < 4 || memcmp(src, "\x28\xb5\x2f\xfd", 4) != 0) { free(src); return INVALID; }
+    size_t frame = ZSTD_findFrameCompressedSize(src, n);
+    if (ZSTD_isError(frame) || frame != n) { free(src); return INVALID; }   /* trailing/concatenated */
+    unsigned long long size = ZSTD_getFrameContentSize(src, n);
+    if (size == ZSTD_CONTENTSIZE_UNKNOWN || size == ZSTD_CONTENTSIZE_ERROR || size > limit) {
+      free(src); return INVALID;
+    }
+    if (ZSTD_getDictID_fromFrame(src, n) != 0) { free(src); return INVALID; }
+    if (!window_ok(src, n)) { free(src); return PROFILE; }
+    outlen = (size_t)size;
+    out = malloc(outlen ? outlen : 1); allocated = 1;
+    if (!out) { free(src); return ENV; }
+    size_t got = ZSTD_decompress(out, outlen, src, n);
+    if (ZSTD_isError(got) || got != outlen) { free(out); free(src); return INVALID; }
+  }
+  free(src);
+  g_dst = argv[4];
+  int fd = open(argv[4], O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
+  if (fd < 0) { g_dst = NULL; if (allocated) free(out); return ENV; }
+  size_t put = 0; int ok = 1;
+  while (put < outlen) {
+    ssize_t w = write(fd, out + put, outlen - put);
+    if (w < 0 && errno == EINTR) continue;
+    if (w <= 0) { ok = 0; break; }
+    put += (size_t)w;
+  }
+  if (fsync(fd)) ok = 0;
+  if (close(fd)) ok = 0;
+  if (allocated) free(out);
+  return ok ? OK : fail(ENV);
 }

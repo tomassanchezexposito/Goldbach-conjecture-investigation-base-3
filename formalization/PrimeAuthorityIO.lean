@@ -1,64 +1,97 @@
-import PrimeAuthority
-open PrimeAuthority PrimeArchiveRefinement PrimeWireContracts
+import PrimeIORefinement
+open PrimeAuthority PrimeArchiveRefinement PrimeWireContracts PrimeIORefinement
 
-/-! No foreign symbols in the Lean interpreter. The helper is an explicit
-trusted oracle for SHA-256 and one-frame Zstd, not for PRMC parsing. -/
+/-! IO shell for the PRMC authority (06.1c).
+
+The decision logic is `PrimeIORefinement.run`, a pure request/response machine whose
+refinement to `decodeFile spec ideal` (and thus to `FileGrammar`) is proved in
+`PrimeIORefinement`. This file only *interprets* that machine:
+* `perform` executes one request with the pinned helper and classifies the result as a
+  `Resp` (exit 0 → ok, 3 → invalid, 4 → profile, anything else/exception → fail);
+* `drive` feeds each response to the continuation, one fresh request at a time.
+
+Trust frontier (assumed, not proved): the Lean compiler/runtime and `IO` primitives,
+the OS, the helper binary and libcrypto/libzstd. In particular it is ASSUMED that `drive`
+faithfully transcribes the execution model `Reach`, and that the helper honours
+`Contract` whenever it exits with status 0 or 3. Exit status 3 is the only status that may
+lead to `invalidFile` through an external answer.
+
+Exit status: 0 accepted, 2 invalid file, 3 resource/profile limit, 4 unavailable. -/
+
 def toBytes (b : ByteArray) : Bytes := b.data.toList.map UInt8.toNat
 def fromBytes (b : Bytes) : ByteArray := ⟨(b.map UInt8.ofNat).toArray⟩
 
-def externalBytes (helper : String) (dir : System.FilePath)
-    (mode : String) (limit : Nat) (bs : Bytes) : IO (Option Bytes) := do
-  let src := dir / "source.bin"
-  let dst := dir / "result.bin"
-  IO.FS.writeBinFile src (fromBytes bs)
-  let r ← IO.Process.output {cmd := helper, args := #[mode,toString limit,src.toString,dst.toString]}
-  if r.exitCode != 0 then return none
-  let result ← IO.FS.readBinFile dst
-  if result.size > limit then return none
-  if mode == "sha" && result.size != 32 then return none
-  return some (toBytes result)
+/-- Production profile (Linux v1). See 03_TESTS_AND_CI/PROFILE.md for the measurements. -/
+def production : Profile :=
+  { maxFile := 16 * 1024 * 1024, maxMembers := 4000000,
+    maxDirectory := 100000, maxRawWork := 128 * 1024 * 1024 }
 
-structure Expanded where
-  limit : Nat
-  payload : Bytes
-  raw : Bytes
+def perform (helper : String) (dir : System.FilePath) (n : Nat) (r : Req) : IO Resp := do
+  let (mode, limit, bs) : String × Nat × Bytes := match r with
+    | .sha b => ("sha", 32, b)
+    | .zstd l b => ("zstd", l, b)
+  let src := dir / s!"req{n}.in"
+  let dst := dir / s!"req{n}.out"
+  try
+    IO.FS.writeBinFile src (fromBytes bs)
+    let child ← IO.Process.spawn
+      { cmd := helper, args := #[mode, toString limit, src.toString, dst.toString],
+        stdin := .null, stdout := .null, stderr := .null }
+    let code ← child.wait
+    IO.FS.removeFile src
+    match code with
+    | 0 =>
+      let md ← dst.metadata
+      if md.type != .file || md.byteSize.toNat > limit then
+        (try IO.FS.removeFile dst catch _ => pure ())
+        return .fail
+      let out ← IO.FS.readBinFile dst
+      IO.FS.removeFile dst
+      if out.size > limit then return .fail
+      if mode == "sha" && out.size != 32 then return .fail
+      return .ok (toBytes out)
+    | 3 => return .invalid
+    | 4 => return .profile
+    | _ => return .fail
+  catch _ => return .fail
 
-def lookupExpansion (records : List Expanded) (limit : Nat) (bs : Bytes) : Option Bytes :=
-  (records.find? (fun r => r.limit == limit && r.payload == bs)).map Expanded.raw
+partial def drive (helper : String) (dir : System.FilePath) (n : Nat) : Step → IO Verdict
+  | .done v => pure v
+  | .ask r k => do
+    let resp ← perform helper dir n r
+    drive helper dir (n + 1) (k resp)
 
-def runAuthority (helper : String) (bytes : Bytes) : IO (Option (Option Nat × List Nat)) :=
-  IO.FS.withTempDir fun dir => do
-    if bytes.length < 70 || bytes.length > maxFile then return none
-    let body := bytes.take (bytes.length-32)
-    let some outer ← externalBytes helper dir "sha" 32 body | return none
-    let some e := parseEnvelope (fun b => if b == body then outer else []) bytes | return none
-    let mut records : List Expanded := []
-    for (entry,payload) in e.entries.zip e.payloads do
-      if entry.mode % 2 == 1 then
-        let lim := if entry.mode < 2 then (e.h.B+7)/8 else 3*entry.count
-        let some raw ← externalBytes helper dir "zstd" lim payload | return none
-        records := ⟨lim,payload,raw⟩ :: records
-    let expand := lookupExpansion records
-    let some xs := candidate expand e | return none
-    let canon := canonicalBytes e.h.N xs
-    let some inner ← externalBytes helper dir "sha" 32 canon | return none
-    if body == canon && outer != inner then return none
-    let hash : Digest := fun b => if b == body then outer else if b == canon then inner else []
-    -- The final decision and output are produced by the actual proved Lean function.
-    return decodeFile hash expand bytes
+def authorize (helper input : String) : IO Verdict := do
+  let path := System.FilePath.mk input
+  let md ← path.metadata
+  if md.type != .file then return .unavailable
+  -- profile check BEFORE reading the file
+  if md.byteSize.toNat > production.maxFile then return .resourceLimit
+  let b ← IO.FS.readBinFile path
+  if b.size > production.maxFile then return .resourceLimit
+  if b.size != md.byteSize.toNat then return .unavailable
+  IO.FS.withTempDir fun dir => drive helper dir 0 (run production (toBytes b))
+
+def emit (N : Option Nat) (xs : List Nat) : IO Unit := do
+  let out ← IO.getStdout
+  out.putStr (match N with | none => "set\n" | some n => "pair " ++ toString n ++ "\n")
+  let rec go : List Nat → String → Nat → IO Unit
+    | [], acc, _ => out.putStr acc
+    | x :: rest, acc, k =>
+      if k ≥ 4096 then do out.putStr acc; go rest (toString x ++ "\n") 1
+      else go rest (acc ++ toString x ++ "\n") (k + 1)
+  go xs "" 0
+  out.flush
 
 def main (args : List String) : IO UInt32 := do
   match args with
-  | [helper,input] =>
-    try
-      let b ← IO.FS.readBinFile input
-      match ← runAuthority helper (toBytes b) with
-      | none => IO.eprintln "REJECT"; return 2
-      | some (N,xs) =>
-        IO.println (match N with | none => "set" | some n => "pair " ++ toString n)
-        for x in xs do IO.println x
-        return 0
-    catch _ =>
-      IO.eprintln "REJECT: authority I/O error"
-      return 2
-  | _ => IO.eprintln "usage: lean --run PrimeAuthorityIO.lean HELPER FILE"; return 2
+  | [helper, input] =>
+    let v ← try authorize helper input catch _ => pure Verdict.unavailable
+    match v with
+    | .accepted N xs =>
+      try emit N xs; return 0
+      catch _ => IO.eprintln "UNAVAILABLE: output error"; return 4
+    | .invalidFile => IO.eprintln "REJECT: invalid PRMC file"; return 2
+    | .resourceLimit => IO.eprintln "REJECT: resource/profile limit (validity not decided)"; return 3
+    | .unavailable => IO.eprintln "UNAVAILABLE: external failure (validity not decided)"; return 4
+  | _ => IO.eprintln "usage: prmc-authority HELPER FILE"; return 4
