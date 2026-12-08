@@ -35,6 +35,13 @@ def main():
         check("stderr_flood", "flood_stderr", g.Outcome.RESOURCE_LIMIT)
         r = check("timeout", "sleep", g.Outcome.RESOURCE_LIMIT)
         assert r.reason.startswith("wall-clock")
+        for i in range(3):
+            r = check(f"closed_pipes_deadline_{i}", "closed_pipes_sleep", g.Outcome.RESOURCE_LIMIT,
+                  profile=dataclasses.replace(P, wall_seconds=0.6))
+            assert r.reason.startswith("wall-clock")
+        r = check("member_limit", "accept", g.Outcome.RESOURCE_LIMIT,
+              profile=dataclasses.replace(P, max_members=2))
+        assert r.reason == "member budget exceeded"
         check("timeout_with_grandchild", "grandchild_sleep", g.Outcome.RESOURCE_LIMIT)
         r = check("orphan_grandchild_rejected_and_killed", "orphan_grandchild", g.Outcome.UNAVAILABLE)
         check("cpu_limit", "cpu", g.Outcome.RESOURCE_LIMIT)
@@ -73,6 +80,21 @@ def main():
                 raise AssertionError("authority bypass " + m)
         assert g.decode_checked_file(good, [*FAKE, "accept"], P) == (None, (3, 5, 7))
         res["checked_api_agreement"] = "Accepted"
+        # Simulate replacement of the original path after Lean has accepted.
+        # Cross-check must use the private snapshot, not reopen a new FIFO.
+        original_run = g.run_authority
+        def swap_after_authority(path, command, profile):
+            assert path != good
+            result = original_run(path, command, profile)
+            os.unlink(good); os.mkfifo(good)
+            return result
+        g.run_authority = swap_after_authority
+        try:
+            assert g.decode_checked_file(good, [*FAKE, "accept"], P) == (None, (3, 5, 7))
+        finally:
+            g.run_authority = original_run
+            os.unlink(good)
+        res["snapshot_survives_path_replacement"] = "Accepted immutable snapshot"
         # no process from the test survives
         time.sleep(0.2)
         def survivors():
