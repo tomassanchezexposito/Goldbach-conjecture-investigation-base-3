@@ -146,7 +146,7 @@ theorem file_sound {hash expand bytes N xs}
   | none => simp [decodeFile,he] at h
   | some e =>
     have hf : finish hash expand e = some (N,xs) := by simpa [decodeFile,he] using h
-    exact ⟨e,he,finish_sound hf⟩
+    exact ⟨e,rfl,finish_sound hf⟩
 
 theorem file_complete {hash expand bytes e xs}
     (he : parseEnvelope hash bytes = some e)
