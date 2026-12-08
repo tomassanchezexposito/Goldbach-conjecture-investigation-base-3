@@ -14,7 +14,8 @@ L rss(const std::string& field){
     while(std::getline(f,line))if(line.starts_with(field+":")){std::istringstream s(line.substr(field.size()+1));L n;s>>n;return n;}
     throw std::runtime_error("RSS unavailable");
 }
-L hwm(){struct rusage r{};if(getrusage(RUSAGE_SELF,&r))throw std::runtime_error("rusage");return r.ru_maxrss;}
+// VmHWM describes this post-exec address space; ru_maxrss may inherit the fork parent high water.
+L hwm(){return rss("VmHWM");}
 void put64(Bytes& b,L n){for(int i=0;i<8;i++){b.push_back(Byte(n&255));n>>=8;}}
 L get64(Cursor& c){L v=0;for(int i=0;i<8;i++)v|=L(c.byte())<<(8*i);return v;}
 std::vector<U> load_u32(const char* p){
@@ -100,9 +101,21 @@ void measure(C contains,R rank,T select,Scan scan,const std::vector<Query>& qs,L
     std::cout<<bytes<<","<<open_ms<<","<<before<<","<<resident<<","<<rss("VmRSS")<<","<<hwm()<<","<<scan_ms<<","<<checksum;
     for(int i=0;i<4;i++){req(counts[i]>0,"query group");std::cout<<","<<times[i]/counts[i];}std::cout<<"\n";
 }
+// Untimed independent, byte-for-byte comparison of every decoded value.
+// No source array is retained during the timed open, query or scan.
+template<class Scan> void exact_scan(const char* path,Scan scan){
+    std::ifstream f(path,std::ios::binary);req(bool(f),"open exact oracle");
+    scan([&](L x){
+        std::array<Byte,4> v{};f.read(reinterpret_cast<char*>(v.data()),4);
+        req(bool(f),"exact oracle truncated");
+        U n=U(v[0])|(U(v[1])<<8)|(U(v[2])<<16)|(U(v[3])<<24);
+        req(x==n,"exact sequence mismatch");
+    });
+    req(f.peek()==EOF&&f.eof(),"exact oracle extra values");
+}
 int main(int argc,char** argv){
     try{
-        req(argc==8,"build/access METHOD W N INPUT OUTPUT_OR_QUERIES CACHE");
+        req(argc==8||argc==9,"build/access METHOD W N INPUT OUTPUT_OR_QUERIES CACHE [ORIGINAL]");
         std::string phase=argv[1],method=argv[2];U W=std::stoul(argv[3]);std::optional<Int>N;if(std::string(argv[4])!="-")N=decimal(argv[4]);
         bool native=method=="prmc",roaring=method=="roaring";req(native||roaring||method=="ef","method");
         if(phase=="build"){
@@ -111,11 +124,13 @@ int main(int argc,char** argv){
             else b=Baseline::build(xs,roaring,W,N);
             double ms=elapsed(t);write_file(argv[6],b);std::cout<<b.size()<<","<<ms<<","<<before<<","<<rss("VmRSS")<<","<<hwm()<<"\n";
         }else{
-            req(phase=="access","phase");auto qs=queries(argv[6]);L before=rss("VmRSS");auto t=Clock::now();auto b=read_file(argv[5]);L bytes=b.size();
+            req(phase=="access"&&argc==9,"phase/oracle");auto qs=queries(argv[6]);L before=rss("VmRSS");auto t=Clock::now();auto b=read_file(argv[5]);L bytes=b.size();
             if(native){int cache=std::stoi(argv[7]);Archive a(b,cache<0,cache<0?1:cache);double ms=elapsed(t);L resident=rss("VmRSS");
-                measure([&](L x){return a.contains(Int(x));},[&](L x){return a.rank(Int(x));},[&](L k){return a.select(k).convert_to<L>();},[&](auto f){a.each([&](const Int& x){f(x.convert_to<L>());});},qs,a.count,ms,resident,before,bytes);}
+                measure([&](L x){return a.contains(Int(x));},[&](L x){return a.rank(Int(x));},[&](L k){return a.select(k).convert_to<L>();},[&](auto f){a.each([&](const Int& x){f(x.convert_to<L>());});},qs,a.count,ms,resident,before,bytes);
+                exact_scan(argv[8],[&](auto f){a.each([&](const Int& x){f(x.convert_to<L>());});});}
             else{Baseline a(std::move(b),roaring,W,N);a.verify();double ms=elapsed(t);L resident=rss("VmRSS");
-                measure([&](L x){return a.contains(x);},[&](L x){return a.rank(x);},[&](L k){return a.select(k);},[&](auto f){a.each(f);},qs,a.count,ms,resident,before,bytes);}
+                measure([&](L x){return a.contains(x);},[&](L x){return a.rank(x);},[&](L k){return a.select(k);},[&](auto f){a.each(f);},qs,a.count,ms,resident,before,bytes);
+                exact_scan(argv[8],[&](auto f){a.each(f);});}
         }
     }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }

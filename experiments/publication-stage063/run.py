@@ -6,13 +6,13 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"src/prmc"))
 import prmc
 
-def rss():
+def rss(field='VmRSS'):
     for line in Path("/proc/self/status").read_text().splitlines():
-        if line.startswith("VmRSS:"):return int(line.split()[1])
+        if line.startswith(field+":"):return int(line.split()[1])
     raise RuntimeError("RSS")
-def hwm():return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+def hwm():return rss('VmHWM')
 def pyworker():
-    phase,method,W,N,inp,dst,cache=sys.argv[2:]
+    phase,method,W,N,inp,dst,cache,*oracle=sys.argv[2:]
     W=int(W);N=None if N=="-" else int(N)
     if phase=="build":
         raw=array.array("I");raw.frombytes(Path(inp).read_bytes());before=rss();t=time.perf_counter_ns()
@@ -31,7 +31,12 @@ def pyworker():
         t=time.perf_counter_ns();checksum=n=0
         for x in a.values():checksum=(checksum*1099511628211+x)&((1<<64)-1);n+=1
         scan=(time.perf_counter_ns()-t)/1e6;assert n==a.count
+        # Snapshot all timed memory metrics before the untimed exact comparison.
         print(len(b),ms,before,resident,rss(),hwm(),scan,checksum,*(ns[i]/counts[i] for i in range(4)),sep=",")
+        original=array.array("I");original.frombytes(Path(oracle[0]).read_bytes())
+        import itertools
+        missing=object()
+        assert all(x==y for x,y in itertools.zip_longest(a.values(),original,fillvalue=missing))
 def main():
     exe=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=True)
     data=out/"data";data.mkdir(exist_ok=True)
@@ -61,7 +66,7 @@ def main():
         meta.append(dict(dataset=name,count=len(xs),N=N,first=xs[0],last=xs[-1],sha256=hashlib.sha256(raw.read_bytes()).hexdigest(),query_sha256=hashlib.sha256(q.read_bytes()).hexdigest(),scan_checksum=checksum))
         for W in wheels:
             for method,cache in [("prmc",-1),("prmc",1),("prmc",32),("python",1),("roaring",0),("ef",0)]:
-                # The serialized file is identical for PRMC cache variants; build each only once per repetition.
+                # Rebuild even the identical PRMC cache variants in fresh processes.
                 for rep in range(3):jobs.append((name,W,N,method,cache,rep,raw,q,checksum))
     # Randomized across method/data/repetition, one child at a time.
     rng.shuffle(jobs)
@@ -70,12 +75,12 @@ def main():
         cmd=[sys.executable,__file__,"worker"] if method=="python" else [str(exe)]
         args=[method,str(W),"-" if N is None else str(N)]
         def run(phase,a,b):
-            r=subprocess.run(cmd+[phase]+args+[str(a),str(b),str(cache)],capture_output=True,text=True,timeout=180)
+            r=subprocess.run(cmd+[phase]+args+[str(a),str(b),str(cache)]+([str(raw)] if phase=="access" else []),capture_output=True,text=True,timeout=180)
             if r.returncode:raise RuntimeError((r.args,r.returncode,r.stdout[-500:],r.stderr[-2000:]))
             return r.stdout.strip().split(",")
         b=run("build",raw,path);a=run("access",path,q)
         assert int(a[0])==int(b[0])==path.stat().st_size and int(a[7])==checksum
-        row=dict(dataset=name,W=W,method=method,cache=cache,repeat=rep,bytes=int(b[0]),build_ms=float(b[1]),build_before_kib=int(b[2]),build_after_kib=int(b[3]),build_hwm_kib=int(b[4]),verified_open_ms=float(a[1]),before_kib=int(a[2]),open_rss_kib=int(a[3]),after_rss_kib=int(a[4]),access_hwm_kib=int(a[5]),scan_ms=float(a[6]),scan_checksum=int(a[7]),positive_ns=float(a[8]),negative_ns=float(a[9]),rank_ns=float(a[10]),select_ns=float(a[11]),queries=2048,archive_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        row=dict(dataset=name,W=W,method=method,cache=cache,repeat=rep,bytes=int(b[0]),build_ms=float(b[1]),build_before_kib=int(b[2]),build_after_kib=int(b[3]),build_hwm_kib=int(b[4]),verified_open_ms=float(a[1]),before_kib=int(a[2]),open_rss_kib=int(a[3]),after_rss_kib=int(a[4]),access_hwm_kib=int(a[5]),scan_ms=float(a[6]),scan_checksum=int(a[7]),positive_ns=float(a[8]),negative_ns=float(a[9]),rank_ns=float(a[10]),select_ns=float(a[11]),queries=2048,exact_sequence=True,archive_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
         rows.append(row);print(json.dumps(row),flush=True);path.unlink()
         (out/"raw.json").write_text(json.dumps(rows,indent=2)+"\n")
     groups={}

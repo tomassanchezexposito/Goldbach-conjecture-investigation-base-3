@@ -1,7 +1,7 @@
-name: Stage 06.3 matched native benchmarks
+name: Stage 06.3 corrected memory and exact replay
 on:
   push:
-    branches: [verification/publication-stage06-3-benchmarks]
+    branches: [verification/publication-stage06-3-memory]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
           g++ -std=c++20 -O3 -DNDEBUG experiments/publication-stage063/matched.cpp -lcrypto -lzstd -lroaring -lsdsl -ldivsufsort -ldivsufsort64 -o /tmp/prmc-matched
           python3 experiments/publication-stage063/run.py /tmp/prmc-matched stage063 | tee stage063/run.log
           sha256sum experiments/publication-stage063/{matched.cpp,run.py} src/prmc/native/prmc.cpp src/prmc/prmc.py > stage063/sources.sha256
+          mkdir -p stage063/source
+          cp experiments/publication-stage063/{matched.cpp,run.py,authority_worker.py,authority_driver.py} src/prmc/native/prmc.cpp src/prmc/prmc.py tools/replay_authority_bench_063.sh stage063/source/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
