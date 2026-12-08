@@ -48,14 +48,18 @@ python3 checks.py | tee "$OUT/hist_guard_checks.log"
 python3 stress_check.py | tee "$OUT/hist_stress_check.log"
 cd "$ROOT/tests/prmc/stage061c"
 python3 test_helper_contract.py "$BUILD/prmc-helper" | tee "$OUT/helper_contract.log"
-python3 test_guard.py "$ROOT/src/prmc" > "$OUT/guard_tests.json"
+python3 test_guard.py "$ROOT/src/prmc" > "$OUT/guard_tests.json" || { cat "$OUT/guard_tests.json"; exit 1; }
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print("guard tests", d["status"], len(d["checks"]))' "$OUT/guard_tests.json"
 # original 16 valid + 3 invalid + gate, on the real Lean entry point
 python3 "$ROOT/tests/prmc/authority_replay.py" "$src/PrimeAuthorityIO.lean" "$BUILD/prmc-helper" | tee "$OUT/replay.log"
 # both original fixtures, real Lean, production profile, then exact independent comparison
 python3 run_fixtures.py "$ROOT/src/prmc" "$ROOT/tests/prmc/fixtures" "$OUT/lean_fixtures" PRODUCTION "$AUTH" "$BUILD/prmc-helper"
 python3 "$ROOT/tools/check_historical.py" --lean-output-dir "$OUT/lean_fixtures" | tee "$OUT/fixtures_independent.log"
 grep -c '"lean_output_exact": "PASS"' "$OUT/fixtures_independent.log" | grep -qx 2
-python3 test_bridge.py "$ROOT/src/prmc" "$AUTH" "$BUILD/prmc-helper" "$MUTATIONS" > "$OUT/bridge_directed.json"
+summarize='import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({"status": d["status"], "seconds": d.get("seconds"), "failures": d["failures"], "cases": [(c["case"], c.get("outcome"), c.get("status")) for c in d["cases"]]}, indent=0))'
+python3 test_bridge.py "$ROOT/src/prmc" "$AUTH" "$BUILD/prmc-helper" "$MUTATIONS" > "$OUT/bridge_directed.json" \
+  || { python3 -c "$summarize" "$OUT/bridge_directed.json"; exit 1; }
+python3 -c "$summarize" "$OUT/bridge_directed.json"
 sha256sum "$OUT"/lean_fixtures/*.txt > "$OUT/lean_fixture_output_hashes.log"
 echo "ALL STAGE 06.1c CHECKS PASSED" | tee "$OUT/summary.log"
 INNER
