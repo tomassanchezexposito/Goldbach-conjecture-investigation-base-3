@@ -176,40 +176,30 @@ theorem payload_grammar_sound {expand frame h R es ps xs}
     cases ps with
     | nil => simp [decodePayloads] at hr
     | cons p ps =>
-      let lim := if e.mode < 2 then (h.B+7)/8 else 3*e.count
-      by_cases hbad : e.mode%2 = 0 ∧ p.length > lim
-      · simp [decodePayloads,lim,hbad] at hr
-      · cases hb : rawBlock expand h.B e.count e.mode p with
-        | none => simp [decodePayloads,lim,hbad,hb] at hr
-        | some os =>
-          cases hl : os.getLast? with
-          | none => simp [decodePayloads,lim,hbad,hb,hl] at hr
-          | some last =>
-            by_cases hspan : e.key*h.B+last ≥ h.span ∨
-                (es.isEmpty ∧ e.key*h.B+last+1 ≠ h.span)
-            · simp [decodePayloads,lim,hbad,hb,hl,hspan] at hr
-            · let vs := os.map (fun o => value h.W R (e.key*h.B+o))
-              by_cases hv : vs.all (fun x => x ≤ maxInt && lower h.N x) = true
-              · cases hd : decodePayloads expand h R es ps with
-                | none => simp [decodePayloads,lim,hbad,hb,hl,hspan,vs,hv,hd] at hr
-                | some rest =>
-                  have he : vs ++ rest = xs := by
-                    simpa [decodePayloads,lim,hbad,hb,hl,hspan,vs,hv,hd] using hr
-                  subst xs
-                  apply PayloadGrammar.cons (last:=last) (os:=os)
-                  · intro hm
-                    exact Nat.le_of_not_gt (fun hn => hbad ⟨hm,hn⟩)
-                  · exact block_grammar_sound hc hb
-                  · exact hl
-                  · exact Nat.lt_of_not_ge (fun hn => hspan (Or.inl hn))
-                  · intro hem
-                    by_contra hn
-                    exact hspan (Or.inr ⟨hem,hn⟩)
-                  · intro x hx
-                    have hh := List.all_eq_true.mp hv x hx
-                    simpa using hh
-                  · exact ih hd
-              · simp [decodePayloads,lim,hbad,hb,hl,hspan,vs,hv] at hr
+      cases hb : rawBlock expand h.B e.count e.mode p with
+      | none => simp [decodePayloads,hb] at hr
+      | some os =>
+        cases hl : os.getLast? with
+        | none => simp [decodePayloads,hb,hl] at hr
+        | some last =>
+          cases hd : decodePayloads expand h R es ps with
+          | none => simp [decodePayloads,hb,hl,hd] at hr
+          | some rest =>
+            simp [decodePayloads,hb,hl,hd] at hr
+            obtain ⟨hlen,⟨hspan,hfinal⟩,hv,he⟩ := hr
+            subst xs
+            apply PayloadGrammar.cons (last:=last) (os:=os)
+            · simpa only [Nat.lt_succ_iff] using hlen
+            · exact block_grammar_sound hc hb
+            · exact hl
+            · exact hspan
+            · intro hem
+              have hz : es = [] := by simpa using hem
+              exact hfinal hz
+            · intro x hx
+              obtain ⟨o,ho,rfl⟩ := List.mem_map.mp hx
+              exact hv o ho
+            · exact ih hd
 
 theorem payload_grammar_complete {expand frame h R es ps xs}
     (hc : ZstdComplete expand frame)
@@ -218,21 +208,14 @@ theorem payload_grammar_complete {expand frame h R es ps xs}
   induction hg with
   | nil => rfl
   | @cons e es p ps os last vs hlen hb hlast hspan hfinal hv hr ih =>
-    have hn : ¬ (e.mode%2 = 0 ∧
-        p.length > (if e.mode < 2 then (h.B+7)/8 else 3*e.count)) :=
-      fun hh => (Nat.not_lt_of_ge (hlen hh.1)) hh.2
-    have hs : ¬ (e.key*h.B+last ≥ h.span ∨
-        (es.isEmpty ∧ e.key*h.B+last+1 ≠ h.span)) := by
-      intro hh
-      rcases hh with hh|hh
-      · exact (Nat.not_le_of_gt hspan) hh
-      · exact hh.2 (hfinal hh.1)
-    have ha : (os.map (fun o => value h.W R (e.key*h.B+o))).all
-        (fun x => x ≤ maxInt && lower h.N x) = true := by
-      apply List.all_eq_true.mpr
-      intro x hx
-      simpa using hv x hx
-    simp [decodePayloads,hn,block_grammar_complete hc hb,hlast,hs,ha,ih]
+    simp [decodePayloads,block_grammar_complete hc hb,hlast,ih]
+    refine ⟨?_,⟨hspan,?_⟩,?_⟩
+    · simpa only [Nat.lt_succ_iff] using hlen
+    · intro he
+      subst es
+      exact hfinal rfl
+    · intro o ho
+      exact hv _ (List.mem_map.mpr ⟨o,ho,rfl⟩)
 
 theorem payload_grammar_iff {expand frame h R es ps xs}
     (hs : ZstdSound expand frame) (hc : ZstdComplete expand frame) :
