@@ -3,6 +3,7 @@ import hashlib, os, random, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src/prmc"))
 import prmc
+import authority
 def main():
     cli,lib=sys.argv[1:]
     with tempfile.TemporaryDirectory() as d:
@@ -33,5 +34,11 @@ def main():
         body[c.pos]^=1;bad.append(bytes(body)+hashlib.sha256(body).digest())
         for blob in bad:
             r=run(blob);assert r.returncode==2 and "REJECT" in r.stderr,(r.returncode,r.stdout,r.stderr)
-        print("PASS: 16 valid archives including every mode; 3 invalid archives")
+        command=["lean","--load-dynlib="+lib,"--run",cli]
+        good=prmc.encode([3,5,7],1,32)
+        assert authority.decode_checked(good,command)==(None,(3,5,7))
+        try: authority.decode_checked(bad[-1],command)
+        except authority.AuthorityError: pass
+        else: raise AssertionError("authority bypass")
+        print("PASS: 16 valid archives including every mode; 3 invalid archives; gate checks")
 if __name__=="__main__":main()

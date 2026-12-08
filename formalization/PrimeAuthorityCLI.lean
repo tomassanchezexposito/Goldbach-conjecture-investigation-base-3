@@ -1,8 +1,6 @@
 import PrimeAuthority
+import PrimeForeign
 open PrimeAuthority PrimeArchiveRefinement
-
-@[extern "prmc_sha256"] opaque foreignHash (b : @& ByteArray) : ByteArray
-@[extern "prmc_expand"] opaque foreignExpand (limit : @& Nat) (b : @& ByteArray) : Option ByteArray
 
 def toBytes (b : ByteArray) : Bytes := b.data.toList.map UInt8.toNat
 def fromBytes (b : Bytes) : ByteArray := ⟨(b.map UInt8.ofNat).toArray⟩

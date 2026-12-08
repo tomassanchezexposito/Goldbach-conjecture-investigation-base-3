@@ -70,7 +70,9 @@ jobs:
                   assert {x.strip() for x in d.split(",") if x.strip()} <= allowed
               print("PASS:",mod,count)
           PY
-          cc -shared -fPIC -O2 -I"$(lean --print-prefix)/include" "$src/prime_authority_ffi.c" -lcrypto -lzstd -o "$build/prmcffi.so"
+          lean --root="$src" -DwarningAsError=true -o "$build/PrimeForeign.olean" -c "$build/PrimeForeign.c" "$src/PrimeForeign.lean"
+          leanc -shared -fPIC -O2 "$build/PrimeForeign.c" "$src/prime_authority_ffi.c" -lcrypto -lzstd -o "$build/prmcffi.so"
+          lean --root="$src" -DwarningAsError=true "$src/PrimeAuthorityCLI.lean"
           python3 "$GITHUB_WORKSPACE/tests/prmc/authority_replay.py" "$src/PrimeAuthorityCLI.lean" "$build/prmcffi.so" | tee "$out/replay.log"
           SH
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
