@@ -43,6 +43,9 @@ int wmain(int argc,wchar_t**argv){
  lim.BasicLimitInformation.LimitFlags=JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE|JOB_OBJECT_LIMIT_JOB_MEMORY|JOB_OBJECT_LIMIT_ACTIVE_PROCESS;
  lim.BasicLimitInformation.ActiveProcessLimit=tasks;lim.JobMemoryLimit=static_cast<SIZE_T>(memory);
  req(SetInformationJobObject(job.h,JobObjectExtendedLimitInformation,&lim,sizeof(lim))!=0,"set limits");
+ JOBOBJECT_EXTENDED_LIMIT_INFORMATION check{};
+ req(QueryInformationJobObject(job.h,JobObjectExtendedLimitInformation,&check,sizeof(check),nullptr)!=0,"read back limits");
+ req(check.JobMemoryLimit==memory&&check.BasicLimitInformation.ActiveProcessLimit==tasks&&(check.BasicLimitInformation.LimitFlags&lim.BasicLimitInformation.LimitFlags)==lim.BasicLimitInformation.LimitFlags,"limit readback mismatch");
  // Atomic job association during CreateProcess, not a post-start assignment race.
  // Explicit handle allowlist: job handle is not inherited.
  SECURITY_ATTRIBUTES sa{sizeof(sa),nullptr,TRUE};
