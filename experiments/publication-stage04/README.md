@@ -1,0 +1,2 @@
+# Stage 04 native comparison candidate
+Official distribution libraries for CRoaring, SDSL, primesieve, Zstd; package versions captured, FastPFor pinned to 68e91de. Payload lengths measured; 64-byte accounting allowance plus raw 4-byte exceptions, not a real serialized envelope. Query measurements on fully decoded vector only, not compressed access. RSS includes input and output arrays. One run per cell, no universal performance claim. PRMC reference comparison and true compressed-query/native implementation remain separate. No Goldbach claim.

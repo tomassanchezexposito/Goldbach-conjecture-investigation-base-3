@@ -1,0 +1,52 @@
+name: Publication Stage 04 native benchmark
+on:
+  push:
+    branches: [verification/publication-stage04-benchmarks]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install official distribution libraries and build pinned FastPFor
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p stage04-output
+          sudo apt-get update
+          sudo apt-get install -y libroaring-dev libsdsl-dev libprimesieve-dev libzstd-dev
+          dpkg-query -W libroaring-dev libsdsl-dev libprimesieve-dev libzstd-dev | tee stage04-output/versions.txt
+          git clone https://github.com/fast-pack/FastPFor.git /tmp/FastPFor
+          git -C /tmp/FastPFor checkout --detach 68e91de96879f998332eeff09fc9eabbfcb328f3
+          git -C /tmp/FastPFor rev-parse HEAD | tee -a stage04-output/versions.txt
+          cmake -S /tmp/FastPFor -B /tmp/fpbuild -DFASTPFOR_WITH_TEST=OFF -DFASTPFOR_SIMD_MODE=portable -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/fpbuild --target FastPFOR -j2
+          g++ -O3 -std=c++17 -msse4.2 -I/tmp/FastPFor/headers experiments/publication-stage04/native.cpp /tmp/fpbuild/libFastPFOR.a -lroaring -lsdsl -ldivsufsort -ldivsufsort64 -lprimesieve -lzstd -o /tmp/native
+      - name: Run exact round-trip matrix
+        shell: bash
+        run: |
+          set -euxo pipefail
+          lscpu > stage04-output/cpu.txt
+          g++ --version > stage04-output/compiler.txt
+          echo 'dataset,codec,W,n,payload_bytes,exceptions,accounted_bytes,project_ms,encode_ms,decode_ms,decoded_pos_p50_us,decoded_pos_p99_us,decoded_neg_p50_us,decoded_neg_p99_us,process_rss_kib,status' > stage04-output/matrix.csv
+          for d in 1m 2m shift uniform 10m; do
+            /tmp/native generate "$d" | tee -a stage04-output/generation.csv
+            sha256sum "$d.u32" >> stage04-output/input-sha256.txt
+            for w in 1 210 2310 30030; do
+              for m in zstd3 zstd9 roaring ef fastpfor; do
+                /tmp/native "$d.u32" "$m" "$w" | tee -a stage04-output/matrix.csv
+              done
+            done
+            rm "$d.u32"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage04-native-results
+          path: stage04-output/
+          if-no-files-found: warn
+          retention-days: 30
