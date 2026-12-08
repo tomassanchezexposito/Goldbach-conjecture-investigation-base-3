@@ -1,7 +1,7 @@
-name: Publication Stage 06.1c Lean authority
+name: Publication Stage 06.1c IO authority
 on:
   push:
-    branches: [verification/publication-stage06-1c-lean-authority]
+    branches: [verification/publication-stage06-1c-io-authority]
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,10 +37,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p "$GITHUB_WORKSPACE/stage061authority-output"
+          mkdir -p "$GITHUB_WORKSPACE/stage061io-output"
           lake env bash -euo pipefail <<'SH'
           src="$GITHUB_WORKSPACE/formalization"
-          out="$GITHUB_WORKSPACE/stage061authority-output"
+          out="$GITHUB_WORKSPACE/stage061io-output"
           build="$(mktemp -d)"
           trap 'rm -rf "$build"' EXIT
           export LEAN_PATH="$build:${LEAN_PATH:-}"
@@ -64,7 +64,7 @@ jobs:
           python3 - <<'PY'
           import pathlib,re,os
           src=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"formalization"
-          out=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"stage061authority-output"
+          out=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"stage061io-output"
           allowed={"propext","Classical.choice","Quot.sound"}
           for mod,count in (("PrimeCodecCore",13),("PrimeWireVar",8),("PrimeWireStructure",16),("PrimeWireSemantics",11),("PrimeArchiveRefinement",11),("PrimeWireContracts",14),("PrimeAuthority",5)):
               names=re.findall(r"^#print axioms\s+(\S+)",(src/(mod+".lean")).read_text(),re.M)
@@ -74,20 +74,16 @@ jobs:
                   assert {x.strip() for x in d.split(",") if x.strip()} <= allowed
               print("PASS:",mod,count)
           PY
-          lean --root="$src" -DwarningAsError=true -o "$build/PrimeForeign.olean" -c "$build/PrimeForeign.c" "$src/PrimeForeign.lean"
-          leanc -c -fPIC -O2 "$build/PrimeForeign.c" -o "$build/PrimeForeign.o"
-          cc -c -fPIC -O2 -I"$(lean --print-prefix)/include" "$src/prime_authority_ffi.c" -o "$build/prime_authority_ffi.o"
-          cc -shared "$build/PrimeForeign.o" "$build/prime_authority_ffi.o" -lcrypto -lzstd -o "$build/prmcffi.so"
-          nm -D "$build/prmcffi.so" | grep -E "foreign(Hash|Expand)|prmc_(sha256|expand)" | tee "$out/ffi-symbols.log"
-          lean --root="$src" -DwarningAsError=true "$src/PrimeAuthorityCLI.lean"
-          cp "$src"/Prime{CodecCore,WireVar,WireStructure,WireSemantics,ArchiveRefinement,WireContracts,Authority,AuthorityCLI,Foreign}.lean "$src/prime_authority_ffi.c" "$out/"
+          cc -O2 "$src/prime_authority_helper.c" -lcrypto -lzstd -o "$build/prmc-helper"
+          lean --root="$src" -DwarningAsError=true "$src/PrimeAuthorityIO.lean"
+          cp "$src"/Prime{CodecCore,WireVar,WireStructure,WireSemantics,ArchiveRefinement,WireContracts,Authority,AuthorityIO}.lean "$src/prime_authority_helper.c" "$out/"
           cp "$GITHUB_WORKSPACE/src/prmc/authority.py" "$GITHUB_WORKSPACE/src/prmc/prmc.py" "$GITHUB_WORKSPACE/tests/prmc/authority_replay.py" "$out/"
           dpkg-query -W libssl-dev libzstd-dev | tee "$out/libraries.log"
-          python3 "$GITHUB_WORKSPACE/tests/prmc/authority_replay.py" "$src/PrimeAuthorityCLI.lean" "$build/prmcffi.so" | tee "$out/replay.log"
+          python3 "$GITHUB_WORKSPACE/tests/prmc/authority_replay.py" "$src/PrimeAuthorityIO.lean" "$build/prmc-helper" | tee "$out/replay.log"
           SH
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: stage061authority-proof
-          path: stage061authority-output/
+          name: stage061io-proof
+          path: stage061io-output/
           retention-days: 30

@@ -5,12 +5,12 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"src/prmc"))
 import prmc
 import authority
 def main():
-    cli,lib=sys.argv[1:]
+    cli,helper=sys.argv[1:]
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/"fixture.prmc"
         def run(blob):
             p.write_bytes(blob)
-            return subprocess.run(["lean","--load-dynlib="+lib,"--run",cli,str(p)],capture_output=True,text=True,timeout=90)
+            return subprocess.run(["lean","--run",cli,helper,str(p)],capture_output=True,text=True,timeout=90)
         cases=[([],1,64,None),([0,2,17,1001,prmc.MAX_INT],210,64,None),([3,5,7,9],210,64,100), (list(range(0,512,2)),1,512,None)]
         g=random.Random(6108)
         for i in range(8):
@@ -34,7 +34,7 @@ def main():
         body[c.pos]^=1;bad.append(bytes(body)+hashlib.sha256(body).digest())
         for blob in bad:
             r=run(blob);assert r.returncode==2 and "REJECT" in r.stderr,(r.returncode,r.stdout,r.stderr)
-        command=["lean","--load-dynlib="+lib,"--run",cli]
+        command=["lean","--run",cli,helper]
         good=prmc.encode([3,5,7],1,32)
         assert authority.decode_checked(good,command)==(None,(3,5,7))
         try: authority.decode_checked(bad[-1],command)
