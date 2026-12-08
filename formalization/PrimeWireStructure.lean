@@ -181,7 +181,11 @@ theorem framing_lengths {ns xs ps tail} (h : Framed ns xs ps tail) :
     ps.map List.length = ns ∧ ps.flatten ++ tail = xs := by
   induction h with
   | nil _ => simp
-  | cons h _ ih => simp [h,ih.1,← List.append_assoc,ih.2]
+  | cons h _ ih =>
+    constructor
+    · simp [h,ih.1]
+    · simp only [List.flatten_cons]
+      rw [List.append_assoc,ih.2]
 
 theorem framing_exact {ns xs ps} (h : splitPayloads ns xs = some (ps,[])) :
     ps.map List.length = ns ∧ ps.flatten = xs := by
