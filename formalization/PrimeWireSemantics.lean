@@ -45,21 +45,29 @@ theorem bitmap_membership (xs : List ℕ) (o : ℕ) :
     o ∈ bitmapOffsets xs ↔ o < 8*xs.length ∧ ((xs[o/8]?.getD 0)/2^(o%8))%2 = 1 := by
   simp [bitmapOffsets]
 
+/-- Named validation proposition: no local let binder hides the conditional. -/
+def BitmapValid (B count : ℕ) (xs : List ℕ) : Prop :=
+  xs.length = (B+7)/8 ∧ (∀ b ∈ xs, b < 256) ∧
+  (bitmapOffsets xs).length = count ∧ (∀ o ∈ bitmapOffsets xs, o < B)
+
+instance (B count : ℕ) (xs : List ℕ) : Decidable (BitmapValid B count xs) := by
+  unfold BitmapValid
+  infer_instance
+
 def rawBitmap (B count : ℕ) (xs : List ℕ) : Option (List ℕ) :=
-  let os := bitmapOffsets xs
-  if xs.length = (B+7)/8 ∧ (∀ b ∈ xs, b < 256) ∧
-     os.length = count ∧ (∀ o ∈ os, o < B) then some os else none
+  if BitmapValid B count xs then some (bitmapOffsets xs) else none
 
 theorem raw_bitmap_complete {B count xs}
     (hl : xs.length = (B+7)/8) (hb : ∀ b ∈ xs, b < 256)
     (hc : (bitmapOffsets xs).length = count)
     (hp : ∀ o ∈ bitmapOffsets xs, o < B) :
     rawBitmap B count xs = some (bitmapOffsets xs) := by
+  have hv : BitmapValid B count xs := ⟨hl,hb,hc,hp⟩
   unfold rawBitmap
   split
   · rfl
-  · rename_i h
-    exact (h ⟨hl,hb,hc,hp⟩).elim
+  · rename_i hn
+    exact (hn hv).elim
 
 theorem raw_bitmap_sound {B count xs os} (h : rawBitmap B count xs = some os) :
     os = bitmapOffsets xs ∧ xs.length = (B+7)/8 ∧

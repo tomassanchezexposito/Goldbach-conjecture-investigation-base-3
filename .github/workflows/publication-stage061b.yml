@@ -1,7 +1,7 @@
 name: Publication Stage 06.1b wire structure
 on:
   push:
-    branches: [verification/publication-stage06-1b-structure]
+    branches: [verification/publication-stage06-1b-bitmap-fix]
   workflow_dispatch:
 permissions:
   contents: read
