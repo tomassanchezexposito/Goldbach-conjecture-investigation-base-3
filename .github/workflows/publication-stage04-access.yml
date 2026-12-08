@@ -1,0 +1,87 @@
+name: Publication Stage 04 matched access and generation
+on:
+  push:
+    branches: [verification/publication-stage04-access]
+permissions:
+  contents: read
+jobs:
+  matched:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build pinned official libraries
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p stage04-matched
+          sudo apt-get update
+          sudo apt-get install -y libsdsl-dev
+          dpkg-query -W libsdsl-dev | tee stage04-matched/versions.txt
+          git clone https://github.com/RoaringBitmap/CRoaring.git /tmp/roaring
+          git -C /tmp/roaring checkout --detach f6f57182bdb7d2815e42e9b36a73a25b5e946937
+          cmake -S /tmp/roaring -B /tmp/rbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/official -DCMAKE_INSTALL_LIBDIR=lib -DENABLE_ROARING_TESTS=OFF -DENABLE_ROARING_BENCHMARKS=OFF -DROARING_USE_CPM=OFF
+          cmake --build /tmp/rbuild -j2
+          cmake --install /tmp/rbuild
+          git clone https://github.com/kimwalisch/primesieve.git /tmp/primesieve
+          git -C /tmp/primesieve checkout --detach 3383cb95f4564015d186e96b74a9b5bbe7f564ee
+          cmake -S /tmp/primesieve -B /tmp/pbuild -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/tmp/official -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_PRIMESIEVE=OFF -DBUILD_SHARED_LIBS=OFF
+          cmake --build /tmp/pbuild -j2
+          cmake --install /tmp/pbuild
+          git clone https://github.com/meta/zstd.git /tmp/zstd
+          git -C /tmp/zstd checkout --detach f8745da6ff1ad1e7bab384bd1f9d742439278e99
+          make -C /tmp/zstd/lib -j2
+          git clone https://github.com/fast-pack/FastPFor.git /tmp/FastPFor
+          git -C /tmp/FastPFor checkout --detach 68e91de96879f998332eeff09fc9eabbfcb328f3
+          cmake -S /tmp/FastPFor -B /tmp/fpbuild -DFASTPFOR_WITH_TEST=OFF -DFASTPFOR_SIMD_MODE=portable -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/fpbuild --target FastPFOR -j2
+          for p in roaring primesieve zstd FastPFor; do echo "$p $(git -C /tmp/$p rev-parse HEAD)" | tee -a stage04-matched/versions.txt; done
+          g++ -O3 -std=c++17 -msse4.2 -I/tmp/official/include -I/tmp/zstd/lib -I/tmp/FastPFor/headers experiments/publication-stage04/native.cpp /tmp/fpbuild/libFastPFOR.a /tmp/official/lib/libroaring.a /tmp/official/lib/libprimesieve.a /tmp/zstd/lib/libzstd.a -lsdsl -ldivsufsort -ldivsufsort64 -pthread -o /tmp/native
+          g++ -O3 -std=c++17 -I/tmp/official/include experiments/publication-stage04/access.cpp /tmp/official/lib/libroaring.a /tmp/official/lib/libprimesieve.a -lsdsl -ldivsufsort -ldivsufsort64 -pthread -o /tmp/access
+          base64 -d experiments/publication-stage04/prmc.py.gz.b64 | gzip -d > experiments/publication-stage04/prmc.py
+          echo '0bad2f87e51b425990a6b64d443a7e6f28ffad908df648c35d9db9d50708d4c8  experiments/publication-stage04/prmc.py' | sha256sum -c
+      - name: Matched compression and query workloads
+        shell: bash
+        env:
+          LD_LIBRARY_PATH: /tmp/zstd/lib
+        run: |
+          set -euxo pipefail
+          lscpu > stage04-matched/cpu.txt
+          python3 --version | tee -a stage04-matched/versions.txt
+          PYTHONPATH=experiments/publication-stage04 python3 -c 'import prmc; assert prmc.zstd_version()=="1.5.7"'
+          echo 'dataset,codec,W,n,payload_bytes,exceptions,accounted_bytes,project_ms,encode_ms,decode_ms,decoded_pos_p50_us,decoded_pos_p99_us,decoded_neg_p50_us,decoded_neg_p99_us,process_rss_kib,status' > stage04-matched/matrix.csv
+          echo 'dataset,codec,W,payload_bytes,construct_serialize_reload_ms,process_rss_kib,pos_p50_us,pos_p99_us,regular_miss_p50_us,regular_miss_p99_us,rank_p50_us,rank_p99_us,select_p50_us,select_p99_us,status' > stage04-matched/access.csv
+          for d in 1m 2m shift uniform 10m; do
+            /tmp/native generate "$d" | tee -a stage04-matched/generation.csv
+            sha256sum "$d.u32" >> stage04-matched/input-sha256.txt
+            for w in 1 30030; do
+              for m in zstd3 zstd9 roaring ef fastpfor; do /tmp/native "$d.u32" "$m" "$w" | tee -a stage04-matched/matrix.csv; done
+            done
+            python3 experiments/publication-stage04/prmc_matched.py "$d" 30030 | tee -a stage04-matched/prmc.jsonl
+            if [ "$d" = uniform ]; then python3 experiments/publication-stage04/prmc_matched.py "$d" 1 | tee -a stage04-matched/prmc.jsonl; fi
+            if [ "$d" = 2m ] || [ "$d" = shift ]; then
+              for m in roaring ef; do /tmp/access "$d.u32" 30030 "$m" "$d.queries" | tee -a stage04-matched/access.csv; done
+              cp "$d.queries" stage04-matched/
+            fi
+            rm "$d.u32"
+          done
+      - name: Exact odd-coordinate segmented sieve versus primesieve
+        shell: bash
+        run: |
+          set -euxo pipefail
+          echo 'method,lo,hi,n,elapsed_ms,process_rss_kib,status' > stage04-matched/sieve.csv
+          for range in '11 32452919' '1000000000 1010000000' '10000000000000 10000000000100'; do
+            read -r lo hi <<< "$range"
+            /tmp/access sieve odd "$lo" "$hi" odd.u64 | tee -a stage04-matched/sieve.csv
+            /tmp/access sieve primesieve "$lo" "$hi" prime.u64 | tee -a stage04-matched/sieve.csv
+            cmp odd.u64 prime.u64
+            echo "$lo $hi $(sha256sum odd.u64 | cut -d' ' -f1)" | tee -a stage04-matched/sieve-sha256.txt
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage04-matched-results
+          path: stage04-matched/
+          retention-days: 30
