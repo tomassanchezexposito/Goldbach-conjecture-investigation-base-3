@@ -3,9 +3,12 @@ The trusted Lean command decides acceptance. Native cannot authorize or return
 unverified data. Run in the cgroup envelope with operator-controlled commands."""
 import dataclasses, os, subprocess, tempfile
 from authority_guard import (run_authority,snapshot_file,PRODUCTION,Outcome,
-                             AuthorityError,AuthorityResult,parse_authority_output)
+                             AuthorityError,AuthorityResult,parse_authority_output,
+                             local_platform_supported,PLATFORM_DENIAL)
 
 def decode_native_checked_file(path, lean_command, native_command, profile=PRODUCTION):
+    if not local_platform_supported():
+        raise AuthorityError(AuthorityResult(Outcome.UNAVAILABLE,reason=PLATFORM_DENIAL))
     with tempfile.TemporaryDirectory(prefix="prmc-native-gate-") as work:
         os.chmod(work,0o700)
         try:
