@@ -24,6 +24,7 @@ import resource
 import selectors
 import signal
 import stat
+import sys
 import subprocess
 import tempfile
 import time
@@ -215,11 +216,24 @@ def _group_alive(pgid: int) -> bool:
         return False
 
 
+@dataclasses.dataclass(frozen=True)
+class PlatformOps:
+    limits: object
+    sample_group: object
+    child_peak_kib: object
+    sample_label: str
+
 def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTION,
-                  env: Optional[dict] = None) -> AuthorityResult:
+                  env: Optional[dict] = None, *, platform_ops: Optional[PlatformOps] = None) -> AuthorityResult:
     """Run the pinned authority on a file. `command` is the fixed argv prefix
     (e.g. [authority_binary, helper_binary]); the snapshot path is appended.
     Never raises for file-dependent conditions; returns a classified result."""
+    if platform_ops is None:
+        if sys.platform != "linux":
+            return AuthorityResult(Outcome.UNAVAILABLE, reason="Linux authority profile required")
+        platform_ops = PlatformOps(_limits, _group_rss_kib,
+            lambda: resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,
+            "aggregate anonymous RSS")
     t0 = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="prmc-auth-") as work:
         os.chmod(work, 0o700)
@@ -240,8 +254,8 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
         try:
             proc = subprocess.Popen([*command, snap], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, cwd=work, env=child_env, close_fds=True,
-                                    start_new_session=True, preexec_fn=_limits(profile))
-        except OSError as e:
+                                    start_new_session=True, preexec_fn=platform_ops.limits(profile))
+        except (OSError, subprocess.SubprocessError) as e:
             return AuthorityResult(Outcome.UNAVAILABLE, reason=f"authority not launchable: {e}",
                                    input_sha256=digest_in)
         pgid = proc.pid
@@ -270,11 +284,16 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
                 violation_kind = Outcome.UNAVAILABLE
                 break
             if now - last_sample > 0.05:
-                a, t = _group_rss_kib(pgid)
+                try:
+                    a, t = platform_ops.sample_group(pgid)
+                except (OSError, ValueError, subprocess.SubprocessError) as e:
+                    violation = f"resource sampling unavailable: {e}"
+                    violation_kind = Outcome.UNAVAILABLE
+                    break
                 peak, peak_anon = max(peak, t), max(peak_anon, a)
                 last_sample = now
                 if peak_anon > profile.max_tree_rss_kib:
-                    violation = "aggregate anonymous RSS budget exceeded (sampled)"
+                    violation = platform_ops.sample_label + " budget exceeded (sampled)"
                     break
             delay = min(0.05, max(0.0, deadline - now))
             if not sel.get_map():
@@ -316,7 +335,7 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
         proc.stderr.close()
         sel.close()
         wall = time.monotonic() - t0
-        child_rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        child_rss = platform_ops.child_peak_kib()
         common = dict(input_sha256=digest_in, wall_seconds=round(wall, 3), peak_tree_rss_kib=peak,
                       peak_tree_anon_kib=peak_anon,
                       max_child_rss_kib=child_rss, exit_status=status)
