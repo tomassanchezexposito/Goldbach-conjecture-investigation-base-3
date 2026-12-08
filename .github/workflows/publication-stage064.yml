@@ -1,0 +1,60 @@
+name: Stage 06.4 portable codec and industrial event indexes
+on:
+  push:
+    branches: [verification/publication-stage06-4-applications]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev libssl-dev libzstd-dev
+          cmake -S experiments/publication-stage064 -B build -DCMAKE_BUILD_TYPE=Release
+      - name: macOS dependencies
+        if: runner.os == 'macOS'
+        run: |
+          brew install boost openssl@3 zstd
+          cmake -S experiments/publication-stage064 -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$(brew --prefix boost);$(brew --prefix openssl@3);$(brew --prefix zstd)"
+      - name: Windows dependencies
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          vcpkg install boost-multiprecision openssl zstd --triplet x64-windows-static
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S experiments/publication-stage064 -B build "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+      - name: Build and verify portable codec
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cmake --build build --config Release
+          exe=build/prmc-native
+          if [ "$RUNNER_OS" = Windows ]; then exe=build/Release/prmc-native.exe; fi
+          mkdir -p stage064
+          python experiments/publication-stage064/portable.py "$exe" stage064 | tee stage064/replay.log
+          cmake --version > stage064/cmake.txt
+          cp build/CMakeCache.txt stage064/
+      - name: Real industrial data
+        if: runner.os == 'Linux'
+        run: |
+          set -euxo pipefail
+          python3 experiments/publication-stage064/telemetry.py build/prmc-native stage064/telemetry | tee stage064/telemetry.log
+          test -s stage064/telemetry/telemetry.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064-${{ matrix.os }}
+          path: stage064/
+          retention-days: 30
