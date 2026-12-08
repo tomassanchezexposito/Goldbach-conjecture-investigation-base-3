@@ -1,0 +1,30 @@
+name: Publication Stage 05 application replay
+on:
+  push:
+    branches: [verification/publication-stage05-applications]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Recover exact PRMC reference and replay selected applications
+        shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p stage05-output
+          base64 -d experiments/publication-stage04/prmc.py.gz.b64 | gzip -d > experiments/publication-stage05/prmc.py
+          echo '0bad2f87e51b425990a6b64d443a7e6f28ffad908df648c35d9db9d50708d4c8  experiments/publication-stage05/prmc.py' | sha256sum -c
+          python3 --version | tee stage05-output/environment.txt
+          PYTHONPATH=experiments/publication-stage05 python3 -c 'import prmc; print(prmc.zstd_version())' | tee -a stage05-output/environment.txt
+          python3 experiments/publication-stage05/replay.py | tee stage05-output/replay.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage05-replay-results
+          path: stage05-output/
+          retention-days: 30
