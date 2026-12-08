@@ -120,11 +120,10 @@ theorem entry_sound {B maxKey maxFile next xs e tail}
     subst ns
     have hp : (⟨next+d-1,n,m,l⟩,rest) = (e,tail) := by
       simpa [readEntry,hr] using h
-    have he := congrArg Prod.fst hp
-    have ht := congrArg Prod.snd hp
-    subst e
+    have he : (⟨next+d-1,n,m,l⟩ : DirEntry) = e := congrArg Prod.fst hp
+    have ht : rest = tail := congrArg Prod.snd hp
     subst tail
-    exact ⟨d,n,m,l,hd,hn,hl,hf,rfl⟩
+    exact ⟨d,n,m,l,hd,hn,hl,hf,he.symm⟩
 
 theorem entry_complete {B maxKey maxFile next xs d n m l tail}
     (h : Fields [maxKey,B,3,maxFile] xs [d,n,m,l] tail)
