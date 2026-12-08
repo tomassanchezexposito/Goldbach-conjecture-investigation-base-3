@@ -14,3 +14,19 @@ Windows artifact SHA-256: 8ba93bcb0493acfd264d37bb18adc3c4c8d53e3a238a33665a025c
 Known antecedents: Ed25519 verification https://cryptography.io/en/latest/hazmat/primitives/asymmetric/ed25519/ and Linux cgroup v2 https://docs.kernel.org/admin-guide/cgroup-v2.html. No novelty claim for these primitives. No Goldbach inference; deletion of prime data leaves protocol and codec behavior unchanged. O78.1 remains open.
 
 Decision: close only the Windows toolchain lookup correction and partial formal/functional evidence. Do not retry by arbitrarily raising the 8 GiB job budget or treat the anomalous peak counter as effective memory. First missing implementation obligation: successful real Linux authority-to-client exchange followed by a protected deployment with authenticated key provenance and aggregate resource guarantees. Production local authority remains Linux-only. Original AR-SIEVE historical figures remain excluded. No release, no advancement to 06.5.
+
+## Addendum — completed Linux backend and two client jobs
+This addendum supersedes only the pending execution status at the earlier checkpoint, not the scope or limitations.
+
+| ID | Statement | Classification | Dependencies | Evidence |
+|---|---|---|---|---|
+| PUB064S-BACKEND | Corrected real Linux backend PASS: 129 declarations audited; two historical archives authorized by Lean and cross-checked with native C++; 3,458 and 2,000,000 members; truncated request worker exit 2 conservatively signed Unavailable with no values. Independent OpenSSL signature and exact Eratosthenes verification of both accepted sequences passed. | Computational observation | CI ephemeral key, protected operator-controlled fixture paths, checked cgroup wrapper | run 48155954655 backend job 147795216278; artifact 16214810341 |
+| PUB064S-CLIENT | Actual Linux and macOS Intel clients each verified all 3 signed transcripts, exactly compared both accepted sequences with native C++, and rejected 21 altered transcripts per platform. | Computational observation | Same-run CI public key artifact, not independently provisioned production trust anchor | run 48155954655 jobs 147797569050 and 147797568233 |
+| O064S-WINCLIENT | Windows client still building dependencies at final checkpoint. macOS local Lean authority still running separately. | Open obligation | Completed CI results required | runs 48155954655 and 48153363617 |
+
+Artifact SHA-256:
+- backend 74153c4df4e06a31618c0144305c2f8d284b701da11c850daa85613ec334ddcb
+- Linux client 52cac8d2306b6da27c48f9cd657f79b072ca976cd01e594e098f1a4616284174
+- macOS client 13828fc9c98e3e23f1294680c965232cde3c4a804f035d4b603e7e4cf8066ea1
+
+The 2M archive request is 716936 B and signed canonical decimal response is 17246046 B; the exchange does not preserve compression across the response channel. The 3458-pair request/response sizes are 1924/23260 B. These are actual framed byte lengths, not network throughput. No production transport, persistent key provisioning, replay prevention, or hard client memory guarantee. No merge or release.
