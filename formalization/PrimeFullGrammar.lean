@@ -28,7 +28,7 @@ def DirectoryCondition (h : Header) (es : List DirEntry) : Prop :=
 
 theorem directory_condition_iff (h : Header) (es : List DirEntry) :
     directoryValid h es = true ↔ DirectoryCondition h es := by
-  cases he : es.getLast? <;> simp [directoryValid,DirectoryCondition,he]
+  cases he : es.getLast? <;> simp [directoryValid,DirectoryCondition,he,and_assoc]
 
 /-- Relation on the original byte sequence, not on the result of parseEnvelope.
 The lower bound on remaining bytes is the explicit parser's early check. -/
