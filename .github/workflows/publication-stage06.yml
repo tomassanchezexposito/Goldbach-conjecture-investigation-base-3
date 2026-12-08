@@ -1,0 +1,52 @@
+name: Publication Stage 06 release checks
+on:
+  push:
+    branches: [verification/publication-stage06-release]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify pinned implementation and replay
+        shell: bash
+        env:
+          PYTHONPATH: src/prmc
+        run: |
+          set -euxo pipefail
+          mkdir -p stage06-output
+          echo '0bad2f87e51b425990a6b64d443a7e6f28ffad908df648c35d9db9d50708d4c8  src/prmc/prmc.py' | sha256sum -c
+          python3 tests/prmc/release_checks.py | tee stage06-output/release_checks.log
+          python3 experiments/publication-stage05/replay.py | tee stage06-output/replay.log
+          printf '0\n2\n17\n1001\n' > fixture.txt
+          python3 src/prmc/cli.py encode fixture.txt fixture.prmc
+          python3 src/prmc/cli.py verify fixture.prmc
+          python3 src/prmc/cli.py decode fixture.prmc decoded.txt
+          cmp fixture.txt decoded.txt
+          test "$(python3 src/prmc/cli.py contains fixture.prmc 17)" = True
+          test "$(python3 src/prmc/cli.py rank fixture.prmc 17)" = 2
+          test "$(python3 src/prmc/cli.py select fixture.prmc 2)" = 17
+          echo 'PASS: CLI roundtrip and queries' | tee stage06-output/cli.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import prmc
+          blob=bytearray(Path("fixture.prmc").read_bytes()[:-32])
+          c=prmc.Cursor(blob);c.take(6)
+          for _ in range(6): c.var()
+          blob[c.pos]^=1
+          Path("bad.prmc").write_bytes(blob+hashlib.sha256(blob).digest())
+          PY
+          if python3 src/prmc/cli.py contains bad.prmc 17; then echo 'FAIL: query accepted corrupt decoded digest'; exit 1; fi
+          echo 'PASS: CLI rejects re-signed bad decoded digest' | tee -a stage06-output/cli.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage06-release-checks
+          path: stage06-output/
+          retention-days: 30
