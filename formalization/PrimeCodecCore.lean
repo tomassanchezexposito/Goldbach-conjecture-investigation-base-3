@@ -27,7 +27,7 @@ theorem radix_parts {b k j : ℕ} (hj : j < b) :
     (j + b * k) / b = k ∧ (j + b * k) % b = j := by
   have hb : 0 < b := by omega
   have hm : (j + b * k) % b = j := by
-    simpa [Nat.add_mod, Nat.mod_eq_of_lt hj]
+    simp [Nat.add_mod, Nat.mod_eq_of_lt hj]
   have h := Nat.mod_add_div (j + b * k) b
   rw [hm] at h
   have he : b * ((j + b * k) / b) = b * k := by omega
