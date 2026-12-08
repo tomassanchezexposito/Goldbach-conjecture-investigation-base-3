@@ -55,17 +55,22 @@ theorem raw_bitmap_complete {B count xs}
     (hc : (bitmapOffsets xs).length = count)
     (hp : ∀ o ∈ bitmapOffsets xs, o < B) :
     rawBitmap B count xs = some (bitmapOffsets xs) := by
-  simp [rawBitmap,hl,hb,hc,hp]
+  unfold rawBitmap
+  split
+  · rfl
+  · rename_i h
+    exact (h ⟨hl,hb,hc,hp⟩).elim
 
 theorem raw_bitmap_sound {B count xs os} (h : rawBitmap B count xs = some os) :
     os = bitmapOffsets xs ∧ xs.length = (B+7)/8 ∧
     (∀ b ∈ xs, b < 256) ∧ os.length = count ∧ (∀ o ∈ os, o < B) := by
-  by_cases hv : xs.length = (B+7)/8 ∧ (∀ b ∈ xs, b < 256) ∧
-      (bitmapOffsets xs).length = count ∧ (∀ o ∈ bitmapOffsets xs, o < B)
-  · have he : bitmapOffsets xs = os := by simpa [rawBitmap,hv] using h
+  unfold rawBitmap at h
+  split at h
+  · rename_i hv
+    have he := Option.some.inj h
     subst os
     exact ⟨rfl,hv⟩
-  · simp [rawBitmap,hv] at h
+  · contradiction
 
 /-- All four modes; expansion is a supplied function, not an axiom about Zstd. -/
 def rawBlock (expand : ℕ → List ℕ → Option (List ℕ))
