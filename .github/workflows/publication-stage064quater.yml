@@ -1,0 +1,119 @@
+name: Stage 06.4quater Windows authority retry and Linux regression
+on:
+  push:
+    branches: [verification/publication-stage06-4-final-regression]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-windows:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Verify actual installed toolchain before building dependencies
+        shell: pwsh
+        run: |
+          $tool = Join-Path $env:USERPROFILE '.elan/toolchains/leanprover--lean4---v4.36.0/bin'
+          if (-not (Test-Path "$tool/lake.exe") -or -not (Test-Path "$tool/lean.exe")) { throw "Pinned toolchain missing: $tool" }
+          $env:PATH = "$tool;$env:PATH"
+          & "$tool/lean.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$tool/lake.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Add-Content -Path $env:GITHUB_PATH -Value $tool
+          Set-Location .ci-mathlib
+          & "$tool/lake.exe" env lean --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Native helper and job build
+        shell: pwsh
+        run: |
+          vcpkg install boost-multiprecision openssl zstd --triplet x64-windows-static
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S experiments/publication-stage064ter -B buildwin "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build buildwin --config Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Recompile 129 declarations and replay actual Windows authority
+        shell: pwsh
+        run: |
+          $root = (Get-Location).Path
+          New-Item -ItemType Directory -Force stage064real | Out-Null
+          Set-Location .ci-mathlib
+          $tool = Join-Path $env:USERPROFILE '.elan/toolchains/leanprover--lean4---v4.36.0/bin'
+          $env:PATH = "$tool;$env:PATH"
+          & "$tool/lake.exe" env python "$root/experiments/publication-stage064ter/replay_win_authority.py" "$root/stage064real" "$root/buildwin"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "$root/stage064real/windows_authority.json")) { throw "Missing authority result" }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064q-win-authority
+          path: |
+            stage064real/*.log
+            stage064real/*.json
+            stage064real/*.stderr
+          retention-days: 30
+
+  linux-regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Final integrated Linux guard, cgroup and real native gate regression
+        run: |
+          set -euxo pipefail
+          git diff --exit-code dd0babe99c25f39d2d03c88608fd8f9f73259468 HEAD -- formalization
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev libssl-dev libzstd-dev
+          mkdir -p stage064q-linux/guard
+          python3 tests/prmc/stage061c/test_guard.py "$GITHUB_WORKSPACE/src/prmc" | tee stage064q-linux/guard/guard.json
+          python3 experiments/publication-stage064ter/test_platform_policy.py | tee stage064q-linux/guard/policy.json
+          bash tools/test_cgroup_061c.sh "$GITHUB_WORKSPACE/stage064q-linux/cgroup"
+          bash tools/replay_native_authority_062.sh "$GITHUB_WORKSPACE/.ci-mathlib" "$GITHUB_WORKSPACE/stage064q-linux/gate"
+          test -s stage064q-linux/gate/gate_results.json
+          bash tools/replay_authority_064.sh "$GITHUB_WORKSPACE/.ci-mathlib" "$GITHUB_WORKSPACE/stage064q-linux/industrial"
+          test -s stage064q-linux/industrial/telemetry/authority.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064q-linux
+          path: stage064q-linux/
+          retention-days: 30
