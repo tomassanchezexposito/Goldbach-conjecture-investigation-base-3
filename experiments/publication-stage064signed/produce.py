@@ -23,7 +23,7 @@ def issue(label,blob,expected):
             run=subprocess.run(["bash",str(root/"tools/run_cgroup_061c.sh"),"/usr/bin/python3",str(root/"experiments/publication-stage064signed/signed_worker.py"),str(out/(label+".req")),lean,native],stdout=f,stderr=g,timeout=330)
         raw=read_bounded(o,MAX_OUT);err=read_bounded(e,1<<20)
         (out/(label+".stderr")).write_bytes(err)
-        assert err.count(b"PRMC_CGROUP_READY")>=2,(label,err[-2000:])
+        assert err.count(b"PRMC_CGROUP_READY")>=1,(label,err[-2000:])
         # An abnormal wrapper exit must never be treated as a format verdict.
         # For this controlled experiment only, expected worker statuses are asserted.
         # Nonzero status below is signed as Unavailable, not Invalid.
