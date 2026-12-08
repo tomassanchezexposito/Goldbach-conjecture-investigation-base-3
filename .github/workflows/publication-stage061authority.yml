@@ -78,6 +78,7 @@ jobs:
           leanc -c -fPIC -O2 "$build/PrimeForeign.c" -o "$build/PrimeForeign.o"
           cc -c -fPIC -O2 -I"$(lean --print-prefix)/include" "$src/prime_authority_ffi.c" -o "$build/prime_authority_ffi.o"
           cc -shared "$build/PrimeForeign.o" "$build/prime_authority_ffi.o" -lcrypto -lzstd -o "$build/prmcffi.so"
+          nm -D "$build/prmcffi.so" | grep -E "foreign(Hash|Expand)|prmc_(sha256|expand)" | tee "$out/ffi-symbols.log"
           lean --root="$src" -DwarningAsError=true "$src/PrimeAuthorityCLI.lean"
           cp "$src"/Prime{CodecCore,WireVar,WireStructure,WireSemantics,ArchiveRefinement,WireContracts,Authority,AuthorityCLI,Foreign}.lean "$src/prime_authority_ffi.c" "$out/"
           cp "$GITHUB_WORKSPACE/src/prmc/authority.py" "$GITHUB_WORKSPACE/src/prmc/prmc.py" "$GITHUB_WORKSPACE/tests/prmc/authority_replay.py" "$out/"

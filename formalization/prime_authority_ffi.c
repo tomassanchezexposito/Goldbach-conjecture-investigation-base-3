@@ -23,3 +23,12 @@ LEAN_EXPORT lean_object *prmc_expand(b_lean_obj_arg lim,b_lean_obj_arg b) {
   if(ZSTD_isError(ret)||ret!=size){lean_dec(out);return lean_box(0);}
   lean_object *some=lean_alloc_ctor(1,1,0);lean_ctor_set(some,0,out);return some;
 }
+
+/* Lean interpreter lookup uses the Lean declaration's boxed entry point,
+   not the external C symbol. Boxed entry consumes its owned arguments. */
+__attribute__((weak,visibility("default"))) lean_object *l_foreignHash___boxed(lean_obj_arg b) {
+  lean_object *r=prmc_sha256(b);lean_dec(b);return r;
+}
+__attribute__((weak,visibility("default"))) lean_object *l_foreignExpand___boxed(lean_obj_arg lim,lean_obj_arg b) {
+  lean_object *r=prmc_expand(lim,b);lean_dec(lim);lean_dec(b);return r;
+}
