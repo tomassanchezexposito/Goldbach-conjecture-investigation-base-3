@@ -1,0 +1,59 @@
+name: Stage 06.4ter Windows real authority experiment
+on:
+  push:
+    branches: [verification/publication-stage06-4-win-authority]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-windows:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Native helper and job build
+        shell: pwsh
+        run: |
+          vcpkg install boost-multiprecision openssl zstd --triplet x64-windows-static
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake -S experiments/publication-stage064ter -B buildwin "-DCMAKE_TOOLCHAIN_FILE=$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build buildwin --config Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Recompile 129 declarations and replay actual Windows authority
+        shell: pwsh
+        run: |
+          $root = (Get-Location).Path
+          New-Item -ItemType Directory -Force stage064real | Out-Null
+          Set-Location .ci-mathlib
+          lake env python "$root/experiments/publication-stage064ter/replay_win_authority.py" "$root/stage064real" "$root/buildwin"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "$root/stage064real/windows_authority.json")) { throw "Missing authority result" }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064ter-win-authority
+          path: |
+            stage064real/*.log
+            stage064real/*.json
+            stage064real/*.stderr
+          retention-days: 30

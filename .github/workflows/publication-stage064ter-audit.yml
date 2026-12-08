@@ -1,0 +1,36 @@
+name: Stage 06.4ter independent Windows audit
+on:
+  push:
+    branches: [verification/publication-stage06-4-jobguard-audit]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  win-job:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and exercise experimental kernel job
+        shell: pwsh
+        run: |
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $vs) { throw "MSVC not found" }
+          $dev = Join-Path $vs 'VC\Auxiliary\Build\vcvars64.bat'
+          cmd /c "call `"$dev`" && cl /nologo /std:c++20 /EHsc /W4 /D_WIN32_WINNT=0x0A00 experiments\publication-stage064ter\jobguard.cpp /Fe:jobguard.exe"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force stage064ter | Out-Null
+          python experiments/publication-stage064ter/test_jobguard.py ./jobguard.exe stage064ter
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python experiments/publication-stage064ter/audit_jobguard.py ./jobguard.exe stage064ter
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path stage064ter/jobguard_audit.json)) { throw "Missing audit" }
+          if (-not (Test-Path stage064ter/jobguard.json)) { throw "Missing result" }
+          Copy-Item experiments/publication-stage064ter/jobguard.cpp,experiments/publication-stage064ter/test_jobguard.py,experiments/publication-stage064ter/audit_jobguard.py stage064ter
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064ter-win-audit
+          path: stage064ter/

@@ -20,7 +20,11 @@ import dataclasses
 import hashlib
 import os
 import re
-import resource
+import sys
+if sys.platform == "linux":
+    import resource
+else:
+    resource = None
 import selectors
 import signal
 import stat
@@ -30,6 +34,10 @@ import time
 from typing import Optional, Sequence, Tuple
 
 MAX_INT = 2**256 - 1
+PLATFORM_DENIAL = "local production authority is supported only on Linux; use a validated Linux deployment"
+
+def local_platform_supported() -> bool:
+    return sys.platform == "linux" and resource is not None
 
 
 @dataclasses.dataclass(frozen=True)
@@ -144,6 +152,8 @@ def parse_authority_output(out: bytes) -> Tuple[Optional[int], Tuple[int, ...]]:
 
 def snapshot_file(path: str, profile: Profile, workdir: str) -> Tuple[str, bytes]:
     """Bounded read of a regular file (no symlink follow), copied to a private snapshot."""
+    if not local_platform_supported():
+        raise ValueError(PLATFORM_DENIAL)
     fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
     try:
         st = os.fstat(fd)
@@ -220,6 +230,8 @@ def run_authority(path: str, command: Sequence[str], profile: Profile = PRODUCTI
     """Run the pinned authority on a file. `command` is the fixed argv prefix
     (e.g. [authority_binary, helper_binary]); the snapshot path is appended.
     Never raises for file-dependent conditions; returns a classified result."""
+    if not local_platform_supported():
+        return AuthorityResult(Outcome.UNAVAILABLE, reason=PLATFORM_DENIAL)
     t0 = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="prmc-auth-") as work:
         os.chmod(work, 0o700)
@@ -355,6 +367,8 @@ def decode_authorized_file(path, command, profile=PRODUCTION):
 def decode_checked_file(path, command, profile=PRODUCTION):
     """Lean result cross-checked against the optimized Python decoder on the SAME snapshot
     bytes: N and the complete value sequence must agree. A disagreement is never accepted."""
+    if not local_platform_supported():
+        raise AuthorityError(AuthorityResult(Outcome.UNAVAILABLE, reason=PLATFORM_DENIAL))
     import prmc
     # Use one private, read-only snapshot for both consumers. Never reopen the
     # caller's path after authorization or equate byte strings by digest alone.

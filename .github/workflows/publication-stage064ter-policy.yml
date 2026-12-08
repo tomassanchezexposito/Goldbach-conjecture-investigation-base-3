@@ -1,0 +1,30 @@
+name: Stage 06.4ter explicit production platform policy
+on:
+  push:
+    branches: [verification/publication-stage06-4-platform-policy]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p stage064policy
+          python experiments/publication-stage064ter/test_platform_policy.py | tee stage064policy/policy.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064ter-policy-${{ matrix.os }}
+          path: stage064policy/
+          retention-days: 30
