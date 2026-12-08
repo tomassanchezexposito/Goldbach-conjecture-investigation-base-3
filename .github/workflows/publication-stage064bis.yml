@@ -17,10 +17,12 @@ jobs:
           sudo apt-get install -y libboost-dev
           mkdir -p stage064bis
           g++ -std=c++20 -O3 -Wall -Wextra -Werror src/ar_sieve/ar_sieve.cpp -o /tmp/ar-sieve
-          python3 src/ar_sieve/test_ar_sieve.py /tmp/ar-sieve stage064bis | tee stage064bis/replay.log
+          python3 -B src/ar_sieve/test_ar_sieve.py /tmp/ar-sieve stage064bis | tee stage064bis/replay.log
           g++ --version > stage064bis/compiler.txt
           lscpu > stage064bis/cpu.txt
-          sha256sum src/ar_sieve/* > stage064bis/source.sha256
+          sha256sum src/ar_sieve/{ARSieveV2.lean,README.md,ar_sieve.cpp,ar_sieve.py,test_ar_sieve.py} > stage064bis/source.sha256
+          mkdir -p stage064bis/source
+          cp src/ar_sieve/{ARSieveV2.lean,README.md,ar_sieve.cpp,ar_sieve.py,test_ar_sieve.py} stage064bis/source/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
