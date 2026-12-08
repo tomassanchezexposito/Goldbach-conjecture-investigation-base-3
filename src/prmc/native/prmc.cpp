@@ -13,6 +13,7 @@
 #include <iostream>
 #include <memory>
 #include <limits>
+#include <list>
 #include <numeric>
 #include <optional>
 #include <span>
@@ -101,11 +102,15 @@ struct Wheel{
     Int value(const Int& u)const{return (u/R.size())*W+R[(u%R.size()).convert_to<S>()];}
 };
 bool lower(const Int& x,const std::optional<Int>& N){return x>=0&&x<=MAX&&(!N||2*x<*N);}
-struct Entry{Int key; S count,mode,length,prefix;std::vector<U> os;};
+struct Entry{Int key; S count,mode,length,prefix,start;std::vector<U> os;};
 struct Archive{
     U W=0,B=0;S count=0;Int span=0;std::optional<Int>N;
     std::unique_ptr<Wheel>wheel; std::vector<Int> ex;std::vector<Entry> es;
-    explicit Archive(View bytes){
+    View wire; bool eager; S cache_limit; mutable S block_reads=0;
+    mutable std::list<std::pair<S,std::vector<U>>> cache;
+    mutable std::vector<U> scratch;
+    explicit Archive(View bytes,bool eager_mode=true,S cache_blocks=1):wire(bytes),eager(eager_mode),cache_limit(cache_blocks){
+        req(cache_blocks<=32,"cache blocks");
         budget(bytes.size()<=FILE_MAX,"file profile");req(bytes.size()>=70,"short file");
         View body=bytes.first(bytes.size()-32);req(eq(sha(body),bytes.last(32)),"outer digest");
         Cursor c{body};req(eq(c.take(5),MAGIC),"magic");Byte flag=c.byte();req(flag<2,"flag");
@@ -125,41 +130,60 @@ struct Archive{
             S n=c.small(B);req(n>0&&n<=count-ne-prefix,"cardinality");
             S m=c.byte();req(m<4,"mode");S l=c.small(1u<<30);req(l>0&&l<=body.size()-total,"payload length");
             work+=(m<2?(B+7)/8:3*n);budget(work<=RAW_WORK,"raw work profile");
-            es.push_back({key,n,m,l,prefix,{}});total+=l;prefix+=n;
+            es.push_back({key,n,m,l,prefix,total,{}});total+=l;prefix+=n;
         }
         req(prefix==count-ne&&((es.empty()&&span==0)||(!es.empty()&&(span-1)/B==es.back().key)),"span/cardinality");
         req(total==body.size()-c.p,"payload total");
-        for(S i=0;i<es.size();++i){
-            auto& e=es[i];View raw=c.take(e.length);S lim=e.mode<2?(B+7)/8:3*e.count;
-            Bytes storage;if(e.mode%2){storage=expand(raw,lim);raw=storage;}
-            req(raw.size()<=lim,"raw size");e.os.reserve(e.count);
-            if(e.mode<2){
-                req(raw.size()==lim,"bitmap length");
-                for(S j=0;j<raw.size();++j){unsigned v=raw[j];while(v){
-                    U o=static_cast<U>(8*j+std::countr_zero(v));req(o<B&&e.os.size()<e.count,"bitmap padding/count");
-                    e.os.push_back(o);v&=v-1;}}
-            }else{
-                Cursor a{raw};S acc=0;
-                for(S j=0;j<e.count;++j){S d=a.small(B);req(d>0&&d<=B-acc,"delta range");acc+=d;e.os.push_back(static_cast<U>(acc-1));}
-                req(a.p==raw.size(),"delta trailing");
-            }
-            req(e.os.size()==e.count&&!e.os.empty(),"block count");
-            Int end=e.key*B+e.os.back();
-            req(end<span&&(i+1!=es.size()||end+1==span)&&lower(wheel->value(end),N),"block final");
-        }
+        S payload_start=c.p;
+        for(auto& e:es)e.start+=payload_start;
+        if(eager)for(S i=0;i<es.size();++i)es[i].os=load(i);
         Hash h;start_hash(h,N);S n=0;Int prev=-1;
         each([&](const Int& x){req(x>prev&&lower(x,N),"decoded order");h.addvar(x);prev=x;++n;});
         req(n==count&&eq(h.finish(),digest),"decoded digest");
     }
+    std::vector<U> load(S i)const{
+            const auto& e=es[i];View raw=wire.subspan(e.start,e.length);S lim=e.mode<2?(B+7)/8:3*e.count;
+            Bytes storage;if(e.mode%2){storage=expand(raw,lim);raw=storage;}
+            req(raw.size()<=lim,"raw size");std::vector<U> os;os.reserve(e.count);
+            if(e.mode<2){
+                req(raw.size()==lim,"bitmap length");
+                for(S j=0;j<raw.size();++j){unsigned v=raw[j];while(v){
+                    U o=static_cast<U>(8*j+std::countr_zero(v));req(o<B&&os.size()<e.count,"bitmap padding/count");
+                    os.push_back(o);v&=v-1;}}
+            }else{
+                Cursor a{raw};S acc=0;
+                for(S j=0;j<e.count;++j){S d=a.small(B);req(d>0&&d<=B-acc,"delta range");acc+=d;os.push_back(static_cast<U>(acc-1));}
+                req(a.p==raw.size(),"delta trailing");
+            }
+            req(os.size()==e.count&&!os.empty(),"block count");
+            Int end=e.key*B+os.back();
+            req(end<span&&(i+1!=es.size()||end+1==span)&&lower(wheel->value(end),N),"block final");
+        ++block_reads;return os;
+    }
+    const std::vector<U>& offsets(S i)const{
+        if(eager)return es[i].os;
+        if(!cache_limit){scratch=load(i);return scratch;}
+        for(auto it=cache.begin();it!=cache.end();++it)if(it->first==i){
+            cache.splice(cache.begin(),cache,it);return cache.front().second;}
+        // Evict before allocating the next cached block.
+        if(cache.size()==cache_limit)cache.pop_back();
+        cache.emplace_front(i,load(i));return cache.front().second;
+    }
+    S resident_offset_count()const{
+        S n=0;if(eager){for(auto& e:es)n+=e.os.capacity();}
+        else{n=scratch.capacity();for(auto& x:cache)n+=x.second.capacity();}
+        return n;
+    }
     template<class F> void each(F f)const{
         S j=0;
-        for(auto& e:es){
+        for(S i=0;i<es.size();++i){
+            const auto& e=es[i];const auto& os=offsets(i);
             Int base=e.key*B;
             // Checked small-coordinate path. Larger integers retain exact multiprecision arithmetic.
             bool small=base<=std::numeric_limits<std::uint64_t>::max()-B &&
                        base+B<=Int((std::numeric_limits<std::uint64_t>::max()-(W-1))/W)*wheel->R.size();
             auto b=small?base.convert_to<std::uint64_t>():0;
-            for(U o:e.os){
+            for(U o:os){
                 Int x;
                 if(small){auto u=b+o; x=(u/wheel->R.size())*std::uint64_t(W)+wheel->R[u%wheel->R.size()];}
                 else x=wheel->value(base+o);
@@ -175,7 +199,9 @@ struct Archive{
         Int u=wheel->coordinate(x,static_cast<U>(j)),k=u/B;U o=(u%B).convert_to<U>();
         auto i=std::lower_bound(es.begin(),es.end(),k,[](const Entry& e,const Int& k){return e.key<k;});
         if(i==es.end())return count-ex.size();
-        return i->prefix+(i->key==k?std::lower_bound(i->os.begin(),i->os.end(),o)-i->os.begin():0);
+        if(i->key!=k||o==0)return i->prefix;
+        const auto& os=offsets(static_cast<S>(i-es.begin()));
+        return i->prefix+(std::lower_bound(os.begin(),os.end(),o)-os.begin());
     }
     S rank(const Int& x)const{return regular_rank(x)+(std::lower_bound(ex.begin(),ex.end(),x)-ex.begin());}
     bool contains(const Int& x)const{
@@ -183,7 +209,8 @@ struct Archive{
         int j=wheel->ranks[wheel->residue(x)];if(j<0)return std::binary_search(ex.begin(),ex.end(),x);
         Int u=wheel->coordinate(x,static_cast<U>(j)),k=u/B;U o=(u%B).convert_to<U>();
         auto i=std::lower_bound(es.begin(),es.end(),k,[](const Entry& e,const Int& k){return e.key<k;});
-        return i!=es.end()&&i->key==k&&std::binary_search(i->os.begin(),i->os.end(),o);
+        if(i==es.end()||i->key!=k)return false;
+        const auto& os=offsets(static_cast<S>(i-es.begin()));return std::binary_search(os.begin(),os.end(),o);
     }
     Int select(S k)const{
         req(k<count,"select ordinal");S lo=0,hi=ex.size();
@@ -191,7 +218,7 @@ struct Archive{
         k-=lo;
         auto it=std::upper_bound(es.begin(),es.end(),k,[](S k,const Entry&e){return k<e.prefix;});
         req(it!=es.begin(),"select directory");--it;
-        return wheel->value(it->key*B+it->os.at(k-it->prefix));
+        return wheel->value(it->key*B+offsets(static_cast<S>(it-es.begin())).at(k-it->prefix));
     }
 };
 Bytes encode(const std::vector<Int>& xs,U W,U B,const std::optional<Int>&N,int level){
@@ -255,9 +282,14 @@ int main(int argc,char**argv){
             auto b=encode(xs,static_cast<U>(arg(argv[4],MAX_W)),static_cast<U>(arg(argv[5],MAX_B)),N,argc==8?static_cast<int>(arg(argv[7],19)):3);
             Archive a(b);write_file(argv[3],b);std::cout<<b.size()<<'\n';return 0;
         }
-        req(argc==3,"decode arguments");auto start=std::chrono::steady_clock::now();auto b=read_file(argv[2]);Archive a(b);
+        bool lazy=cmd.ends_with("-lazy");
+        if(lazy)cmd.resize(cmd.size()-5);
+        req(argc==(lazy?4:3),"decode arguments");
+        S cache_blocks=lazy?arg(argv[3],32):1;
+        auto start=std::chrono::steady_clock::now();auto b=read_file(argv[2]);Archive a(b,!lazy,cache_blocks);
         auto ns=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count();
         if(cmd=="verify"){std::cout<<a.count<<" "<<ns<<'\n';return 0;}
+        if(cmd=="stats"){std::cout<<a.count<<" "<<b.size()<<" "<<a.resident_offset_count()*sizeof(U)<<" "<<a.block_reads<<'\n';return 0;}
         if(cmd=="decode"){
             if(a.N)std::cout<<"pair "<<*a.N<<'\n';else std::cout<<"set\n";
             a.each([](const Int& x){std::cout<<x<<'\n';});

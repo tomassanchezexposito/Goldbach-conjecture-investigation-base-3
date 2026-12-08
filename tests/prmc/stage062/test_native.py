@@ -7,7 +7,7 @@ import prmc
 
 def main():
     exe=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=True)
-    g=random.Random(62026);valid=queries=mut=reject=accepted_same=byte_equal=0;historical=[]
+    g=random.Random(62026);valid=queries=mut=reject=accepted_same=byte_equal=lazy_replays=lazy_queries=0;historical=[]
     with tempfile.TemporaryDirectory() as d:
         p=Path(d)/"in.prmc";q=Path(d)/"native.prmc";t=Path(d)/"values.txt"
         def run(*a,inp=None):
@@ -16,11 +16,14 @@ def main():
             assert r.returncode==0,(r.args,r.returncode,r.stderr[:2000])
             return r.stdout
         def exact(blob,xs,N,do_queries=True):
-            nonlocal valid,queries
+            nonlocal valid,queries,lazy_replays,lazy_queries
             p.write_bytes(blob)
             expected=("set\n" if N is None else f"pair {N}\n")+"".join(f"{x}\n" for x in xs)
             assert expect(run("decode",p))==expected.encode()
             valid+=1
+            for cache in (0,1,32):
+                assert expect(run('decode-lazy',p,cache))==expected.encode()
+                lazy_replays+=1
             if do_queries:
                 requests=[];answers=[]
                 for x in [-1,0,prmc.MAX_INT,prmc.MAX_INT+1]+[g.getrandbits(256) for _ in range(3)]+list(xs[:5]):
@@ -30,8 +33,12 @@ def main():
                     requests.append(f"select {i}");answers.append(str(xs[i]))
                 assert expect(run("query",p,inp=("\n".join(requests)+"\n").encode())).decode().splitlines()==answers
                 queries+=len(answers)
+                for cache in (0,1,32):
+                    assert expect(run('query-lazy',p,cache,inp=('\n'.join(requests)+'\n').encode())).decode().splitlines()==answers
+                    lazy_queries+=len(answers)
         corpus=[]
-        for i in range(250):
+        cases=int(os.environ.get('PRMC_CASES','250')); mutations=int(os.environ.get('PRMC_MUTATIONS','1024'))
+        for i in range(cases):
             W=g.choice([1,6,30,210,2310,30030]);B=g.choice([1,7,64,1024,65536,1<<20])
             base=g.choice([0,2**64-2048,2**128,2**250,prmc.MAX_INT-2048])
             xs=sorted({base+g.randrange(2049) for _ in range(g.randrange(41))})
@@ -50,7 +57,7 @@ def main():
             head=prmc.MAGIC+b'\x00'+b''.join(map(prmc.uv,[1,B,len(xs),0,1,8]))+prmc.canonical_hash(xs)
             body=head+b'\x01\x03'+bytes([mode])+prmc.uv(len(raw))+raw
             exact(body+hashlib.sha256(body).digest(),xs,None)
-        for i in range(1024):
+        for i in range(mutations):
             b,xs,N=corpus[i%len(corpus)]
             body=bytearray(b[:-32])
             if i%4==0: bad=b[:g.randrange(len(b))]
@@ -71,7 +78,7 @@ def main():
                 if r.returncode==2:assert py is None,(i,"native rejected Python-valid")
                 reject+=1
             mut+=1
-        for row in json.loads((root/"tests/prmc/fixtures/expected_python_observation.json").read_text()):
+        for row in ([] if os.environ.get('PRMC_SKIP_HISTORICAL') else json.loads((root/"tests/prmc/fixtures/expected_python_observation.json").read_text())):
             path=root/"tests/prmc/fixtures"/row["file"];blob=path.read_bytes();assert hashlib.sha256(blob).hexdigest()==row["sha256"]
             a=prmc.Archive(blob);assert a.verify()
             xs=list(a.values());assert len(xs)==row["count"]
@@ -89,9 +96,22 @@ def main():
                 answer.extend([str(x),str(bisect.bisect_left(xs,y)),"1"])
             assert expect(run("query",p,inp=("\n".join(request)+"\n").encode())).decode().splitlines()==answer
             queries+=len(answer)
+            # Same historical workload; include no-cache and 1/32-block cache.
+            for cache in (0,1,32):
+                assert expect(run("query-lazy",p,cache,inp=("\n".join(request)+"\n").encode())).decode().splitlines()==answer
+                lazy_queries+=len(answer)
+            stats={}
+            for cache in (None,0,1,32):
+                argv=("stats",p) if cache is None else ("stats-lazy",p,cache)
+                z=list(map(int,expect(run(*argv)).split()))
+                assert z[0]==len(xs) and z[1]==len(blob)
+                stats["eager" if cache is None else str(cache)]=dict(offset_capacity_bytes=z[2],block_reads=z[3])
+            assert stats["0"]["offset_capacity_bytes"]<=4*a.B
+            assert stats["1"]["offset_capacity_bytes"]<=4*a.B
+            assert stats["32"]["offset_capacity_bytes"]<=32*4*a.B
             v=expect(run("verify",path)).decode().split();assert int(v[0])==len(xs)
-            historical.append(dict(file=row["file"],members=len(xs),bytes=len(blob),decode_wall_s=elapsed,verify_ns=int(v[1]),exact=True))
-    result=dict(status="PASS",valid_archives=valid,encoder_cross_replays=250,byte_identical=byte_equal,queries=queries,mutations=mut,rejected=reject,accepted_same=accepted_same,historical=historical)
+            historical.append(dict(file=row["file"],members=len(xs),bytes=len(blob),decode_wall_s=elapsed,verify_ns=int(v[1]),index_stats=stats,exact=True))
+    result=dict(status="PASS",valid_archives=valid,encoder_cross_replays=cases,byte_identical=byte_equal,queries=queries,lazy_replays=lazy_replays,lazy_queries=lazy_queries,mutations=mut,rejected=reject,accepted_same=accepted_same,historical=historical)
     (out/"native_results.json").write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps(result,sort_keys=True),flush=True)
 if __name__=="__main__":main()

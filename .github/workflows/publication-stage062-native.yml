@@ -25,6 +25,8 @@ jobs:
           dpkg-query -W libboost-dev libssl-dev libzstd-dev | tee -a stage062-native/environment.log
           g++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -Werror src/prmc/native/prmc.cpp -lcrypto -lzstd -o /tmp/prmc-native
           python3 tests/prmc/stage062/test_native.py /tmp/prmc-native stage062-native | tee stage062-native/test.log
+          clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer src/prmc/native/prmc.cpp -lcrypto -lzstd -o /tmp/prmc-native-sanitize
+          ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 PRMC_CASES=40 PRMC_MUTATIONS=128 PRMC_SKIP_HISTORICAL=1 python3 tests/prmc/stage062/test_native.py /tmp/prmc-native-sanitize stage062-native/sanitize | tee stage062-native/sanitize.log
           sha256sum src/prmc/native/prmc.cpp tests/prmc/stage062/test_native.py src/prmc/native_gate.py | tee stage062-native/source_hashes.log
           cp src/prmc/native/prmc.cpp tests/prmc/stage062/test_native.py src/prmc/native_gate.py stage062-native/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
