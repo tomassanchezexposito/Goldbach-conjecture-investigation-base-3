@@ -36,9 +36,10 @@ def decode_authorized(blob, command, timeout=120):
 def decode_checked(blob, command, timeout=120):
     """Check optimized reconstruction against the exact authoritative output.
     No digest-only comparison. Never treat a mismatch as acceptance."""
+    blob=bytes(blob)
     N,xs=decode_authorized(blob,command,timeout)
     try:
-        a=prmc.Archive(bytes(blob))
+        a=prmc.Archive(blob)
         if not a.verify() or a.N!=N or tuple(a.values())!=xs:
             raise AuthorityError("Python disagrees with Lean")
     except prmc.FormatError as e:

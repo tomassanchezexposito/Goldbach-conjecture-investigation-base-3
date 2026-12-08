@@ -28,6 +28,10 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
+      - name: Install system C adapter dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev libzstd-dev
       - name: Compile scalar and structural grammar and audit axioms
         working-directory: .ci-mathlib
         shell: bash
@@ -71,8 +75,13 @@ jobs:
               print("PASS:",mod,count)
           PY
           lean --root="$src" -DwarningAsError=true -o "$build/PrimeForeign.olean" -c "$build/PrimeForeign.c" "$src/PrimeForeign.lean"
-          leanc -shared -fPIC -O2 "$build/PrimeForeign.c" "$src/prime_authority_ffi.c" -lcrypto -lzstd -o "$build/prmcffi.so"
+          leanc -c -fPIC -O2 "$build/PrimeForeign.c" -o "$build/PrimeForeign.o"
+          cc -c -fPIC -O2 -I"$(lean --print-prefix)/include" "$src/prime_authority_ffi.c" -o "$build/prime_authority_ffi.o"
+          cc -shared "$build/PrimeForeign.o" "$build/prime_authority_ffi.o" -lcrypto -lzstd -o "$build/prmcffi.so"
           lean --root="$src" -DwarningAsError=true "$src/PrimeAuthorityCLI.lean"
+          cp "$src"/Prime{CodecCore,WireVar,WireStructure,WireSemantics,ArchiveRefinement,WireContracts,Authority,AuthorityCLI,Foreign}.lean "$src/prime_authority_ffi.c" "$out/"
+          cp "$GITHUB_WORKSPACE/src/prmc/authority.py" "$GITHUB_WORKSPACE/src/prmc/prmc.py" "$GITHUB_WORKSPACE/tests/prmc/authority_replay.py" "$out/"
+          dpkg-query -W libssl-dev libzstd-dev | tee "$out/libraries.log"
           python3 "$GITHUB_WORKSPACE/tests/prmc/authority_replay.py" "$src/PrimeAuthorityCLI.lean" "$build/prmcffi.so" | tee "$out/replay.log"
           SH
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
