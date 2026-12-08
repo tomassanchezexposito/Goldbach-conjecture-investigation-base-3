@@ -45,7 +45,23 @@ def HeaderGrammar (bs : Bytes) (out : Header × Bytes) : Prop :=
 
 theorem header_grammar_iff (bs : Bytes) (out : Header × Bytes) :
     readHeader bs = some out ↔ HeaderGrammar bs out := by
-  simp [readHeader,HeaderGrammar,fail_iff,Option.bind_eq_some_iff,scalar_iff,sum_iff,Prod.exists]
+  simp [readHeader,HeaderGrammar,Option.bind_eq_some_iff,scalar_iff,Prod.exists]
+  intro _
+  constructor
+  · rintro ⟨flag,hflag,hfl,w,s1,hw,b,s2,hb,hwb,c,s3,hc,ne,s4,hne,nb,s5,hnb,sp,s6,hsp,ht⟩
+    refine ⟨flag,hflag,hfl,w,s1,hw,b,s2,hb,hwb,c,s3,hc,ne,s4,hne,nb,s5,hnb,sp,s6,hsp,?_⟩
+    by_cases hf : flag = 1
+    · simp [hf,SumField,Option.bind_eq_some_iff,Option.map_eq_some_iff,scalar_iff,Prod.exists] at ht ⊢
+      exact ht
+    · simp [hf,SumField] at ht ⊢
+      exact ht
+  · rintro ⟨flag,hflag,hfl,w,s1,hw,b,s2,hb,hwb,c,s3,hc,ne,s4,hne,nb,s5,hnb,sp,s6,hsp,ht⟩
+    refine ⟨flag,hflag,hfl,w,s1,hw,b,s2,hb,hwb,c,s3,hc,ne,s4,hne,nb,s5,hnb,sp,s6,hsp,?_⟩
+    by_cases hf : flag = 1
+    · simp [hf,SumField,Option.bind_eq_some_iff,Option.map_eq_some_iff,scalar_iff,Prod.exists] at ht ⊢
+      exact ht
+    · simp [hf,SumField] at ht ⊢
+      exact ht
   
 #print axioms scalar_iff
 #print axioms fail_iff
