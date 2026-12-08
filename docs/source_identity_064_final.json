@@ -1,0 +1,222 @@
+{
+  "status": "PASS",
+  "regression_commit": "2f017d6e68ac1b12da6342fd699baebfefd3dbca",
+  "candidate_commit": "d1a9ff648f9ebb143ee08f8b246dd89cc12cf725",
+  "identical_selected_blobs": [
+    {
+      "path": "formalization/AuditStage77.lean",
+      "git_blob": "f6379c429d576e8373ebd1f7d4dc496a2446cec9"
+    },
+    {
+      "path": "formalization/PrimeArchiveRefinement.lean",
+      "git_blob": "efc32180f73cf395a0a14e88acdffcaffe2977ac"
+    },
+    {
+      "path": "formalization/PrimeAuthority.lean",
+      "git_blob": "5f5b2694c0c73cbb086a83bc7b4551d1cb0fc1dc"
+    },
+    {
+      "path": "formalization/PrimeAuthorityCLI.lean",
+      "git_blob": "8da5917b5ae0cd329b7c017a3311e3c8edcda381"
+    },
+    {
+      "path": "formalization/PrimeAuthorityIO.lean",
+      "git_blob": "fa55e6e732d480f236cc6fdb738295eda6aa93da"
+    },
+    {
+      "path": "formalization/PrimeCodecCore.lean",
+      "git_blob": "af0b81106e9506cb9e17a54b3f458eb991291ba0"
+    },
+    {
+      "path": "formalization/PrimeForeign.lean",
+      "git_blob": "4db1ad616fef5d579cc5a734c597a234c0fee053"
+    },
+    {
+      "path": "formalization/PrimeFullGrammar.lean",
+      "git_blob": "71f5472d6b72e7f118304332e8658f119b129e8e"
+    },
+    {
+      "path": "formalization/PrimeHeaderGrammar.lean",
+      "git_blob": "2faba297b05e29398c3a566486121092db40c55a"
+    },
+    {
+      "path": "formalization/PrimeIORefinement.lean",
+      "git_blob": "724fd1e2873e094d2f7e88dca3451faa07fffb3a"
+    },
+    {
+      "path": "formalization/PrimeIndependentGrammar.lean",
+      "git_blob": "e2070329d88789c4d3a13697387f5b746b5464e1"
+    },
+    {
+      "path": "formalization/PrimeWireContracts.lean",
+      "git_blob": "ac984a55425dcd4bb08bff55286d90ced7796ebd"
+    },
+    {
+      "path": "formalization/PrimeWireSemantics.lean",
+      "git_blob": "d3ead63fcf2584ed2512295607a98bc3bc09822b"
+    },
+    {
+      "path": "formalization/PrimeWireStructure.lean",
+      "git_blob": "115bf595eb06849151a623bbaadcb8125c2bc6d8"
+    },
+    {
+      "path": "formalization/PrimeWireVar.lean",
+      "git_blob": "10cd87117d54286eac7babb1d303c46a562b2943"
+    },
+    {
+      "path": "formalization/README.md",
+      "git_blob": "d9d664979ef76785bc296a4fb1825f40d99c1f19"
+    },
+    {
+      "path": "formalization/SHA256SUMS",
+      "git_blob": "7e437d5068b1270f50137d8260a8141e8a6e862e"
+    },
+    {
+      "path": "formalization/ThreeCaseCoverage.lean",
+      "git_blob": "f6d24fff315b6484c3a33b8f4c58c27fbfd0f29b"
+    },
+    {
+      "path": "formalization/ThreeCaseExceptional.lean",
+      "git_blob": "d2f52dc88a655a417da7bde19d39aeb79d72fcd3"
+    },
+    {
+      "path": "formalization/ThreeCaseIntersections.lean",
+      "git_blob": "90d7ef0a13f9a8c6e433580db2936e368d74bc4d"
+    },
+    {
+      "path": "formalization/ThreeCaseObstruction.lean",
+      "git_blob": "b83bde96ab43072ef3d2e37f24a1c72b9afca2da"
+    },
+    {
+      "path": "formalization/ThreeCaseSieve.lean",
+      "git_blob": "4a31f08a642b1fd4edcc2c45b541a30eeff39d42"
+    },
+    {
+      "path": "formalization/check-axioms.py",
+      "git_blob": "f99167987d3de43706412e6ad9e65c9c91c1cc5e"
+    },
+    {
+      "path": "formalization/lean-toolchain",
+      "git_blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+    },
+    {
+      "path": "formalization/prime_authority_ffi.c",
+      "git_blob": "9c89926a79d72f4f1fda7bbc45157cb8a555ea85"
+    },
+    {
+      "path": "formalization/prime_authority_helper.c",
+      "git_blob": "1f1c316cb200ea91c193115968fcc84918e5f773"
+    },
+    {
+      "path": "formalization/verify-lean.sh",
+      "git_blob": "9040de004e38467fe3ccc0498b5ed5d8114ae96d"
+    },
+    {
+      "path": "src/prmc/FORMAT.md",
+      "git_blob": "f1c732e7d5f085dba2ed15fcd32c3490b1f56c86"
+    },
+    {
+      "path": "src/prmc/authority.py",
+      "git_blob": "a6170675b1401b944369ddd431f2a136a97cebf8"
+    },
+    {
+      "path": "src/prmc/authority_guard.py",
+      "git_blob": "5c87e6868cefb1a928d97d5e6ec768dafc6ce2c0"
+    },
+    {
+      "path": "src/prmc/cli.py",
+      "git_blob": "2f64a8af355bc3f8befc4830c1b56260a483ff0b"
+    },
+    {
+      "path": "src/prmc/native/prmc.cpp",
+      "git_blob": "e80d56a343c6b6b8b47518e76a988cf49cdadd0a"
+    },
+    {
+      "path": "src/prmc/native_gate.py",
+      "git_blob": "2ba5a81b6ecd236096216141bde5440afa87ea45"
+    },
+    {
+      "path": "src/prmc/prmc.py",
+      "git_blob": "c96c783c5875113aa8d6f4aa35f1cfa7168e0f2e"
+    },
+    {
+      "path": "tools/cgroup_061c_entry.py",
+      "git_blob": "c3a58d857ef0a58944ea405ace11114a23f22ec3"
+    },
+    {
+      "path": "tools/replay_authority_064.sh",
+      "git_blob": "1e5819adb9939887ee5e1cfdc6bf1c38b2f9f534"
+    },
+    {
+      "path": "tools/replay_native_authority_062.sh",
+      "git_blob": "6dcaf104405e55874061d1008419dc6d4d852ef4"
+    },
+    {
+      "path": "tools/run_cgroup_061c.sh",
+      "git_blob": "353a8904d704e6ee199b7d12717b82eac498c291"
+    }
+  ],
+  "new_experimental_protocols": [
+    {
+      "path": "src/prmc/compact_protocol.py",
+      "git_blob": "5736a82a31665b116870db5b55ae09929b825513"
+    },
+    {
+      "path": "src/prmc/signed_protocol.py",
+      "git_blob": "d4c3771886b5847bd705b7261de6071b57a6ecd0"
+    }
+  ],
+  "workflow_run": 48160812632,
+  "jobs": [
+    {
+      "name": "backend",
+      "id": 147812493656,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "client (macos-15-intel)",
+      "id": 147815107858,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "client (windows-2025)",
+      "id": 147815107919,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "name": "client (ubuntu-24.04)",
+      "id": 147815108143,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16220095360,
+      "name": "stage064compact-client-windows-2025",
+      "digest": "sha256:1e6d49f12a08ac5c6218b9157daa45ae21b1e0db19990fee30add162229cceab",
+      "expired": false
+    },
+    {
+      "id": 16216830250,
+      "name": "stage064compact-transcripts",
+      "digest": "sha256:63f0aedb115ad1049373af96f3e23bbf86d2eb4b924275c9d306ef89804e4c2a",
+      "expired": false
+    },
+    {
+      "id": 16216766640,
+      "name": "stage064compact-client-macos-15-intel",
+      "digest": "sha256:4c9b564fdd49798b2321f5c3eccd99a1b2b469bb594c982b2e3a50603ad86ce6",
+      "expired": false
+    },
+    {
+      "id": 16213784455,
+      "name": "stage064compact-client-ubuntu-24.04",
+      "digest": "sha256:28fa961547998ab8a271a835dbf27d93dac0ed28d2c9ab463f44cb70c3d9e7bd",
+      "expired": false
+    }
+  ]
+}
