@@ -1,0 +1,33 @@
+name: Stage 06.4 real telemetry corrected replay
+on:
+  push:
+    branches: [verification/publication-stage06-4-telemetry]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  telemetry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and verify real telemetry
+        run: |
+          set -euxo pipefail
+          sudo apt-get update
+          sudo apt-get install -y libboost-dev libssl-dev libzstd-dev
+          cmake -S experiments/publication-stage064 -B build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release
+          mkdir -p stage064
+          python3 experiments/publication-stage064/telemetry.py build/prmc-native stage064 | tee stage064/telemetry.log
+          test -s stage064/telemetry.json
+          sha256sum experiments/publication-stage064/telemetry.py src/prmc/native/prmc.cpp src/prmc/prmc.py > stage064/source.sha256
+          cp experiments/publication-stage064/telemetry.py stage064/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage064-telemetry
+          path: stage064/
+          retention-days: 30

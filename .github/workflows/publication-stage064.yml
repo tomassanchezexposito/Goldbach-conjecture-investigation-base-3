@@ -49,7 +49,9 @@ jobs:
       - name: Real industrial data
         if: runner.os == 'Linux'
         run: |
+          set -euxo pipefail
           python3 experiments/publication-stage064/telemetry.py build/prmc-native stage064/telemetry | tee stage064/telemetry.log
+          test -s stage064/telemetry/telemetry.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
