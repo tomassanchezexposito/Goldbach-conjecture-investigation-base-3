@@ -1,0 +1,29 @@
+name: Stage 06.6 publication metadata audit
+on:
+  push:
+    branches: [verification/publication-stage06-6-release-preparation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          mkdir stage066
+          python3 tools/check_publication_066.py stage066/audit.json
+          python3 -m venv /tmp/cff066
+          /tmp/cff066/bin/pip install cffconvert==2.0.0
+          /tmp/cff066/bin/cffconvert --validate | tee stage066/cff.log
+          cp CITATION.cff docs/PUBLICATION_066* docs/LEDGER_DELTA_PROPOSED_066.md tools/check_publication_066.py stage066/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage066-editorial
+          path: stage066/
