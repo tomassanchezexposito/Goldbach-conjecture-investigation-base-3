@@ -1,13 +1,8 @@
-{
-  "cff-version": "1.2.0",
-  "message": "If you use this research repository, cite the specific commit and the relevant publication. This metadata does not grant a license or imply peer review.",
-  "title": "The Sánchez Conjecture — prime progressions and reflected even-number representations",
-  "authors": [
-    {
-      "family-names": "Sánchez Expósito",
-      "given-names": "Tomás"
-    }
-  ],
-  "type": "software",
-  "repository-code": "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3"
-}
+cff-version: 1.2.0
+message: "If you use this research repository, cite the specific commit and the relevant publication. This metadata does not grant a license or imply peer review."
+title: "The Sánchez Conjecture — prime progressions and reflected even-number representations"
+authors:
+  - family-names: "Sánchez Expósito"
+    given-names: "Tomás"
+type: software
+repository-code: "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3"

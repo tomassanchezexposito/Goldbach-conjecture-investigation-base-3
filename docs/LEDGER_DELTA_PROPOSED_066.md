@@ -7,3 +7,5 @@ Date 2026-12-09. L1 documentary preparation; inherited L2 conditional results. B
 - O066-PUBLICATION (Open obligation): finalize article and bilingual book, verify actual editorial terms, retain external human review as pending, obtain approval before publication; durable evidence deposit and canonical ledger integration still pending.
 - O78.1 unchanged; no Goldbach or RH proof, no inference from prime-deletion-stable averages. Stop after metadata audit; no repeated benchmarks or formal builds without changed sources.
 References: docs/PUBLICATION_066.md, docs/PUBLICATION_066_INVENTORY.json, CI 48168541763, CFF https://citation-file-format.github.io/, SPDX https://spdx.org/licenses/. No merge, tag or release.
+
+Audit incident: run 48245928939 passed Git/source-identity checks but cffconvert 2.0.0 did not detect the schema version in flow-style JSON. Replaced with conventional block YAML; constrained two validator dependencies for compatibility. No change to scientific sources or license decision. Corrected CI result must be evaluated separately.

@@ -7,11 +7,11 @@ def git(*args):
 def require(ok,why):
     if not ok: raise SystemExit(why)
 inv=json.loads((root/"docs/PUBLICATION_066_INVENTORY.json").read_text())
-cff=json.loads((root/"CITATION.cff").read_text())
+cff=(root/"CITATION.cff").read_text()
 base=inv["base_commit"]
 require(inv["release_allowed"] is False and inv["license_decision"]=="PENDING_RIGHTSHOLDER_APPROVAL","release gate must remain blocked")
 require(not (root/"LICENSE").exists(),"unapproved root license")
-require(cff["cff-version"]=="1.2.0" and cff["type"]=="software" and "license" not in cff and "doi" not in cff,"citation claims")
+require("cff-version: 1.2.0" in cff.splitlines() and "type: software" in cff.splitlines() and not any(line.strip().startswith(("license:", "doi:", "version:", "date-released:")) for line in cff.splitlines()),"citation claims")
 allowed={"CITATION.cff","docs/PUBLICATION_066_INVENTORY.json","docs/PUBLICATION_066.md","tools/check_publication_066.py",".github/workflows/publication-stage066.yml","docs/LEDGER_DELTA_PROPOSED_066.md"}
 changes=set(git("diff","--name-only",base,"HEAD").splitlines())
 require(changes==allowed,"unexpected or missing candidate change")
