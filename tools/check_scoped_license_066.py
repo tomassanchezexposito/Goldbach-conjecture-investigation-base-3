@@ -21,7 +21,7 @@ need(not any(l.strip().startswith("license:") for l in (root/"CITATION.cff").rea
 need(s["publication_allowed"] is False,"release gate must remain blocked")
 need("Copyright 2026 Tomás Sánchez Expósito" in (root/"NOTICE.md").read_text(),"missing attached notice")
 changes=set(git("diff","--name-only",s["preparation_commit"],"HEAD").splitlines())
-expected={"LICENSE_SCOPE.json","LICENSES/Apache-2.0.txt","NOTICE.md","README.md","docs/LEDGER_DELTA_PROPOSED_066.md","tools/check_scoped_license_066.py",".github/workflows/publication-stage066-license.yml"}
+expected={"LICENSE_SCOPE.json","LICENSES/Apache-2.0.txt","NOTICE.md","README.md","docs/LEDGER_DELTA_PROPOSED_066.md","tools/check_scoped_license_066.py",".github/workflows/publication-stage066-license.yml",".github/workflows/publication-stage066.yml"}
 need(changes==expected,"unexpected changes: "+str(changes^expected))
 out={"status":"PASS","licensed":len(s["licensed"]),"withheld":len(s["withheld"]),"unchanged_source_blobs":len(allrows),"publication_allowed":False,"head":git("rev-parse","HEAD"),"scope":"Git identity and scope only; no independent legal opinion"}
 print(json.dumps(out,indent=2))

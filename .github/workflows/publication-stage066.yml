@@ -1,7 +1,5 @@
-name: Stage 06.6 publication metadata audit
+name: Stage 06.6 historical metadata snapshot audit
 on:
-  push:
-    branches: [verification/publication-stage06-6-release-preparation]
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,6 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: a40ad1b3ec2d0dee810b52167e3569bd91d3b0da
           fetch-depth: 0
           persist-credentials: false
       - run: |
