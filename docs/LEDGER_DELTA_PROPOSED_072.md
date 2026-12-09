@@ -1,0 +1,22 @@
+# Proposed LEDGER delta — Stage 07.2 bilingual editorial integration
+
+Date: 2026-12-09. L1 editorial work, inherited L2 conditional results. Base: 92ee2d3eec5bc5587e8423dfbee17addf42499a6 (PR #79). Scientific evidence snapshot: 6fb7665d300b1e6ec9217ac385d5e5e9bbbed11c. Canonical LEDGER and main unchanged.
+
+| ID | Statement | Classification | Dependencies | Evidence / hash |
+|---|---|---|---|---|
+| PUB072-ES | December Spanish Word edition: 15 chapters, appendices, 386 paragraphs, three tables, 122 rendered A5 pages. All 17 TOC entries match rendered chapter/bibliography pages. Original two tables and three media objects preserved. | Editorial artifact; inherited observations and conditional results | PUB071-BOOK; 06.3–06.6 records; original Spanish Word master | Arquitectura_del_Infinito_ES_Revision_2026-12.docx SHA-256 d750957310a5afe2614bcb60bbd290c14f55b686029e3650a9f6d5f598213e53 |
+| PUB072-EN | December English Word edition: aligned chapter structure, 386 paragraphs, three tables, 109 rendered A5 pages; all 17 TOC entries verified. Original two tables and three media objects preserved. | Editorial artifact; inherited observations and conditional results | Same evidence; original English Word master | Architecture_of_Infinity_EN_Revision_2026-12.docx SHA-256 c657e5a8bfa788a9fc8ac87aa8701b9d9fa37b236c815aff0576b90f8262630f |
+| PUB072-ARTICLE | Separate PRMC manuscript v0.2 preserves v0.1 and expands exact matched protocol, measured authority overhead, negative non-Linux results, pinned replay environment and run/hash provenance. Vigna conference DOI corrected. | Editorial candidate; no new theorem or new benchmark | PUB071-ARTICLE; PUB063/PUB064/PUB065/PUB066, exact evidence snapshot | f69f7d1b4bc8872819988f7b3ee34a7defe0311c; Git blob d7cfde6a34363a9a52395e1eee6f77519fe8c871 |
+| PUB072-QA | Both Word files rendered; 231 pages total, 34/34 TOC checks, no extracted replacement characters, empty short pages or text lines outside page bounds; original figure payloads and historical table contents checked against the originals. Whole-page contact-sheet visual inspection and full-size review of the new comparison tables and contents. | Documentary/computational observation, not peer review | python-docx, LibreOffice renderer, PyMuPDF, image review; no scientific code executed | SHA-256 above identifies exact delivered bytes |
+| O072-REVIEW | Author review, detailed full-size typographic/line-level proofread in final publisher layout, independent referee review, and complete rights/release clearance remain open. | Open obligation | PUB072-ES/EN/ARTICLE; O066-RIGHTS and O066-PUBLICATION | Stage 07.3 |
+| O78.1 | Every N in H has a distinct genuine-prime pair. | Open; unchanged | Canonical LEDGER and earlier review | No new proof |
+
+Original Word master SHA-256 values (unchanged):
+- ES: 216f37dc59b07765d879dc1c20fa808a8c0146189c9db92dcd3dbcc2b90ac443
+- EN: 4e8139e9d04a47d33896f915f25ca418942385babc0e93446f5fb2b36c4249a1
+
+The two revised Word documents are delivered privately in the conversation, not uploaded to this public software repository. This delta records their identities only. During composition, a split English comparison table and duplicated contents entries were detected and corrected; the final render was checked again. The retained chapter-start page breaks produce some sparse closing pages. Pagination is verified in the rendered editorial proof, not guaranteed under a different Word/publisher layout. No line-by-line human proofread or independent mathematical audit is claimed.
+
+Novelty/no-go: the article retains classical sieve, wheel, Elias–Fano and Roaring antecedents; no new theorem or performance-universality claim. The first missing mathematical theorem remains O78.1. Deleting primes from artificial support may remove all witnesses without changing reversible encoding; do not retry an existence inference from deletion-stable data. New results were not sought in this stage. No new benchmark, Lean compilation or repeated experiment.
+
+Decision: close integration at the editorial-candidate scope of 07.2; leave the release gate closed. Next 07.3: author/referee review, full scientific and editorial claim audit, final layout/rights check and durable evidence plan. No merge, tag, release, SSRN upload, Eliva Press submission, global license, or DOI assignment. Preserve all prior manuscript versions and original Word files.
