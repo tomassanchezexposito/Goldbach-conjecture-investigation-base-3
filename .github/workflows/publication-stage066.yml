@@ -1,0 +1,29 @@
+name: Stage 06.6 historical metadata snapshot audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a40ad1b3ec2d0dee810b52167e3569bd91d3b0da
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          set -euxo pipefail
+          mkdir stage066
+          python3 tools/check_publication_066.py stage066/audit.json
+          python3 -m venv /tmp/cff066
+          /tmp/cff066/bin/pip install cffconvert==2.0.0 ruamel.yaml==0.17.40 python-dateutil==2.9.0.post0
+          /tmp/cff066/bin/cffconvert --validate | tee stage066/cff.log
+          /tmp/cff066/bin/pip freeze > stage066/validator_environment.txt
+          cp CITATION.cff docs/PUBLICATION_066* docs/LEDGER_DELTA_PROPOSED_066.md tools/check_publication_066.py stage066/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage066-editorial
+          path: stage066/
