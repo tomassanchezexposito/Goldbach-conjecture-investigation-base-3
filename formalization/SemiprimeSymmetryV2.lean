@@ -176,7 +176,9 @@ theorem newton_lower_bound (n s x : ℕ) (hx : 0 < x)
     (hs : s*s ≤ n) (h : s ≤ x) :
     s ≤ (x+n/x)/2 := by
   by_cases hbig : 2*s ≤ x
-  · omega
+  · apply (Nat.le_div_iff_mul_le (by decide : 0 < 2)).2
+    rw [Nat.mul_comm s 2]
+    exact le_trans hbig (Nat.le_add_right x (n/x))
   · let a := 2*s-x
     let d := x-s
     have h1 : x=a+2*d := by dsimp [a,d]; omega
