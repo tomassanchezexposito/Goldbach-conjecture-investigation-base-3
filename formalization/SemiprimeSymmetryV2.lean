@@ -132,4 +132,100 @@ example : WheelAllowed 420 221 15 := by
 #print axioms midpoint_parity
 #print axioms wheel_preserves
 #print axioms odd_pair_witness
+
+/-! Additional refinement obligations for the mathematical model of the actual
+v2 BigInt engine. These do not formalize ECMAScript evaluation or browser APIs. -/
+
+def bitValueStep (v : ℕ) (bit : Bool) : ℕ :=
+  if bit then v+v+1 else v+v
+
+def bitTermStep (st : ℕ × ℕ) (bit : Bool) : ℕ × ℕ :=
+  (bitValueStep st.1 bit, 4*st.2 + if bit then 8*st.1+2 else 0)
+
+theorem bit_term_step (v : ℕ) (bit : Bool) :
+    bitTermStep (v,T v) bit =
+      (bitValueStep v bit, T (bitValueStep v bit)) := by
+  cases bit <;> simp [bitTermStep, bitValueStep, T] <;> ring
+
+theorem bit_term_fold (bits : List Bool) (v : ℕ) :
+    bits.foldl bitTermStep (v,T v) =
+      (bits.foldl bitValueStep v, T (bits.foldl bitValueStep v)) := by
+  induction bits generalizing v with
+  | nil => rfl
+  | cons bit bits ih =>
+    simp only [List.foldl_cons]
+    rw [bit_term_step]
+    exact ih _
+
+theorem binary_mul_invariant (a b acc : ℕ) :
+    acc+a*b =
+      (acc + (if b%2=1 then a else 0))+(a+a)*(b/2) := by
+  have he : b = 2*(b/2)+b%2 := by omega
+  have hv : a*b = (a+a)*(b/2)+a*(b%2) := by
+    calc
+      a*b = a*(2*(b/2)+b%2) := congrArg (fun z : ℕ => a*z) he
+      _ = (a+a)*(b/2)+a*(b%2) := by ring
+  by_cases hb : b%2=1
+  · simp [hb] at hv ⊢
+    omega
+  · have hz : b%2=0 := by omega
+    simp [hb,hz] at hv ⊢
+    omega
+
+theorem newton_lower_bound (n s x : ℕ) (hx : 0<x)
+    (hs : s*s≤n) (h : s≤x) :
+    s≤(x+n/x)/2 := by
+  by_cases hbig : 2*s≤x
+  · omega
+  · let a := 2*s-x
+    let d := x-s
+    have h1 : x=a+2*d := by dsimp [a,d]; omega
+    have h2 : s=a+d := by dsimp [a,d]; omega
+    have ha : a*x≤s*s := by
+      calc
+        a*x = a*(a+2*d) := congrArg (fun z : ℕ => a*z) h1
+        _ ≤ (a+d)*(a+d) := by nlinarith [Nat.zero_le (d*d)]
+        _ = s*s := by rw [← h2]
+    have hd : a≤n/x := (Nat.le_div_iff_mul_le hx).2 (le_trans ha hs)
+    omega
+
+theorem newton_stop_exact (n s x : ℕ) (hx : 0<x)
+    (hs : n<(s+1)*(s+1)) (h : s≤x)
+    (hstop : x≤(x+n/x)/2) : x=s := by
+  have hdiv : x≤n/x := by omega
+  have hmul : x*x≤n := (Nat.le_div_iff_mul_le hx).1 hdiv
+  by_contra hne
+  have hle : s+1≤x := by omega
+  have hsq : (s+1)*(s+1)≤x*x := Nat.mul_le_mul hle hle
+  omega
+
+theorem list_midpoint_residue (w p q : ℕ) (hw : w=4 ∨ w=420) :
+    ((p+q)/2)%w = (((p%(2*w))+(q%(2*w)))/2)%w := by
+  rcases hw with rfl|rfl <;> omega
+
+theorem list_product_residue (w p q M : ℕ) (h : p*q=M) :
+    Nat.ModEq (2*w) ((p%(2*w))*(q%(2*w))) M := by
+  rw [← h]
+  exact (Nat.mod_modEq p (2*w)).mul (Nat.mod_modEq q (2*w))
+
+theorem next_same_block (w m n s : ℕ) (hw : w=4 ∨ w=420)
+    (hs : s<w) (hr : m%w≤s) (hn : m≤n)
+    (hlt : n<m+(s-m%w)) : m%w≤n%w ∧ n%w<s := by
+  rcases hw with rfl|rfl <;> omega
+
+theorem next_wrapped_block (w m n s : ℕ) (hw : w=4 ∨ w=420)
+    (hs : s<w) (hn : m≤n) (hlt : n<m+(w-m%w)+s) :
+    m%w≤n%w ∨ n%w<s := by
+  rcases hw with rfl|rfl <;> omega
+
+#print axioms bit_term_step
+#print axioms bit_term_fold
+#print axioms binary_mul_invariant
+#print axioms newton_lower_bound
+#print axioms newton_stop_exact
+#print axioms list_midpoint_residue
+#print axioms list_product_residue
+#print axioms next_same_block
+#print axioms next_wrapped_block
+
 end SanchezSemiprimeV2
