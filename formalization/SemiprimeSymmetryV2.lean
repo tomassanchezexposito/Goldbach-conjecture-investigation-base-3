@@ -172,31 +172,32 @@ theorem binary_mul_invariant (a b acc : ℕ) :
     simp [hb,hz] at hv ⊢
     omega
 
-theorem newton_lower_bound (n s x : ℕ) (hx : 0<x)
-    (hs : s*s≤n) (h : s≤x) :
-    s≤(x+n/x)/2 := by
-  by_cases hbig : 2*s≤x
+theorem newton_lower_bound (n s x : ℕ) (hx : 0 < x)
+    (hs : s*s ≤ n) (h : s ≤ x) :
+    s ≤ (x+n/x)/2 := by
+  by_cases hbig : 2*s ≤ x
   · omega
   · let a := 2*s-x
     let d := x-s
     have h1 : x=a+2*d := by dsimp [a,d]; omega
     have h2 : s=a+d := by dsimp [a,d]; omega
-    have ha : a*x≤s*s := by
+    have ha : a*x ≤ s*s := by
       calc
         a*x = a*(a+2*d) := congrArg (fun z : ℕ => a*z) h1
         _ ≤ (a+d)*(a+d) := by nlinarith [Nat.zero_le (d*d)]
         _ = s*s := by rw [← h2]
-    have hd : a≤n/x := (Nat.le_div_iff_mul_le hx).2 (le_trans ha hs)
+    have hd : a ≤ n/x := (Nat.le_div_iff_mul_le hx).2 (le_trans ha hs)
+    dsimp [a] at hd
     omega
 
-theorem newton_stop_exact (n s x : ℕ) (hx : 0<x)
-    (hs : n<(s+1)*(s+1)) (h : s≤x)
-    (hstop : x≤(x+n/x)/2) : x=s := by
-  have hdiv : x≤n/x := by omega
-  have hmul : x*x≤n := (Nat.le_div_iff_mul_le hx).1 hdiv
+theorem newton_stop_exact (n s x : ℕ) (hx : 0 < x)
+    (hs : n < (s+1)*(s+1)) (h : s ≤ x)
+    (hstop : x ≤ (x+n/x)/2) : x=s := by
+  have hdiv : x ≤ n/x := by omega
+  have hmul : x*x ≤ n := (Nat.le_div_iff_mul_le hx).1 hdiv
   by_contra hne
-  have hle : s+1≤x := by omega
-  have hsq : (s+1)*(s+1)≤x*x := Nat.mul_le_mul hle hle
+  have hle : s+1 ≤ x := by omega
+  have hsq : (s+1)*(s+1) ≤ x*x := Nat.mul_le_mul hle hle
   omega
 
 theorem list_midpoint_residue (w p q : ℕ) (hw : w=4 ∨ w=420) :
@@ -209,13 +210,13 @@ theorem list_product_residue (w p q M : ℕ) (h : p*q=M) :
   exact (Nat.mod_modEq p (2*w)).mul (Nat.mod_modEq q (2*w))
 
 theorem next_same_block (w m n s : ℕ) (hw : w=4 ∨ w=420)
-    (hs : s<w) (hr : m%w≤s) (hn : m≤n)
-    (hlt : n<m+(s-m%w)) : m%w≤n%w ∧ n%w<s := by
+    (hs : s < w) (hr : m%w ≤ s) (hn : m ≤ n)
+    (hlt : n < m+(s-m%w)) : m%w ≤ n%w ∧ n%w < s := by
   rcases hw with rfl|rfl <;> omega
 
 theorem next_wrapped_block (w m n s : ℕ) (hw : w=4 ∨ w=420)
-    (hs : s<w) (hn : m≤n) (hlt : n<m+(w-m%w)+s) :
-    m%w≤n%w ∨ n%w<s := by
+    (hs : s < w) (hn : m ≤ n) (hlt : n < m+(w-m%w)+s) :
+    m%w ≤ n%w ∨ n%w < s := by
   rcases hw with rfl|rfl <;> omega
 
 #print axioms bit_term_step
