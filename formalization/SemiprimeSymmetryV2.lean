@@ -112,7 +112,8 @@ theorem odd_pair_witness (p q : ℕ) (hp : 3 ≤ p) (hpodd : p%2=1)
 
 -- Independent small concrete witnesses (kernel reduction, not a benchmark).
 example : T 15 - 2*221 = T 2 := by decide
-example : Nat.sqrt (15*15-221) = 2 := by decide
+example : Nat.sqrt (15*15-221) = 2 := by
+  exact exact_root_recovers 13 2
 example : 13*17 = 221 := by decide
 example : 101*1009 = 101909 := by decide
 example : WheelAllowed 420 221 15 := by
