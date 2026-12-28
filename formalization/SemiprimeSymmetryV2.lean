@@ -1,0 +1,134 @@
+import Mathlib
+
+/-! Mathematical specification of the Sánchez symmetric semiprime factorization v2.
+This is not a refinement proof of the JavaScript implementation. -/
+namespace SanchezSemiprimeV2
+
+def T (k : ℕ) : ℕ := 2 * (k * k)
+
+theorem additive_step (k : ℕ) : T (k + 1) = T k + 4*k + 2 := by
+  unfold T
+  ring
+
+theorem odd_coordinates (p q : ℕ) (hp : 3 ≤ p) (hpodd : p % 2 = 1)
+    (hqodd : q % 2 = 1) (hpq : p ≤ q) :
+    ∃ a d : ℕ, p = 3 + 2*a ∧ q = p + 2*d := by
+  refine ⟨(p-3)/2, (q-p)/2, ?_, ?_⟩ <;> omega
+
+theorem coordinate_product (a b : ℕ) :
+    (3+2*a)*(3+2*b) = 9 + 6*(a+b) + 4*a*b := by ring
+
+theorem symmetry (p d : ℕ) :
+    2*(p+d) - 2*p = 2*(p+2*d) - 2*(p+d) ∧
+    2*(p+d) - 2*p = 2*d := by omega
+
+theorem factor_identity (p d : ℕ) :
+    p*(p+2*d) + d*d = (p+d)*(p+d) := by ring
+
+theorem additive_root_equivalence (M m d : ℕ) (h : M ≤ m*m) :
+    T m - 2*M = T d ↔ m*m-M = d*d := by
+  unfold T
+  omega
+
+theorem recover_of_square (M m d : ℕ) (h : M+d*d = m*m) (hd : d ≤ m) :
+    (m-d)*(m+d) = M := by
+  have he : m-d+d = m := by omega
+  have hq : m-d+2*d = m+d := by omega
+  have hf := factor_identity (m-d) d
+  rw [he, hq] at hf
+  omega
+
+theorem exact_root_recovers (p d : ℕ) :
+    Nat.sqrt ((p+d)*(p+d) - p*(p+2*d)) = d := by
+  have h := factor_identity p d
+  have he : (p+d)*(p+d) - p*(p+2*d) = d*d := by omega
+  rw [he, Nat.sqrt_eq]
+
+theorem midpoint_bounds (p d : ℕ) (hp : 3 ≤ p) :
+    p*(p+2*d) ≤ (p+d)*(p+d) ∧ 6*(p+d) ≤ p*(p+2*d)+9 := by
+  constructor
+  · have h := factor_identity p d
+    omega
+  · obtain ⟨a, ha⟩ : ∃ a : ℕ, p = 3+a := ⟨p-3, by omega⟩
+    subst p
+    nlinarith [Nat.zero_le (a*a), Nat.zero_le (a*d)]
+
+theorem square_mod_four (x : ℕ) :
+    (x*x)%4 = if x%2=0 then 0 else 1 := by
+  have h2 : x%2 = (x%4)%2 := by omega
+  rw [Nat.mul_mod x x 4, h2]
+  have hh : x%4=0 ∨ x%4=1 ∨ x%4=2 ∨ x%4=3 := by omega
+  rcases hh with h|h|h|h <;> norm_num [h]
+
+theorem midpoint_parity (M m d : ℕ) (h : M+d*d = m*m)
+    (ho : (m+d)%2=1) :
+    (M%4=1 ↔ m%2=1) ∧ (M%4=3 ↔ m%2=0) := by
+  have hmod := Nat.add_mod M (d*d) 4
+  rw [h, square_mod_four m, square_mod_four d] at hmod
+  have hop : (m%2=1 ∧ d%2=0) ∨ (m%2=0 ∧ d%2=1) := by omega
+  rcases hop with ⟨hm, hd⟩ | ⟨hm, hd⟩ <;> simp [hm, hd] at hmod ⊢ <;> omega
+
+-- The finite wheel test uses the parity of the residue and the square congruence.
+def WheelAllowed (w M m : ℕ) : Prop :=
+  (m%w)%2 = (if M%4=1 then 1 else 0) ∧
+  ∃ r : ℕ, r<w ∧ r%2=(if M%4=1 then 0 else 1) ∧
+    Nat.ModEq w ((m%w)*(m%w)) (M%w+r*r)
+
+theorem wheel_preserves (w M m d : ℕ) (hw : w=4 ∨ w=420)
+    (h : M+d*d = m*m) (ho : (m+d)%2=1) : WheelAllowed w M m := by
+  have hwpos : 0<w := by omega
+  have hmpar : (m%w)%2 = m%2 := by rcases hw with rfl|rfl <;> omega
+  have hdpar : (d%w)%2 = d%2 := by rcases hw with rfl|rfl <;> omega
+  have hp := midpoint_parity M m d h ho
+  have hl := (Nat.mod_modEq m w).mul (Nat.mod_modEq m w)
+  have hr := (Nat.mod_modEq M w).add ((Nat.mod_modEq d w).mul (Nat.mod_modEq d w))
+  rw [h] at hr
+  have hc : Nat.ModEq w ((m%w)*(m%w)) (M%w+(d%w)*(d%w)) := hl.trans hr.symm
+  refine ⟨?_, d%w, Nat.mod_lt _ hwpos, ?_, hc⟩
+  · rw [hmpar]
+    by_cases he : M%4=1 <;> simp [he] <;> omega
+  · rw [hdpar]
+    by_cases he : M%4=1 <;> simp [he] <;> omega
+
+-- A completeness witness for the mathematical search, before any resource limit.
+theorem odd_pair_witness (p q : ℕ) (hp : 3 ≤ p) (hpodd : p%2=1)
+    (hqodd : q%2=1) (hpq : p≤q) (w : ℕ) (hw : w=4 ∨ w=420) :
+    ∃ m d : ℕ, p*q+d*d=m*m ∧ 6*m≤p*q+9 ∧
+      m-d=p ∧ m+d=q ∧ T m-2*(p*q)=T d ∧
+      Nat.sqrt (m*m-p*q)=d ∧ WheelAllowed w (p*q) m := by
+  obtain ⟨a, d, _, hq⟩ := odd_coordinates p q hp hpodd hqodd hpq
+  refine ⟨p+d, d, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hq]; exact factor_identity p d
+  · rw [hq]; exact (midpoint_bounds p d hp).2
+  · omega
+  · omega
+  · rw [hq]; apply (additive_root_equivalence _ _ _ (midpoint_bounds p d hp).1).2
+    have h := factor_identity p d
+    omega
+  · rw [hq]; exact exact_root_recovers p d
+  · apply wheel_preserves w (p*q) (p+d) d hw
+    · rw [hq]; exact factor_identity p d
+    · omega
+
+-- Independent small concrete witnesses (kernel reduction, not a benchmark).
+example : T 15 - 2*221 = T 2 := by decide
+example : Nat.sqrt (15*15-221) = 2 := by decide
+example : 13*17 = 221 := by decide
+example : 101*1009 = 101909 := by decide
+example : WheelAllowed 420 221 15 := by
+  refine ⟨by decide, 2, by decide, by decide, by decide⟩
+
+#print axioms additive_step
+#print axioms odd_coordinates
+#print axioms coordinate_product
+#print axioms symmetry
+#print axioms factor_identity
+#print axioms additive_root_equivalence
+#print axioms recover_of_square
+#print axioms exact_root_recovers
+#print axioms midpoint_bounds
+#print axioms square_mod_four
+#print axioms midpoint_parity
+#print axioms wheel_preserves
+#print axioms odd_pair_witness
+end SanchezSemiprimeV2
