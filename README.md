@@ -1,5 +1,10 @@
 # The Sánchez Conjecture — prime progressions and reflected even-number representations
 
+## Hybrid semiprime factorization software — Sánchez v2.0.1
+
+[Download the browser application, benchmark data and reproducible code](publications/semiprime-factorization-hybrid-v2.0.1/README.md). In the selected eight large separated-factor semiprimes, the hybrid integer-square-root and modular-sieve method completed the workload in **13.930 ms**, versus **1,282.198 ms** for the original additive method (approximately **92.05× faster**) and **40.711 ms** for root-only (2.92× faster). Across 967 distinct semiprime fixtures, the wheel reduced candidate checks by 84.80%. Root-only remained faster for close factors. These are finite, hardware-specific measurements, not universal speed or new complexity claims. The mathematical model has 27 Lean 4 audited theorems; whole-program JavaScript certification remains open.
+
+
 **Public mathematical research repository — Tomás Sánchez Expósito, independent researcher.**
 
 > **Mathematical status: OPEN.** The author's conjecture asserts inclusive coverage by a prime plus one, twice a prime, or two distinct primes with reflected doubles. The name is the author's proposed designation; no established nomenclature, priority, or universal proof is claimed.
