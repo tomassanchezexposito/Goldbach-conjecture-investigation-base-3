@@ -232,3 +232,80 @@ theorem next_wrapped_block (w m n s : ℕ) (hw : w=4 ∨ w=420)
 #print axioms next_wrapped_block
 
 end SanchezSemiprimeV2
+
+
+/-! Independent exact result checker. This is a specification and certificate
+checker, not a proof of ECMAScript semantics or of the Miller-Rabin routine. -/
+
+namespace SanchezResultCertificate
+
+def ValidResult (M : ℕ) (pq : ℕ × ℕ) : Prop :=
+  Nat.Prime pq.1 ∧ Nat.Prime pq.2 ∧ pq.1 ≤ pq.2 ∧ pq.1 * pq.2 = M
+
+instance (M : ℕ) (pq : ℕ × ℕ) : Decidable (ValidResult M pq) := by
+  unfold ValidResult
+  infer_instance
+
+def checkResult (M : ℕ) (pq : ℕ × ℕ) : Bool :=
+  decide (ValidResult M pq)
+
+theorem check_result_iff (M : ℕ) (pq : ℕ × ℕ) :
+    checkResult M pq = true ↔ ValidResult M pq := by
+  simp [checkResult]
+
+def checkedSearch (M : ℕ) : List (ℕ × ℕ) → Option (ℕ × ℕ)
+  | [] => none
+  | x :: xs => if ValidResult M x then some x else checkedSearch M xs
+
+theorem checked_search_sound (M : ℕ) (xs : List (ℕ × ℕ)) (y : ℕ × ℕ)
+    (h : checkedSearch M xs = some y) : ValidResult M y := by
+  induction xs with
+  | nil => simp [checkedSearch] at h
+  | cons x xs ih =>
+    by_cases hx : ValidResult M x
+    · simp [checkedSearch, hx] at h
+      subst y
+      exact hx
+    · exact ih (by simpa [checkedSearch, hx] using h)
+
+theorem checked_search_complete (M : ℕ) (xs : List (ℕ × ℕ)) (x : ℕ × ℕ)
+    (hm : x ∈ xs) (hv : ValidResult M x) :
+    ∃ y, checkedSearch M xs = some y := by
+  induction xs with
+  | nil => simp at hm
+  | cons z zs ih =>
+    by_cases hz : ValidResult M z
+    · exact ⟨z, by simp [checkedSearch, hz]⟩
+    · have hmem : x ∈ zs := by
+        rcases List.mem_cons.mp hm with he | ht
+        · subst x
+          exact (hz hv).elim
+        · exact ht
+      obtain ⟨y, hy⟩ := ih hmem
+      exact ⟨y, by simpa [checkedSearch, hz] using hy⟩
+
+-- Pure state model of the proposed asynchronous-list epoch guard.
+def commitList (selected completed : ℕ) (current incoming : List ℕ) : List ℕ :=
+  if selected = completed then incoming else current
+
+theorem stale_list_ignored (selected completed : ℕ) (current incoming : List ℕ)
+    (h : selected ≠ completed) :
+    commitList selected completed current incoming = current := by
+  simp [commitList, h]
+
+theorem latest_list_accepted (epoch : ℕ) (current incoming : List ℕ) :
+    commitList epoch epoch current incoming = incoming := by
+  simp [commitList]
+
+example : ValidResult 221 (13, 17) := by norm_num [ValidResult]
+example : ValidResult 101909 (101, 1009) := by norm_num [ValidResult]
+example : ValidResult 49 (7, 7) := by norm_num [ValidResult]
+example : ValidResult 4 (2, 2) := by norm_num [ValidResult]
+example : commitList 2 1 [13,17] [3,5] = [13,17] := by decide
+
+#print axioms check_result_iff
+#print axioms checked_search_sound
+#print axioms checked_search_complete
+#print axioms stale_list_ignored
+#print axioms latest_list_accepted
+end SanchezResultCertificate
