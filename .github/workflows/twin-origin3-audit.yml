@@ -1,0 +1,53 @@
+name: Twin origin-3 sieve audit
+on:
+  push:
+    branches: [verification/twin-origin3-2026-12-29]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      MATHLIB_CACHE_GET_URL: ''
+    steps:
+      - name: Checkout research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Checkout the exact Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          path: .ci-mathlib
+          persist-credentials: false
+      - name: Install Lean and retrieve Mathlib dependencies
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: .ci-mathlib
+          auto-config: 'false'
+          build: 'false'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Recompile all research modules and audit axioms
+        working-directory: .ci-mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake env lean --version | grep -F "version 4.36.0"
+          mkdir -p "$GITHUB_WORKSPACE/lean-verification-results"
+          lake env bash -c 'export LEAN_PATH="$GITHUB_WORKSPACE/formalization:$LEAN_PATH"; for m in ThreeCaseCoverage ThreeCaseSieve TwinOrigin3; do lean --root="$GITHUB_WORKSPACE/formalization" -DwarningAsError=true -o "$GITHUB_WORKSPACE/formalization/$m.olean" "$GITHUB_WORKSPACE/formalization/$m.lean" 2>&1 | tee "$GITHUB_WORKSPACE/lean-verification-results/$m.log"; test "${PIPESTATUS[0]}" = 0 || exit 1; done'
+          python3 -c 'import pathlib,re; s=pathlib.Path("../lean-verification-results/TwinOrigin3.log").read_text(); a=re.findall(r"depends on axioms: \[(.*?)\]",s,re.S); b=s.count("does not depend on any axioms"); assert len(a)+b==7,(a,b); assert all(set(x.strip() for x in z.split(",")) <= {"propext","Classical.choice","Quot.sound"} for z in a); print("PASS: seven axiom audits")'
+      - name: Preserve verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lean-verification-logs
+          path: lean-verification-results/
+          if-no-files-found: warn
+          retention-days: 30
