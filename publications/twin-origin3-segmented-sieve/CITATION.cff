@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this provisional research record and the pinned Lean evidence; human review is pending."
+title: "An Additive Double Sieve for Twin Primes in Origin-3 Coordinates: Formal Verification, Prime-Double Symmetry and Segmented Computation"
+authors:
+  - family-names: "Sánchez Expósito"
+    given-names: "Tomás"
+date-released: 2026-12-29
+type: dataset
+url: "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/tree/main/publications/twin-origin3-segmented-sieve"
+repository-code: "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/tree/71a3dc2909ae8522e7e4d5d19672eb07212e2e09"
+abstract: "Provisional research record on exact square-start twin-prime exclusions in origin-3 coordinates, 18 audited Lean 4 declarations, and finite segmented-sieve benchmarks. Human review pending. No proof of twin-prime infinitude or Goldbach."
+keywords:
+  - twin primes
+  - additive sieve
+  - Lean 4
+  - formal verification
+  - segmented sieve
+  - Goldbach

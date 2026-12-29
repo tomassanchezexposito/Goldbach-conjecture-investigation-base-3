@@ -92,3 +92,7 @@ The first missing theorem O78.1 is nonemptiness of the exact reflected sieve at 
 Earlier research stages (1–55), spreadsheet/video source materials, and supporting manuscripts have **not** been automatically imported or revalidated by the initial repository setup. Stages 56–76 are indexed by the canonical ledger using pinned commit references on historical research branches. Each source should be brought in with provenance, independently checked, and classified before being treated as a proved result.
 
 All mathematical writing and commit messages within this repository are in English.
+
+## Twin primes in origin-3 coordinates — December 2026 research record
+
+[An Additive Double Sieve for Twin Primes in Origin-3 Coordinates: Formal Verification, Prime-Double Symmetry and Segmented Computation](publications/twin-origin3-segmented-sieve/README.md) — provisional research record, 18 named Lean 4 declarations verified, exact square-start exclusions and finite segmented-sieve benchmark. Human review pending; no claim of a proof of twin-prime infinitude or Goldbach. [Machine-readable metadata](publications/twin-origin3-segmented-sieve/metadata.json) · [Citation](publications/twin-origin3-segmented-sieve/CITATION.cff) · [Pinned CI](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/52466606993).

@@ -1,0 +1,30 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "An Additive Double Sieve for Twin Primes in Origin-3 Coordinates: Formal Verification, Prime-Double Symmetry and Segmented Computation",
+  "author": {
+    "@type": "Person",
+    "name": "Tomás Sánchez Expósito"
+  },
+  "datePublished": "2026-12-29",
+  "inLanguage": "en",
+  "url": "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/tree/main/publications/twin-origin3-segmented-sieve",
+  "creativeWorkStatus": "Provisional research record; human review pending; not submitted to SSRN",
+  "keywords": [
+    "twin primes",
+    "additive sieve",
+    "origin-3 coordinates",
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "segmented sieve",
+    "Goldbach conjecture"
+  ],
+  "description": "Exact square-start exclusion identities, 18 audited Lean declarations and finite equal-output performance observations. No universal existence proof.",
+  "citation": [
+    "https://arxiv.org/abs/1203.5240",
+    "https://ssrn.com/abstract=5705571",
+    "https://ssrn.com/abstract=7489199"
+  ],
+  "isBasedOn": "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/commit/71a3dc2909ae8522e7e4d5d19672eb07212e2e09"
+}
