@@ -1,0 +1,54 @@
+name: Semiprime v22 formal verification
+on:
+  push:
+    branches: [formal/semiprime-v22-c-refinement]
+    paths: ['formal-v22/**', '.github/workflows/semiprime-v22-formal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: formal-v22
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Resolve pinned Mathlib
+        run: |
+          lean --version
+          lake update
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake exe cache get
+      - name: Compile and audit all declarations
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          sha256sum SemiprimeSymmetryV22Draft.lean > evidence/source.sha256
+          lean --version > evidence/toolchain.txt
+          git -C .lake/packages/mathlib rev-parse HEAD >> evidence/toolchain.txt
+          test "$(grep -c '^theorem ' SemiprimeSymmetryV22Draft.lean)" = 32
+          test "$(grep -c '^#print axioms ' SemiprimeSymmetryV22Draft.lean)" = 32
+          ! grep -nE '\b(sorry|admit|axiom)\b' SemiprimeSymmetryV22Draft.lean
+          lake env lean SemiprimeSymmetryV22Draft.lean 2>&1 | tee evidence/lean.log
+          python3 - <<'PY'
+          import re, pathlib
+          s = pathlib.Path('evidence/lean.log').read_text()
+          reports = re.findall(r"'([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)", s)
+          assert len(reports) == 32, reports
+          assert len({name for name, _ in reports}) == 32
+          for name, ax in reports:
+              assert set(x.strip() for x in ax.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, (name,ax)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: semiprime-v22-lean-evidence
+          path: formal-v22/evidence
+          if-no-files-found: warn
