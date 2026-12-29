@@ -151,7 +151,13 @@ theorem minus_membership (r k : ℕ) (hr : 5 ≤ r)
       omega
     exact ⟨by rw [he]; nlinarith, ⟨r+shift r+6*t, he⟩⟩
   · rintro ⟨hs, v, hv⟩
-    have hk : 1 ≤ k := by nlinarith
+    have hk : 1 ≤ k := by
+      by_contra hn
+      have hz : k = 0 := by omega
+      subst k
+      have hr2 : 1 ≤ r^2 := by nlinarith
+      simp at hs
+      omega
     have hvr : r ≤ v := by
       by_contra hn
       have hh : r*v < r*r := Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
