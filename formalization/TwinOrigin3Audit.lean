@@ -37,7 +37,7 @@ theorem plus_progression (r k : ℕ) (hr : 5 ≤ r)
   · rintro ⟨t,ht⟩
     exact ⟨t, by nlinarith⟩
 
-theorem minus_anchor (r : ℕ) (hr : 5 ≤ r) (hm : r % 6 = 1 ∨ r % 6 = 5) :
+theorem minus_anchor (r : ℕ) (_hr : 5 ≤ r) (hm : r % 6 = 1 ∨ r % 6 = 5) :
     6*((r*(r+(if r%6=5 then 2 else 4))+1)/6) =
       r*(r+(if r%6=5 then 2 else 4))+1 := by
   have hz : (r*(r+(if r%6=5 then 2 else 4))+1)%6=0 := by
@@ -106,6 +106,70 @@ theorem wheel_period (r k w : ℕ) (hk : 1 ≤ k) (hw : r ∣ w) :
     · intro h
       have hh := Nat.dvd_sub h hd
       exact hb (by simpa using hh)
+
+-- Exact membership, including the minimal square-start threshold.
+theorem plus_membership (r k : ℕ) (hr : 5 ≤ r)
+    (hm : r % 6 = 1 ∨ r % 6 = 5) :
+    (∃ t : ℕ, k = (r^2-1)/6+r*t) ↔
+      r^2 ≤ 6*k+1 ∧ r ∣ 6*k+1 := by
+  rw [plus_progression r k hr hm]
+  constructor
+  · rintro ⟨t, ht⟩
+    exact ⟨by omega, ⟨r+6*t, by rw [ht]; ring⟩⟩
+  · rintro ⟨hs, v, hv⟩
+    have hvr : r ≤ v := by
+      by_contra hn
+      have hh : r*v < r*r := Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
+      nlinarith
+    have hmod := congrArg (fun x : ℕ => x % 6) hv
+    have hvm : v % 6 = r % 6 := by
+      rcases hm with hm | hm <;>
+        simp [Nat.add_mod, Nat.mul_mod, hm] at hmod ⊢ <;> omega
+    have hve : v = r + 6*((v-r)/6) := by omega
+    refine ⟨(v-r)/6, ?_⟩
+    calc
+      6*k+1 = r*v := hv
+      _ = r^2+6*r*((v-r)/6) := by
+        calc
+          r*v = r*(r+6*((v-r)/6)) := congrArg (fun x : ℕ => r*x) hve
+          _ = _ := by ring
+
+def shift (r : ℕ) : ℕ := if r%6=5 then 2 else 4
+
+theorem minus_membership (r k : ℕ) (hr : 5 ≤ r)
+    (hm : r % 6 = 1 ∨ r % 6 = 5) :
+    (∃ t : ℕ, k = (r*(r+shift r)+1)/6+r*t) ↔
+      r^2 ≤ 6*k-1 ∧ r ∣ 6*k-1 := by
+  have ha : 6*((r*(r+shift r)+1)/6) = r*(r+shift r)+1 :=
+    minus_anchor r hr hm
+  have hc : 2 ≤ shift r := by unfold shift; split <;> omega
+  constructor
+  · rintro ⟨t, ht⟩
+    have he : 6*k-1 = r*(r+shift r+6*t) := by
+      have hh : 6*k = r*(r+shift r)+1+6*r*t := by rw [ht]; nlinarith
+      have hh' : r*(r+shift r+6*t) = r*(r+shift r)+6*r*t := by ring
+      omega
+    exact ⟨by rw [he]; nlinarith, ⟨r+shift r+6*t, he⟩⟩
+  · rintro ⟨hs, v, hv⟩
+    have hk : 1 ≤ k := by nlinarith
+    have hvr : r ≤ v := by
+      by_contra hn
+      have hh : r*v < r*r := Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
+      nlinarith
+    have he : 6*k = r*v+1 := by omega
+    have hmod := congrArg (fun x : ℕ => x % 6) he
+    have hve : v = r+shift r+6*((v-r-shift r)/6) := by
+      rcases hm with hm | hm <;>
+        simp [shift, Nat.add_mod, Nat.mul_mod, hm] at hmod ⊢ <;> omega
+    refine ⟨(v-r-shift r)/6, ?_⟩
+    have hh : r*v = r*(r+shift r)+6*r*((v-r-shift r)/6) := by
+      calc
+        r*v = r*(r+shift r+6*((v-r-shift r)/6)) := congrArg (fun x : ℕ => r*x) hve
+        _ = _ := by ring
+    nlinarith
+
+#print axioms plus_membership
+#print axioms minus_membership
 
 #print axioms no_double_divisor
 #print axioms plus_anchor
