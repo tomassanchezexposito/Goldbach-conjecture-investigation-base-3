@@ -46,6 +46,24 @@ jobs:
           for name, ax in reports:
               assert set(x.strip() for x in ax.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, (name,ax)
           PY
+      - name: Verify native arithmetic bounds
+        run: |
+          set -o pipefail
+          sha256sum native/engine.c NativeBounds.lean > evidence/native-source.sha256
+          test "$(git hash-object native/engine.c)" = c938ae80701daf586ea36f5ba2e684dc0a5aeb3a
+          test "$(grep -c '^theorem ' NativeBounds.lean)" = 13
+          test "$(grep -c '^#print axioms ' NativeBounds.lean)" = 13
+          if grep -nE '\b(sorry|admit|axiom)\b' NativeBounds.lean; then exit 1; fi
+          lake env lean NativeBounds.lean 2>&1 | tee evidence/native-lean.log
+          python3 - <<'PY'
+          import re, pathlib
+          s = pathlib.Path('evidence/native-lean.log').read_text()
+          reports = re.findall(r"'([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)", s)
+          assert len(reports) == 13, reports
+          assert len({name for name, _ in reports}) == 13
+          for name, ax in reports:
+              assert set(x.strip() for x in ax.split(',') if x.strip()) <= {'propext','Classical.choice','Quot.sound'}, (name,ax)
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
