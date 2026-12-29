@@ -41,8 +41,9 @@ jobs:
           test "$(git rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
           lake env lean --version | grep -F "version 4.36.0"
           mkdir -p "$GITHUB_WORKSPACE/lean-verification-results"
-          lake env bash -c 'export LEAN_PATH="$GITHUB_WORKSPACE/formalization:$LEAN_PATH"; for m in ThreeCaseCoverage ThreeCaseSieve TwinOrigin3; do lean --root="$GITHUB_WORKSPACE/formalization" -DwarningAsError=true -o "$GITHUB_WORKSPACE/formalization/$m.olean" "$GITHUB_WORKSPACE/formalization/$m.lean" 2>&1 | tee "$GITHUB_WORKSPACE/lean-verification-results/$m.log"; test "${PIPESTATUS[0]}" = 0 || exit 1; done'
+          lake env bash -c 'export LEAN_PATH="$GITHUB_WORKSPACE/formalization:$LEAN_PATH"; for m in ThreeCaseCoverage ThreeCaseSieve ThreeCaseIntersections TwinOrigin3 TwinOrigin3Audit; do lean --root="$GITHUB_WORKSPACE/formalization" -DwarningAsError=true -o "$GITHUB_WORKSPACE/formalization/$m.olean" "$GITHUB_WORKSPACE/formalization/$m.lean" 2>&1 | tee "$GITHUB_WORKSPACE/lean-verification-results/$m.log"; test "${PIPESTATUS[0]}" = 0 || exit 1; done'
           python3 -c 'import pathlib,re; s=pathlib.Path("../lean-verification-results/TwinOrigin3.log").read_text(); a=re.findall(r"depends on axioms: \[(.*?)\]",s,re.S); b=s.count("does not depend on any axioms"); assert len(a)+b==7,(a,b); assert all(set(x.strip() for x in z.split(",")) <= {"propext","Classical.choice","Quot.sound"} for z in a); print("PASS: seven axiom audits")'
+          python3 -c 'import pathlib,re; s=pathlib.Path("../lean-verification-results/TwinOrigin3Audit.log").read_text(); a=re.findall(r"depends on axioms: \[(.*?)\]",s,re.S); b=s.count("does not depend on any axioms"); assert len(a)+b==9,(a,b); assert all(set(x.strip() for x in z.split(",")) <= {"propext","Classical.choice","Quot.sound"} for z in a); print("PASS: nine extended axiom audits")'
       - name: Preserve verification logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
