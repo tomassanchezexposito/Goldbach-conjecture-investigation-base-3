@@ -39,6 +39,8 @@ theorem prime_three_never_divides (k : ℕ) (hk : 1 ≤ k) :
 def twinAt (k : ℕ) : Bool :=
   decide (Nat.Prime (6*k-1) ∧ Nat.Prime (6*k+1))
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 20000000 in
 theorem first_hundred :
     ((List.range 100).map (fun k => k+1)).filter twinAt =
     [1,2,3,5,7,10,12,17,18,23,25,30,32,33,38,40,45,47,52,58,70,72,77,87,95,100] := by
