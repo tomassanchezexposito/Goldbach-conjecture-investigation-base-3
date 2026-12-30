@@ -21,7 +21,11 @@ Potential transfer: scientific computing and batch integer classification; const
 - [Stage13 published model sources](../../validation/stage13/source/)
 - [Actual Stage13 workflow](../../.github/workflows/stage13-model.yml)
 - [Cancelled remote run](https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3/actions/runs/52798862490)
-- [Artifact inventory](ARTIFACTS.md): local archives and PDF are identified by SHA-256; binary assets have **not** been deposited in this commit.
+- [Full reproducibility archive (ZIP)](Sanchez_Stage15_Prepublication%20%281%29.zip)
+- [Scientific manuscript (PDF)](Sanchez_v3_Engineering_Validation_Draft%20%281%29.pdf)
+- [Complete independent AI audit report](AUDIT_REPORT.md)
+- [Corrected paired benchmark data (CSV)](Sanchez_v3_Opt12_Dual_Clock.csv)
+- [Artifact inventory](ARTIFACTS.md): the ZIP and PDF are deposited and their Git object hashes match the original local files. Extracted source indexing is pending.
 
 ## Keywords
 Integer factorization; semiprime; Fermat factorization; Pollard rho; Pollard–Brent; modular sieving; quadratic residues; segmented sieve; adaptive parallelism; C/C++; WebAssembly; multiprecision arithmetic; integer square root; Lean 4; Mathlib; Z3; reproducible computational mathematics; industrial arithmetic optimization.
