@@ -1,0 +1,30 @@
+{
+  "title": "Sánchez v3.0: Bounded Semiprime Factorization with Modular Filtering and Adaptive Execution",
+  "author": "Tomás Sánchez Expósito",
+  "date": "2026-12-30",
+  "version": "3.0-RC",
+  "status": "provisional engineering research record; human review pending",
+  "language": "en",
+  "native_input_bits": 64,
+  "known_pair_benchmark_bits": 256,
+  "historical_model_theorems": 56,
+  "whole_executable_refinement": "OPEN",
+  "strong_goldbach": "OPEN",
+  "three_case_conjecture": "OPEN",
+  "remote_run": {
+    "id": 52798862490,
+    "conclusion": "cancelled"
+  },
+  "keywords": [
+    "semiprime factorization",
+    "modular sieving",
+    "Fermat factorization",
+    "Pollard-Brent",
+    "parallel computing",
+    "WebAssembly",
+    "multiprecision",
+    "Lean 4",
+    "Z3",
+    "industrial applications"
+  ]
+}

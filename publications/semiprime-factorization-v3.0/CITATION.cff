@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this provisional research record, please cite it and retain its limitations."
+title: "Sánchez v3.0: Bounded Semiprime Factorization with Modular Filtering and Adaptive Execution"
+type: software
+authors:
+  - family-names: "Sánchez Expósito"
+    given-names: "Tomás"
+version: "3.0-RC"
+date-released: 2026-12-30
+repository-code: "https://github.com/tomassanchezexposito/Goldbach-conjecture-investigation-base-3"
+keywords:
+  - semiprime factorization
+  - modular filtering
+  - Fermat factorization
+  - Pollard-Brent
+  - adaptive parallelism
+  - WebAssembly
+  - Lean
+  - reproducibility
