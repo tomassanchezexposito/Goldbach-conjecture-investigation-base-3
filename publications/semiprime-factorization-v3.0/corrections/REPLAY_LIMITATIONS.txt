@@ -1,0 +1,3 @@
+Stage15 rerun of archived Opt12 review12.py: completed, 606258 semantic/digest checks and 3840 multiprecision rows.
+Attempted additional rerun of the auditor's independent_oracle.py: incomplete; execution reached the host timeout, with no final result emitted. This does not invalidate the auditor's archived report, and is not a new successful independent check. The auditor's scripts and logs are preserved intact in AUDIT_EVIDENCE.zip.
+No new full Opt12 timing campaign was run. No new Lean or SMT declarations were certified. No human reviewer has signed off.

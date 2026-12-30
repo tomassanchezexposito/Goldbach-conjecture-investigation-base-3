@@ -1,0 +1,4 @@
+independent semantic/digest checks 8146 multiprecision rows 48
+wasm_bundled.csv independent output rows 2174
+wasm_local.csv independent output rows 2174
+REVIEW PASS; unavailable backends still require their own gates

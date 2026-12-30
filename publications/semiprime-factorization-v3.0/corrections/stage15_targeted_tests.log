@@ -1,0 +1,14 @@
+=== gcc scalar ===
+gcc (Debian 14.2.0-19) 14.2.0
+PASS wheel/flag=20480 forced_allocation_failures=36 vector=disabled
+=== clang scalar ===
+clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)
+PASS wheel/flag=20480 forced_allocation_failures=36 vector=disabled
+=== optional AVX2 direct probe ===
+PASS wheel/flag=20480 forced_allocation_failures=36 vector=enabled
+PASS wheel/flag=20480 forced_allocation_failures=36 vector=disabled
+native_gcc PASS 26 list/no-list edge cases
+native_clang PASS 26 list/no-list edge cases
+PASS 27 portable list/no-list and cap cases
+PASS embedded WASM bytes 3164 SHA-256 da8fd405c19479bdd485364e933aba1bfd4468454a0a12a721b5a4309aaba39c and exact JS core
+PASS Stage15 targeted correction checks

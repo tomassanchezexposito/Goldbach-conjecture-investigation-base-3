@@ -1,0 +1,37 @@
+# DRAFT. Requires the complete Stage15 package at validation/stage15/.
+name: Stage15 targeted correction checks
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  correction-checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: validation/stage15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: sudo apt-get update && sudo apt-get install -y clang g++
+      - name: Verify the package
+        run: sha256sum -c SHA256SUMS.txt
+      - name: Targeted regressions and metrics
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ci-logs
+          bash candidate/tests/run_stage15.sh | tee ci-logs/targeted.log
+          python candidate/summarize_dual_clock.py corrections/timings.csv ci-logs/summary_dual_clock.csv
+          cmp corrections/summary_dual_clock.csv ci-logs/summary_dual_clock.csv
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage15-correction-evidence
+          path: validation/stage15/ci-logs/

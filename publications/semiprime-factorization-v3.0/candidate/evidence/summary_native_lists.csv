@@ -1,0 +1,4 @@
+group,variant,rounds,median_wall_ns,median_search_ns,found,limit,same_result_ratio_search,ci95_low,ci95_high
+historical/list_compact_12000.txt,all,15,7163985,1751193,130,0,,,
+historical/list_high64_12000.txt,all,15,9454409,424515,128,0,,,
+historical/list_opt10_fresh_sparse_24000.txt,all,15,13082564,1216349,256,0,,,

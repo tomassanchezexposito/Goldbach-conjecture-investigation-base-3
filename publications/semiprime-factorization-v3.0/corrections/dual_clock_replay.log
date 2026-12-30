@@ -1,0 +1,1 @@
+rows 59 timed_batches 885 comparison_status {'equivalent': 49, 'different_semantic_digest': 7, 'no_auto_baseline': 3}

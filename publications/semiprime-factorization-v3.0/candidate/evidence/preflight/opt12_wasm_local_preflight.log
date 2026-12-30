@@ -1,0 +1,15 @@
+WASM local small found 577 limit 0
+WASM local prime found 0 limit 0
+WASM local boundary found 6 limit 0
+WASM local near found 8 limit 0
+WASM local balanced found 8 limit 0
+WASM local unequal found 8 limit 0
+WASM local tiny found 8 limit 0
+WASM local square found 8 limit 0
+WASM local upper64 found 7 limit 1
+WASM local even found 8 limit 0
+WASM local composite found 0 limit 0
+WASM local list_compact found 8 limit 0
+WASM local list_sparse found 8 limit 0
+WASM local list_high64 found 8 limit 0
+wasm_checks=2174

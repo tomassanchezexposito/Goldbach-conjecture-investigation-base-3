@@ -1,0 +1,15 @@
+WASM bundled small found 577 limit 0
+WASM bundled prime found 0 limit 0
+WASM bundled boundary found 6 limit 0
+WASM bundled near found 8 limit 0
+WASM bundled balanced found 8 limit 0
+WASM bundled unequal found 8 limit 0
+WASM bundled tiny found 8 limit 0
+WASM bundled square found 8 limit 0
+WASM bundled upper64 found 7 limit 1
+WASM bundled even found 8 limit 0
+WASM bundled composite found 0 limit 0
+WASM bundled list_compact found 8 limit 0
+WASM bundled list_sparse found 8 limit 0
+WASM bundled list_high64 found 8 limit 0
+wasm_checks=2174

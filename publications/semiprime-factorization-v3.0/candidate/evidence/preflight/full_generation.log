@@ -1,0 +1,15 @@
+fixtures near 512
+fixtures balanced 512
+fixtures unequal 512
+fixtures tiny 512
+fixtures square 512
+fixtures upper64 512
+fixtures even 512
+fixtures composite 512
+fixtures small 50001
+fixtures prime 1029
+fixtures boundary 16
+fixtures list_compact 512
+fixtures list_sparse 512
+fixtures list_high64 512
+fixture generation complete

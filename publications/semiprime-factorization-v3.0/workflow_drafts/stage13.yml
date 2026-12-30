@@ -1,0 +1,88 @@
+# DRAFT, NOT INSTALLED. Expected layout: validation/stage13/ handoff, not this directory.
+name: Stage 13 reproducibility gates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-and-portable:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld valgrind libboost-dev zip time
+          python -m pip install sympy==1.13.3 z3-solver==4.13.3.0
+      - name: Replay archived evidence
+        run: |
+          cd validation/stage13/local_evidence
+          sha256sum -c results/SHA256SUMS.txt
+          cmp results/input.sha256 ../source/SHA256SUMS.txt
+          python ../source/review12.py results
+      - name: Native smoke and portable strict replay
+        run: |
+          cd validation/stage13/source
+          bash run.sh --smoke
+          grep -q '^PASS' results/independent_review.log || grep -q '^REVIEW PASS' results/independent_review.log
+          grep -q '^wasm_checks=' results/wasm_checks.log
+          grep -q '^wasm_checks=' results/wasm_local_checks.log
+          cmp results/wasm_bundled.csv results/wasm_local.csv
+          grep -q 'ERROR SUMMARY: 0 errors' results/valgrind.log
+          grep -q 'ERROR SUMMARY: 0 errors' results/valgrind_list.log
+          grep -q 'check_partition PASS' results/z3_status.txt
+          grep -q 'check_portable_z3 PASS' results/z3_status.txt
+          mv results ../smoke-results
+          mv build ../smoke-build
+          bash ci_portable.sh
+      - name: Additional SMT obligations
+        run: python validation/stage13/checks/model13.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage13-computational-evidence
+          path: |
+            validation/stage13/source/results/
+            validation/stage13/source/Resultados*.zip
+            validation/stage13/smoke-results/
+  formal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install pinned Lean and Mathlib
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/a39a93da45933cf1244b1cda1a300b5804366a15/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          git clone https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          git -C "$RUNNER_TEMP/mathlib4" checkout fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      - name: Replay model lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/validation/stage13/source"
+          out="$GITHUB_WORKSPACE/formal-logs"
+          mkdir -p "$out"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake env lean --version | tee "$out/lean-version.txt"
+          grep -q '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9' "$out/lean-version.txt"
+          lake exe cache get
+          for module in ParallelValidationDraft PortableArithmeticDraft; do
+            timeout 300 lake env lean "$src/$module.lean" 2>&1 | tee "$out/$module.log"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.' "$out/$module.log"
+            expected=1; if [[ "$module" == PortableArithmeticDraft ]]; then expected=2; fi
+            python3 "$src/audit_lean.py" "$out/$module.log" "$expected"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: stage13-formal-logs
+          path: formal-logs/

@@ -1,0 +1,11 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+/home/tomas/investigacion-prmc/sanchez_wsl_opt11/PortableArithmeticDraft.lean:9:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/home/tomas/investigacion-prmc/sanchez_wsl_opt11/PortableArithmeticDraft.lean:16:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'SanchezPortable.addmod_model' depends on axioms: [propext, Quot.sound]
+'SanchezPortable.short_delta_bound' depends on axioms: [propext, Quot.sound]
