@@ -1,0 +1,63 @@
+name: Stage13 model replay
+on:
+  push:
+    branches: [verification/semiprime-v3-stage13]
+    paths:
+      - '.github/workflows/stage13-model.yml'
+      - 'validation/stage13/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install z3-solver==4.13.3.0
+      - run: |
+          set -o pipefail
+          mkdir -p model-logs
+          python validation/stage13/checks/model13.py | tee model-logs/z3.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage13-smt
+          path: model-logs/
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean and Mathlib
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          git clone https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          git -C "$RUNNER_TEMP/mathlib4" checkout fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      - name: Replay model lemmas
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/validation/stage13/source"
+          out="$GITHUB_WORKSPACE/formal-logs"
+          mkdir -p "$out"
+          cd "$RUNNER_TEMP/mathlib4"
+          lake env lean --version | tee "$out/lean-version.txt"
+          grep -q '611c117b' "$out/lean-version.txt"
+          lake exe cache get
+          for module in ParallelValidationDraft PortableArithmeticDraft; do
+            timeout 300 lake env lean "$src/$module.lean" 2>&1 | tee "$out/$module.log"
+            ! grep -Eq 'sorryAx|declaration uses .sorry.' "$out/$module.log"
+            expected=1; if [[ "$module" == PortableArithmeticDraft ]]; then expected=2; fi
+            python3 "$src/audit_lean.py" "$out/$module.log" "$expected"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage13-formal-logs
+          path: formal-logs/
