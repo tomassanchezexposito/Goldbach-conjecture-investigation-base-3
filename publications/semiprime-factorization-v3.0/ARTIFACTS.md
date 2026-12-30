@@ -1,6 +1,6 @@
 # Artifact inventory
 
-These exact local files are **not uploaded yet**. SHA-256 identifies the copies available in the author-side dossier. This inventory does not imply a public download exists.
+The ZIP and PDF have been uploaded through GitHub and their Git blob hashes match the original author-side files. The CSV was deposited previously with its original bytes. The local filenames below identify the archived originals; the first two public filenames include the browser suffix `(1)`.
 
 | File | SHA-256 |
 |---|---|
@@ -9,3 +9,7 @@ These exact local files are **not uploaded yet**. SHA-256 identifies the copies 
 | Sanchez_v3_Opt12_Dual_Clock.csv | bdc12a94520cf339d54a0a0a12b1e33345e0fe1d1725027c22bce2e1d1b3cadb |
 
 The ZIP includes the candidate source, historical archives, audit evidence, corrected dual-clock summary, workflow drafts and manuscript. The PDF listed separately is the standalone draft; the PDF nested in the ZIP is a separately hashed artifact. Distribution rights and human review remain to be confirmed before final release.
+
+Public downloads: [ZIP](Sanchez_Stage15_Prepublication%20%281%29.zip), [PDF](Sanchez_v3_Engineering_Validation_Draft%20%281%29.pdf), [CSV](Sanchez_v3_Opt12_Dual_Clock.csv).
+
+Verified Git blob SHA-1: ZIP `f8a6f924d27fdd1af3e1f1b0a0e43fa9fc079f8f`; PDF `32d7f72f43c7060db4b3495c4ecbaa7d602633ba`.
