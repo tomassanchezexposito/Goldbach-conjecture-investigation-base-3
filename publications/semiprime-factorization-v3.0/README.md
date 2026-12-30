@@ -25,7 +25,13 @@ Potential transfer: scientific computing and batch integer classification; const
 - [Scientific manuscript (PDF)](Sanchez_v3_Engineering_Validation_Draft%20%281%29.pdf)
 - [Complete independent AI audit report](AUDIT_REPORT.md)
 - [Corrected paired benchmark data (CSV)](Sanchez_v3_Opt12_Dual_Clock.csv)
-- [Artifact inventory](ARTIFACTS.md): the ZIP and PDF are deposited and their Git object hashes match the original local files. Extracted source indexing is pending.
+- [Artifact inventory](ARTIFACTS.md): the ZIP and PDF are deposited and their Git object hashes match the original local files. Extracted sources and documentation are now publicly deposited.
+
+## Source code and reproducibility
+- [Native and portable source, HTML application, tests and Lean models](candidate/)
+- [Scientific manuscript in Markdown](draft/Sanchez_v3_Engineering_Validation_Draft.md)
+- [Corrected performance data and regression logs](corrections/)
+- [Pinned workflow drafts (not installed or executed)](workflow_drafts/)
 
 ## Keywords
 Integer factorization; semiprime; Fermat factorization; Pollard rho; Pollard–Brent; modular sieving; quadratic residues; segmented sieve; adaptive parallelism; C/C++; WebAssembly; multiprecision arithmetic; integer square root; Lean 4; Mathlib; Z3; reproducible computational mathematics; industrial arithmetic optimization.
